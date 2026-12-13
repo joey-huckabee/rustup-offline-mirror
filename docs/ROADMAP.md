@@ -6,6 +6,15 @@ implemented functionality. Current behavior is in the [user guide](USER-GUIDE.md
 [requirements index](REQUIREMENTS.md). The owner-approved lock-import iteration shipped in 0.5.0 on 2026-11-13;
 [publication evidence](evals/2026-11-13-publication-0.5.0.md) identifies its bounded scope.
 
+## TLS crypto provider
+
+TLS crypto provider: rustls deprecated ring's default provider (0.23.48).
+Decide ring (kept explicitly) vs aws-lc-rs (post-quantum key exchange; new C
+dependency; affects glibc 2.17/musl/Windows static and reproducible builds) before
+rustls removes ring. Owner decision, 2026-12-13: retain explicit ring selection in
+one narrowly allowed helper for now; never inherit a process-wide provider or
+disable certificate verification. See [NETWORK.md](NETWORK.md#http-client-and-explicit-tls-provider).
+
 ## OpenPGP manifest verification: blocked on upstream dependencies
 
 OpenPGP manifest verification: implemented on branch

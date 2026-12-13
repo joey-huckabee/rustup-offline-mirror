@@ -313,6 +313,20 @@ owner approval before being added. The owner separately authorized 0.3.0 publica
 on 2026-11-12; the coordinator published from the owner's machine after normal merge.
 See the publication record. Later publication still requires its own authorization.
 
+Owner amendment, 2026-12-13: migrate the existing ureq dependency to 3.6 with
+`default-features = false`, `rustls-no-provider` and the existing gzip support.
+Promote the existing Rustls dependency to an explicit direct requirement with
+ring/std/tls12/logging only; use current Rustls (0.23.49), not the 0.23.47 hold.
+Every TLS config must use explicit ring through the ONE crate-internal provider
+helper. Permit `#[allow(deprecated)]` only on that helper: Rustls deprecated ring's
+constructor for lack of post-quantum key exchange; the owner defers adding the
+C-based aws-lc-rs dependency. No other suppression, provider swap, implicit
+process-default selection, trust change or new crypto dependency is authorized.
+Require no aws-lc-rs/aws-lc-sys in either workspace graph, preserved additive
+Mozilla roots, and the networking qualification workflows. Track the future
+[provider decision](docs/ROADMAP.md#tls-crypto-provider). No version bump or release;
+Repository Review Agent review precedes merge.
+
 Network fixture tests require preinstalled OpenSSL (Git's bundled executable on
 Windows) only to generate ephemeral CA/server keys. Runtime uses Rust libraries,
 never an external OpenSSL command. Keep fixture keys out of logs/artifacts and

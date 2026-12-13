@@ -33,33 +33,29 @@ pub(crate) fn http_range(
     limit: u64,
 ) -> Result<Transfer> {
     crate::events::check()?;
-    let mut request = agent.get(url).set("Accept-Encoding", "identity");
+    let mut request = agent.get(url).header("Accept-Encoding", "identity");
     if offset > 0 {
-        request = request.set("Range", &format!("bytes={offset}-"));
+        request = request.header("Range", &format!("bytes={offset}-"));
     }
     let response = request.call();
     crate::events::check()?;
     let response = match response {
         Ok(r) => r,
-        Err(ureq::Error::Status(416, _)) if offset > 0 => return Ok(Transfer::Restart),
+        Err(ureq::Error::StatusCode(416)) if offset > 0 => return Ok(Transfer::Restart),
         Err(e) => return Err(crate::network::transport_error(e)),
     };
-    if offset > 0 && response.status() == 200 {
+    if offset > 0 && response.status().as_u16() == 200 {
         return Ok(Transfer::Restart);
     }
-    if response
-        .header("Content-Encoding")
-        .is_some_and(|v| v != "identity")
-    {
+    if crate::network::header(&response, "Content-Encoding")?.is_some_and(|v| v != "identity") {
         return Err("encoded response cannot be resumed safely".into());
     }
     let expected = if offset > 0 {
-        if response.status() != 206 {
+        if response.status().as_u16() != 206 {
             return Err("resume expected HTTP 206".into());
         }
-        let header = response
-            .header("Content-Range")
-            .ok_or("missing Content-Range")?;
+        let header =
+            crate::network::header(&response, "Content-Range")?.ok_or("missing Content-Range")?;
         let (span, total) = header
             .strip_prefix("bytes ")
             .ok_or("invalid Content-Range unit")?
@@ -81,12 +77,14 @@ pub(crate) fn http_range(
         }
         Some(total - offset)
     } else {
-        if response.status() != 200 {
+        if response.status().as_u16() != 200 {
             return Err("download expected HTTP 200".into());
         }
         None
     };
-    let length = response.header("Content-Length").map(number).transpose()?;
+    let length = crate::network::header(&response, "Content-Length")?
+        .map(number)
+        .transpose()?;
     if length.is_some_and(|n| n > limit) || expected.zip(length).is_some_and(|(a, b)| a != b) {
         return Err(crate::Error::new(
             crate::ErrorKind::Budget,
@@ -101,7 +99,7 @@ pub(crate) fn http_range(
         offset,
         total,
     )?;
-    let mut reader = crate::network::NetworkReader(response.into_reader());
+    let mut reader = crate::network::NetworkReader(response.into_body().into_reader());
     let mut bytes = 0;
     let mut buffer = [0; 64 * 1024];
     loop {
@@ -497,10 +495,16 @@ mod tests {
             let _ = socket.write_all(bytes.as_bytes());
             String::from_utf8(data).unwrap()
         });
-        let agent = ureq::AgentBuilder::new()
-            .redirects(0)
-            .timeout(std::time::Duration::from_secs(5))
-            .build();
+        let agent = crate::network::agent(
+            &crate::NetworkOptions {
+                connect_timeout: std::time::Duration::from_secs(5),
+                read_timeout: std::time::Duration::from_secs(5),
+                ..Default::default()
+            },
+            "127.0.0.1",
+            address.port(),
+        )
+        .unwrap();
         let mut out = Vec::new();
         let result = http_range(
             &agent,
