@@ -12,6 +12,13 @@
 
 ### Repository
 
+- Refresh the root and fuzz lockfiles with Cargo's Rust 1.90-compatible fallback
+  resolver. Keep dependency manifests, the package version and ureq 2.12.1
+  unchanged. Hold rustls at 0.23.47 because 0.23.48+ deprecates the approved ring
+  provider calls; review the provider decision with the separate ureq 3 migration.
+  Refresh the Rust 1.90.0 action pins after upstream regenerated its branch; the
+  referenced action definition is unchanged.
+
 - Sample current live corpus archives weekly and on full dispatch through native
   approved fetches, with rotating roots, checksum verification, byte/time reports
   and bounded transfer budgets. Require at least five verified archives and exact

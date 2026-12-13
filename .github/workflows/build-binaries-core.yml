@@ -101,7 +101,7 @@ jobs:
           path: source
           fetch-depth: 0
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
         with:
           targets: ${{ matrix.target }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -242,7 +242,7 @@ jobs:
           path: frozen-source
           fetch-depth: 0
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
       - name: Generate the exact-lockfile all-target Cargo SBOM
         env:
           SOURCE_COMMIT: ${{ inputs.commit }}
