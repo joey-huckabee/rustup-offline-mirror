@@ -58,6 +58,16 @@ impl IndexSource for SparseIndex {
         if response.status().as_u16() != 200 {
             return Err(invalid("sparse index did not return HTTP 200"));
         }
+        if network::headers(&response, "Content-Encoding")?
+            .into_iter()
+            .any(|encoding| encoding != "identity")
+        {
+            return Err(Error::new(
+                ErrorKind::Integrity,
+                "sparse index response is encoded despite requesting identity",
+            )
+            .into());
+        }
         let mut reader = response.into_body().into_reader();
         let mut bytes = Vec::new();
         let mut buffer = [0; 16384];

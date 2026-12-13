@@ -260,6 +260,9 @@ impl Client {
         if let Some(auth) = &self.authorization {
             request = request.header("Authorization", auth);
         }
+        if method == "GET" {
+            request = request.header("Accept-Encoding", "identity");
+        }
         let result = if let Some(path) = body {
             let mut upload = Upload {
                 file: File::open(path)?,
@@ -337,6 +340,12 @@ fn publish_client(root: &Path, client: &Client) -> Result<Report> {
             return Err(
                 status_error(response.status().as_u16(), "remote verification GET failed").into(),
             );
+        }
+        if response.headers().contains_key("Content-Encoding") {
+            return Err(crate::Error::new(
+                crate::ErrorKind::Integrity,
+                "publication verification GET has Content-Encoding; incomplete publication must not be activated",
+            ).into());
         }
         let mut reader = response.into_body().into_reader().take(f.bytes + 1);
         let mut hasher = Sha256::new();
