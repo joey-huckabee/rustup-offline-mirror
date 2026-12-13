@@ -12,6 +12,14 @@
 
 ### Repository
 
+- Migrate the HTTP client from ureq 2 to 3.6, preserving fixed origins, explicit
+  proxies, credential redaction, additive CA roots, TLS verification, Range/resume
+  checks and idle read/write timeouts without a total transfer deadline. Remove
+  the webpki-roots 0.26 shim. Resolve the Rustls hold with 0.23.49 and explicit ring
+  selection through one narrowly allowed constructor, per the owner's decision;
+  no AWS-LC dependency or trust-policy change. Track the eventual crypto-provider
+  choice before Rustls removes ring. No public ureq types, version bump or release.
+
 - Refresh the root and fuzz lockfiles with Cargo's Rust 1.90-compatible fallback
   resolver. Keep dependency manifests, the package version and ureq 2.12.1
   unchanged. Hold rustls at 0.23.47 because 0.23.48+ deprecates the approved ring

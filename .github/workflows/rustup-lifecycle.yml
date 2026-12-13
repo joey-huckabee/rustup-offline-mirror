@@ -12,6 +12,8 @@ on:
       - 'src/events.rs'
       - 'src/resume.rs'
       - 'src/main.rs'
+      - 'src/network/**'
+      - 'src/tls_provider.rs'
       - 'Cargo.toml'
       - 'Cargo.lock'
       - 'scripts/prove_nexus.py'

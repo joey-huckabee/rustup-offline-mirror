@@ -44,7 +44,7 @@ impl IndexSource for SparseIndex {
         let response = self
             .agent
             .get(&format!("https://index.crates.io/{path}"))
-            .set(
+            .header(
                 "User-Agent",
                 concat!(
                     "rust-mirror/",
@@ -52,13 +52,13 @@ impl IndexSource for SparseIndex {
                     "-phase0 (+https://github.com/rustcommons/rust-mirror)"
                 ),
             )
-            .set("Accept-Encoding", "identity")
+            .header("Accept-Encoding", "identity")
             .call()
             .map_err(network::transport_error)?;
-        if response.status() != 200 {
+        if response.status().as_u16() != 200 {
             return Err(invalid("sparse index did not return HTTP 200"));
         }
-        let mut reader = response.into_reader();
+        let mut reader = response.into_body().into_reader();
         let mut bytes = Vec::new();
         let mut buffer = [0; 16384];
         loop {
