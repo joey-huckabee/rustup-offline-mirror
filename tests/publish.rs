@@ -20,6 +20,8 @@ struct State {
     requests: Vec<(String, String)>,
     corrupt: bool,
     redirect: bool,
+    content_encoding: Option<String>,
+    verification_accept_encoding: Vec<Option<String>>,
 }
 struct Server {
     addr: std::net::SocketAddr,
@@ -50,6 +52,7 @@ impl Server {
                 let method = words[0].to_owned();
                 let path = words[1].to_owned();
                 let mut len = 0;
+                let mut accept_encoding = None;
                 loop {
                     line.clear();
                     reader.read_line(&mut line).unwrap();
@@ -57,6 +60,9 @@ impl Server {
                         break;
                     }
                     if let Some((key, value)) = line.split_once(':') {
+                        if key.eq_ignore_ascii_case("accept-encoding") {
+                            accept_encoding = Some(value.trim().to_owned());
+                        }
                         if key.eq_ignore_ascii_case("content-length") {
                             len = value.trim().parse::<usize>().unwrap();
                         }
@@ -67,6 +73,9 @@ impl Server {
                 reader.read_exact(&mut body).unwrap();
                 let mut s = shared.lock().unwrap();
                 s.requests.push((method.clone(), path.clone()));
+                if method == "GET" {
+                    s.verification_accept_encoding.push(accept_encoding);
+                }
                 let (status, data) = if s.redirect {
                     (302, vec![])
                 } else {
@@ -101,8 +110,17 @@ impl Server {
                         _ => panic!("unexpected method"),
                     }
                 };
-                write!(stream,"HTTP/1.1 {status} Status\r\nContent-Length: {}\r\nConnection: close\r\nLocation: http://127.0.0.1:1/forbidden\r\n\r\n",data.len()).unwrap();
-                stream.write_all(&data).unwrap();
+                let encoding = if method == "GET" {
+                    s.content_encoding
+                        .as_ref()
+                        .map(|value| format!("Content-Encoding: {value}\r\n"))
+                        .unwrap_or_default()
+                } else {
+                    String::new()
+                };
+                write!(stream,"HTTP/1.1 {status} Status\r\n{encoding}Content-Length: {}\r\nConnection: close\r\nLocation: http://127.0.0.1:1/forbidden\r\n\r\n",data.len()).unwrap();
+                // A header-only refusal may close before the fixture sends its body.
+                let _ = stream.write_all(&data);
             }
         });
         Self {
@@ -147,6 +165,13 @@ fn publish_verifies_all_bytes_checks_absence_first_and_places_inventory_last() {
     let server = Server::new();
     let report = publish::publish(&root, &server.options()).unwrap();
     assert_eq!(report.schema, 1);
+    assert!(server
+        .state
+        .lock()
+        .unwrap()
+        .verification_accept_encoding
+        .iter()
+        .all(|encoding| encoding.as_deref() == Some("identity")));
     let state = server.state.lock().unwrap();
     let puts = state
         .requests
@@ -275,4 +300,38 @@ fn native_preflight_checks_all_paths_without_uploading() {
     )
     .unwrap();
     assert!(result.remote_bytes_verified > 0);
+}
+
+#[test]
+fn verification_get_refuses_content_encoding_before_body_or_inventory() {
+    let t = tempfile::tempdir().unwrap();
+    let root = snapshot(t.path());
+    for encoding in ["br", "gzip", "identity"] {
+        let server = Server::new();
+        server.state.lock().unwrap().content_encoding = Some(encoding.into());
+        // The fixture sends the original body. Unsupported br would previously
+        // hash successfully; gzip must be refused before invoking a decoder.
+        let error = publish::publish(&root, &server.options())
+            .err()
+            .expect("a Content-Encoding response must refuse publication");
+        assert_eq!(
+            rust_mirror::error_kind(error.as_ref()),
+            rust_mirror::ErrorKind::Integrity,
+            "encoding={encoding}: {error}"
+        );
+        let state = server.state.lock().unwrap();
+        assert!(!state.files.contains_key("/mirror/snapshot.toml"));
+        assert_eq!(
+            state.verification_accept_encoding,
+            [Some("identity".into())]
+        );
+        assert_eq!(
+            state
+                .requests
+                .iter()
+                .filter(|(method, _)| method == "PUT")
+                .count(),
+            1
+        );
+    }
 }

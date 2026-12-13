@@ -162,6 +162,16 @@ impl RegistrySource {
         if response.status().as_u16() != 200 {
             return Err(invalid("sparse metadata did not return HTTP 200"));
         }
+        if network::headers(&response, "Content-Encoding")?
+            .into_iter()
+            .any(|encoding| encoding != "identity")
+        {
+            return Err(Error::new(
+                ErrorKind::Integrity,
+                "sparse index response is encoded despite requesting identity",
+            )
+            .into());
+        }
         let mut reader = network::NetworkReader(response.into_body().into_reader());
         let mut data = Vec::new();
         let mut buffer = [0; 16384];

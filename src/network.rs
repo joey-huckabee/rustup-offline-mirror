@@ -615,6 +615,7 @@ pub(crate) fn agent_with_base_ca(
         .max_redirects_will_error(false)
         // None explicitly overrides ureq's environment-derived proxy default.
         .proxy(None)
+        .accept_encoding("identity")
         .timeout_global(None)
         .timeout_per_call(None)
         .timeout_connect(Some(options.connect_timeout))

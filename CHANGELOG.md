@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- Request identity encoding for publication verification GETs and refuse any
+  Content-Encoding response before reading its body or completing the inventory.
+  Both crate sparse-index clients also refuse non-identity content encodings,
+  including duplicate headers, before consuming metadata. Disable ureq's HTTP
+  gzip decoder so it cannot hide encoding headers; archive compression is
+  unchanged. Embedders must keep HTTP decoding features off in their unified
+  ureq graph too.
+
 - Explicitly release all workspace and catalog locks on return or error: toolchain
   and crate fetch/sync, prune/generation ownership, catalog writes, release-cache
   writes and retention shared probes. A transient fork-inherited descriptor

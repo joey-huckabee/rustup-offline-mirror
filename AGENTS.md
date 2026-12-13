@@ -327,6 +327,14 @@ Mozilla roots, and the networking qualification workflows. Track the future
 [provider decision](docs/ROADMAP.md#tls-crypto-provider). No version bump or release;
 Repository Review Agent review precedes merge.
 
+Owner follow-up, 2026-12-13 (O1/O2): publication verification GETs request identity
+and refuse Content-Encoding before body consumption; both sparse-index clients
+refuse non-identity response codings. The implementation disables ureq's optional
+HTTP gzip decoder, which otherwise strips these headers before callers can inspect
+them. Keep the
+header-refusal regressions green and document Cargo feature-unification limits
+for embedders; archive compression and explicit ring/TLS policy stay unchanged.
+
 Network fixture tests require preinstalled OpenSSL (Git's bundled executable on
 Windows) only to generate ephemeral CA/server keys. Runtime uses Rust libraries,
 never an external OpenSSL command. Keep fixture keys out of logs/artifacts and
