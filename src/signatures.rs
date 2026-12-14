@@ -258,6 +258,7 @@ pub(crate) fn fetch(
         Err(error)
             if error
                 .downcast_ref::<Error>()
+                .filter(|e| e.kind == ErrorKind::Network)
                 .and_then(|e| e.report.as_ref())
                 .and_then(|r| r.get("status"))
                 .and_then(toml::Value::as_integer)
@@ -516,5 +517,47 @@ mod policy_tests {
             &public.to_armored_bytes(Default::default()).unwrap()
         )
         .is_err());
+    }
+}
+
+#[cfg(test)]
+mod transport_policy_tests {
+    use super::*;
+    struct Fails(ErrorKind, i64);
+    impl crate::Source for Fails {
+        fn fetch(&self, _: &str, _: &mut dyn std::io::Write, _: u64) -> Result<()> {
+            let mut error = Error::new(self.0, "fixture transport refusal");
+            error.report = Some(
+                toml::Value::try_from(std::collections::BTreeMap::from([("status", self.1)]))
+                    .unwrap(),
+            );
+            Err(error.into())
+        }
+    }
+    #[test]
+    fn unsigned_policy_never_masks_auth_tls_or_other_transport_failures() {
+        let manifest = b"unsigned fixture";
+        assert!(fetch(
+            &Fails(ErrorKind::Network, 404),
+            "dist/channel-rust-1.10.0.toml",
+            manifest,
+            true
+        )
+        .unwrap()
+        .is_empty());
+        for (kind, status) in [
+            (ErrorKind::Auth, 404),
+            (ErrorKind::Tls, 404),
+            (ErrorKind::Network, 500),
+        ] {
+            let error = fetch(
+                &Fails(kind, status),
+                "dist/channel-rust-1.10.0.toml",
+                manifest,
+                true,
+            )
+            .unwrap_err();
+            assert_eq!(crate::error_kind(error.as_ref()), kind);
+        }
     }
 }
