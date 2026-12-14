@@ -92,7 +92,8 @@ No patch compatibility is claimed. Derived evidence is excluded from resume plan
 identity; the opt-out and original metadata hashes remain identity inputs.
 
 The temporary exact git dependency is **not mergeable or publishable**. The
-advisories/license checks must pass without exceptions. Cargo's registry packaging
+advisories/license checks must pass without exceptions. The unchanged ban policy
+also treats the absent registry version as a wildcard; this is not exempted. Cargo's registry packaging
 also refuses a git-only dependency without a registry version, so package-dependent
 dry-run jobs cannot pass until a published compatible rPGP exists. Do not give the
 git dependency the vulnerable registry version merely to make packaging proceed.

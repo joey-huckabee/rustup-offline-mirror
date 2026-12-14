@@ -152,3 +152,64 @@ fn old_cache_requires_online_signature_repair_without_mutating_original_or_refre
     assert!(selection::load_plan_with_source(&root, &f).is_err());
     assert!(f.urls.lock().unwrap().is_empty());
 }
+
+#[test]
+fn assembly_and_publication_require_the_recorded_unsigned_policy() {
+    let t = tempfile::tempdir().unwrap();
+    let mut cfg = config(true);
+    cfg.selections[0].toolchain = "1.90.0".into();
+    let fixture = Fixture::new();
+    let created =
+        selection::sync::run(&cfg, None, &t.path().join("sync"), false, &fixture).unwrap();
+    let source_inventory = fs::read(created.mirror.join("snapshot.toml")).unwrap();
+    let assembled = selection::collection::assemble(
+        std::slice::from_ref(&created.mirror),
+        None,
+        &t.path().join("assembled"),
+        cfg.max_download_bytes,
+    )
+    .unwrap();
+    let inventory_path = assembled.join("snapshot.toml");
+    let original = fs::read(&inventory_path).unwrap();
+    let mut inventory: selection::collection::CollectionSnapshot =
+        toml::from_str(std::str::from_utf8(&original).unwrap()).unwrap();
+    assert!(inventory
+        .toolchains
+        .iter()
+        .all(|r| r.verification.as_ref().unwrap().result == VerificationResult::AllowedUnsigned));
+    // Simulate a pre-feature mirror without an explicit historical opt-out.
+    for r in &mut inventory.toolchains {
+        r.verification = None;
+        r.selection.allow_unsigned_manifest = false;
+    }
+    fs::write(&inventory_path, toml::to_string_pretty(&inventory).unwrap()).unwrap();
+    let refused = selection::collection::assemble(
+        std::slice::from_ref(&assembled),
+        None,
+        &t.path().join("refused"),
+        cfg.max_download_bytes,
+    )
+    .unwrap_err();
+    assert_eq!(
+        rust_mirror::error_kind(refused.as_ref()),
+        ErrorKind::Signature
+    );
+    let publish = rust_mirror::publish::Options {
+        base_url: "http://127.0.0.1:1/fresh".into(),
+        ca_file: None,
+        credentials: None,
+        allow_loopback_http: true,
+    };
+    // A local signature refusal occurs before any remote connection/write.
+    let refused = rust_mirror::publish::preflight(&assembled, &publish)
+        .err()
+        .unwrap();
+    assert_eq!(
+        rust_mirror::error_kind(refused.as_ref()),
+        ErrorKind::Signature
+    );
+    assert_eq!(
+        fs::read(created.mirror.join("snapshot.toml")).unwrap(),
+        source_inventory
+    );
+}

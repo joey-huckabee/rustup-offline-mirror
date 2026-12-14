@@ -366,7 +366,9 @@ fn checked_total(input: &Input) -> Result<u64> {
 fn preflight(plans: &[ResolvedPlan], old: Option<&Input>, budget: u64) -> Result<bool> {
     let mut desired = BTreeMap::new();
     let mut records = old.map(|i| i.records.clone()).unwrap_or_default();
-    let mut unchanged = old.is_some();
+    // Repaired sidecars live only in private storage, not in the old mirror.
+    // Materialize a new generation even when its requested closure is identical.
+    let mut unchanged = old.is_some_and(|i| i.files.values().all(|e| e._cache.is_none()));
     for resolved in plans {
         let p = &resolved.plan;
         let r = record(p);
@@ -992,5 +994,93 @@ mod lock_lifetime_tests {
             .expect("completed sync must unlock before closing its own descriptor");
         drop(next);
         drop(inherited);
+    }
+}
+
+#[cfg(test)]
+mod signature_repair_tests {
+    use super::*;
+    struct Metadata;
+    impl crate::Source for Metadata {
+        fn fetch(&self, url: &str, output: &mut dyn std::io::Write, _: u64) -> Result<()> {
+            let manifest = include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml");
+            let bytes = if url.ends_with(".toml.asc") {
+                include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml.asc").to_vec()
+            } else if url.ends_with(".toml") {
+                manifest.to_vec()
+            } else if url.contains("channel-rust-") {
+                sha256(manifest).into_bytes()
+            } else {
+                "0".repeat(64).into_bytes()
+            };
+            output.write_all(&bytes)?;
+            Ok(())
+        }
+    }
+    #[test]
+    fn repaired_previous_sidecar_requires_a_new_generation_even_with_identical_closure() {
+        let config = Config::parse(
+            r#"schema=1
+rustup_version="1.28.2"
+[[selections]]
+name="signed"
+toolchain="1.40.0"
+hosts=["x86_64-unknown-linux-gnu"]
+profile="minimal"
+"#,
+        )
+        .unwrap();
+        let plan = super::super::resolve(&config, "signed", &Metadata).unwrap();
+        let cache = std::sync::Arc::new(tempfile::tempdir().unwrap());
+        let mut files: BTreeMap<String, collection::Entry> = plan
+            .plan
+            .artifacts
+            .iter()
+            .map(|a| {
+                (
+                    a.path.clone(),
+                    collection::Entry {
+                        source: PathBuf::from(&a.path),
+                        _cache: None,
+                        bytes: 0,
+                        sha256: a.sha256.clone(),
+                    },
+                )
+            })
+            .collect();
+        for (path, data) in super::super::snapshot_metadata(&plan).unwrap() {
+            files.insert(
+                path.clone(),
+                collection::Entry {
+                    source: PathBuf::from(&path),
+                    _cache: None,
+                    bytes: data.len() as u64,
+                    sha256: sha256(&data),
+                },
+            );
+        }
+        let mut previous = Input {
+            rustup: config.rustup_version.clone(),
+            records: vec![record(&plan.plan)],
+            files,
+            identity: "0".repeat(64),
+        };
+        assert!(preflight(
+            std::slice::from_ref(&plan),
+            Some(&previous),
+            config.max_download_bytes
+        )
+        .unwrap());
+        let entry = previous
+            .files
+            .iter_mut()
+            .find(|(path, _)| path.ends_with(".asc"))
+            .unwrap()
+            .1;
+        entry._cache = Some(cache);
+        assert!(
+            !preflight(&[plan], Some(&previous), config.max_download_bytes).unwrap(),
+            "returning the old generation would lose the repaired sidecar"
+        );
     }
 }

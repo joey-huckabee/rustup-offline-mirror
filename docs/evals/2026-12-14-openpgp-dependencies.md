@@ -15,7 +15,8 @@ PGP's compression support does not enable HTTP response decoding in ureq.
 contains rsa 0.10.0 and crypto-bigint 0.7.12; RUSTSEC-2023-0071 and
 RUSTSEC-2026-0387 are gone. `cargo deny --locked check licenses sources`:
 **licenses ok; sources FAILED**, solely the unapproved temporary git source.
-No advisory/license exceptions or source-policy relaxation were added.
+The full check also rejects the absent registry version as a wildcard in bans.
+No advisory/license/wildcard exceptions or source-policy relaxation were added.
 Cargo registry packaging also refuses the git-only dependency without a registry
 version. Full CI outcomes are recorded separately after the branch runs.
 
