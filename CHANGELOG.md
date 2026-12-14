@@ -30,6 +30,10 @@
 
 ### Repository
 
+- Preserve both CI platform results after a packaging refusal. Return legacy
+  Nexus proof evidence to the runner before uploading it, keeping private modes;
+  the source-built proof can retain its successful protocol results.
+
 - Migrate the HTTP client from ureq 2 to 3.6, preserving fixed origins, explicit
   proxies, credential redaction, additive CA roots, TLS verification, Range/resume
   checks and idle read/write timeouts without a total transfer deadline. Remove
