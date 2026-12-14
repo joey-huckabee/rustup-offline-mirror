@@ -19,10 +19,9 @@ use std::{
     time::Duration,
 };
 static SERIAL: Mutex<()> = Mutex::new(());
-use ureq::rustls::{
-    self,
-    pki_types::{pem::PemObject, CertificateDer, PrivateKeyDer},
-};
+#[path = "../src/tls_provider.rs"]
+mod tls_provider;
+use rustls::pki_types::{pem::PemObject, CertificateDer, PrivateKeyDer};
 #[derive(Default)]
 struct State {
     requests: Vec<(String, String)>,
@@ -31,6 +30,9 @@ struct State {
     legacy_auth_header: bool,
     expected_token: Option<String>,
     delay_millis: u64,
+    body_chunk_delay_millis: u64,
+    index_headers: String,
+    get_accept_encoding: Vec<Option<String>>,
     remote: BTreeMap<String, Vec<u8>>,
 }
 struct Proxy {
@@ -55,7 +57,7 @@ fn openssl() -> PathBuf {
 impl Proxy {
     fn new() -> Self {
         let dir = tempfile::tempdir().unwrap();
-        fs::write(dir.path().join("extensions"),"subjectAltName=DNS:static.rust-lang.org,IP:127.0.0.1\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n").unwrap();
+        fs::write(dir.path().join("extensions"),"subjectAltName=DNS:static.rust-lang.org,DNS:index.crates.io,IP:127.0.0.1\nbasicConstraints=critical,CA:FALSE\nkeyUsage=critical,digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n").unwrap();
         for args in [
             vec![
                 "req",
@@ -119,14 +121,12 @@ impl Proxy {
         let ca = CertificateDer::from_pem_file(dir.path().join("ca.pem")).unwrap();
         let key = PrivateKeyDer::from_pem_file(dir.path().join("server.key")).unwrap();
         let config = Arc::new(
-            rustls::ServerConfig::builder_with_provider(Arc::new(
-                rustls::crypto::ring::default_provider(),
-            ))
-            .with_safe_default_protocol_versions()
-            .unwrap()
-            .with_no_client_auth()
-            .with_single_cert(vec![leaf, ca], key)
-            .unwrap(),
+            rustls::ServerConfig::builder_with_provider(tls_provider::tls_provider())
+                .with_safe_default_protocol_versions()
+                .unwrap()
+                .with_no_client_auth()
+                .with_single_cert(vec![leaf, ca], key)
+                .unwrap(),
         );
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let addr = listener.local_addr().unwrap();
@@ -255,11 +255,16 @@ fn serve(
     }
     let method = words[0].to_owned();
     let path = if words[1].starts_with("https://") {
-        ureq::get(words[1]).request_url().unwrap().path().to_owned()
+        words[1]
+            .parse::<ureq::http::Uri>()
+            .unwrap()
+            .path()
+            .to_owned()
     } else {
         words[1].to_owned()
     };
     let mut length = 0usize;
+    let mut accept_encoding = None;
     loop {
         let mut line = String::new();
         reader.read_line(&mut line)?;
@@ -267,6 +272,9 @@ fn serve(
             break;
         }
         if let Some((key, value)) = line.split_once(':') {
+            if key.eq_ignore_ascii_case("accept-encoding") {
+                accept_encoding = Some(value.trim().to_owned());
+            }
             if key.eq_ignore_ascii_case("content-length") {
                 length = value.trim().parse().unwrap();
             }
@@ -278,6 +286,9 @@ fn serve(
     drop(reader);
     let mut s = state.lock().unwrap();
     s.requests.push((method.clone(), path.clone()));
+    if method == "GET" {
+        s.get_accept_encoding.push(accept_encoding);
+    }
     let mut fixture = common::Fixture::new().files;
     fixture.insert(
         "https://static.rust-lang.org/dist/channel-rust-stable.toml.sha256".into(),
@@ -305,6 +316,8 @@ fn serve(
                 .unwrap_or((404, vec![])),
             _ => (405, vec![]),
         }
+    } else if path == "/1/x" {
+        (200, b"{}\n".to_vec())
     } else if path == "/dist/redirect" {
         (302, vec![])
     } else {
@@ -320,10 +333,25 @@ fn serve(
     } else {
         format!("Content-Length: {}\r\n", data.len())
     };
+    let headers = if path == "/1/x" {
+        format!("{headers}{}", s.index_headers)
+    } else {
+        headers
+    };
+    let body_delay = s.body_chunk_delay_millis;
     drop(s);
     write!(tls,"HTTP/1.1 {status} Status\r\n{headers}Connection: close\r\nLocation: https://example.com/forbidden\r\n\r\n")?;
     if method != "HEAD" {
-        tls.write_all(&data)?;
+        if body_delay == 0 {
+            tls.write_all(&data)?;
+        } else {
+            tls.flush()?;
+            for byte in &data {
+                thread::sleep(Duration::from_millis(body_delay));
+                tls.write_all(&[*byte])?;
+                tls.flush()?;
+            }
+        }
     }
     tls.flush()?;
     Ok(())
@@ -796,6 +824,7 @@ fn literal_exclusions_and_refresh_fallback_are_bounded() {
         rust_mirror::releases::load(&Index, &dir, rust_mirror::releases::CacheMode::Refresh, &c)
             .unwrap_err();
     assert_eq!(rust_mirror::error_kind(e.as_ref()), ErrorKind::Locked);
+    lock.unlock().unwrap();
     drop(lock);
     fs::write(dir.join("unrelated.txt"), "preserve me").unwrap();
     assert!(rust_mirror::releases::load(
@@ -891,4 +920,113 @@ fn normal_transfers_send_the_same_programmatic_proxy_credentials_as_diagnostics(
     let requests = &proxy.state.lock().unwrap().requests;
     assert!(requests.iter().any(|(m, _)| m == "GET"));
     assert!(requests.iter().any(|(m, _)| m == "HEAD"));
+}
+
+#[test]
+fn migrated_tls_transport_uses_idle_reads_and_preserves_proxy_auth_and_redirect_refusal() {
+    let _serial = SERIAL.lock().unwrap_or_else(|p| p.into_inner());
+    let proxy = Proxy::new();
+    let mut options = proxy.options();
+    options.read_timeout = Duration::from_millis(500);
+    {
+        let mut state = proxy.state.lock().unwrap();
+        state.body_chunk_delay_millis = 100;
+        // Reserved characters must be credentials, not parsed URL delimiters.
+        state.expected_token = Some("dXNlcjpAYTpiL2M/cCMl".into());
+    }
+    options.proxy_credentials = Some(ProxyCredentials {
+        username: "user".into(),
+        password: "@a:b/c?p#%".into(),
+    });
+    let source = rust_mirror::HttpsSource::with_network(&options).unwrap();
+    let url = "https://static.rust-lang.org/dist/2025-09-18/cargo.tar.gz";
+    let start = std::time::Instant::now();
+    let mut bytes = vec![];
+    source
+        .fetch(url, &mut bytes, 1000)
+        .expect("TLS progress must outlive the idle window");
+    assert_eq!(bytes, b"test artifact");
+    assert!(start.elapsed() > options.read_timeout);
+    proxy.state.lock().unwrap().body_chunk_delay_millis = 900;
+    let error = source.fetch(url, &mut vec![], 1000).unwrap_err();
+    assert_eq!(rust_mirror::error_kind(error.as_ref()), ErrorKind::Network);
+    assert!(!format!("{error:?}").contains("@a:b/c?p#%"));
+    proxy.state.lock().unwrap().body_chunk_delay_millis = 0;
+    source
+        .fetch(
+            "https://static.rust-lang.org/dist/redirect",
+            &mut vec![],
+            1000,
+        )
+        .unwrap_err();
+    assert!(proxy
+        .state
+        .lock()
+        .unwrap()
+        .get_accept_encoding
+        .iter()
+        .all(|encoding| encoding.as_deref() == Some("identity")));
+    assert!(proxy
+        .state
+        .lock()
+        .unwrap()
+        .requests
+        .iter()
+        .filter(|(method, _)| method == "CONNECT")
+        .all(|(_, authority)| authority == "static.rust-lang.org:443"));
+}
+
+fn check_index_identity(phase_zero: bool) {
+    use rust_mirror::crates::{
+        catalog::Transport,
+        source::{CrateSource, RegistrySource},
+        IndexSource, SparseIndex,
+    };
+    let _serial = SERIAL.lock().unwrap_or_else(|p| p.into_inner());
+    let proxy = Proxy::new();
+    let options = proxy.options();
+    let registry = RegistrySource::new(&options, Transport::default()).unwrap();
+    let mut sparse = SparseIndex::new(options).unwrap();
+    for (headers, allowed) in [
+        ("", true),
+        ("Content-Encoding: identity\r\n", true),
+        ("Content-Encoding: br\r\n", false),
+        ("Content-Encoding: gzip\r\n", false),
+        ("Content-Encoding: identity, gzip\r\n", false),
+        (
+            "Content-Encoding: identity\r\nContent-Encoding: br\r\n",
+            false,
+        ),
+    ] {
+        proxy.state.lock().unwrap().index_headers = headers.into();
+        let result = if phase_zero {
+            sparse.index("x", 1024)
+        } else {
+            registry.index("x", 1024)
+        };
+        if allowed {
+            assert_eq!(result.unwrap(), b"{}\n");
+        } else {
+            // Valid JSON with br must not pass through unchanged; invalid gzip
+            // must fail at headers with Integrity, before any decoder/body read.
+            let error = result.unwrap_err();
+            assert_eq!(
+                rust_mirror::error_kind(error.as_ref()),
+                ErrorKind::Integrity,
+                "phase_zero={phase_zero}, headers={headers:?}: {error}"
+            );
+        }
+    }
+    let state = proxy.state.lock().unwrap();
+    assert_eq!(state.get_accept_encoding, vec![Some("identity".into()); 6]);
+}
+
+#[test]
+fn registry_index_requests_require_identity() {
+    check_index_identity(false);
+}
+
+#[test]
+fn phase_zero_index_requests_require_identity() {
+    check_index_identity(true);
 }

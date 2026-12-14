@@ -71,16 +71,18 @@ under the expected primary fingerprint, with authenticated signature timestamps.
 These four positive cases establish initial compatibility only. The complete
 negative/time/revocation/refresh, old-cache/resume, fuzz and 10–20+ case live
 qualification remain unfinished; no end-to-end product behavior is claimed.
-The temporary probe was removed from the shipped examples.
+The temporary probe was removed before preserving the prototype.
 
 ## Added dependency versions and licenses
 
-The following table is generated from locked Cargo metadata relative to main.
+The following table is generated from the prototype's locked Cargo metadata
+relative to its main baseline. This documentation PR adds no dependency or audit-
+policy change to main.
 It includes newly introduced versions of existing transitive crates as well as
 new crate names, so existing version updates are not hidden. `pgp` is the sole
 new direct dependency; all other rows are transitive. SPDX alternatives satisfy
 the existing license allowlist; the audit reported licenses ok with no exception.
-See the [machine-readable inventory](openpgp-dependencies-20261123.json) for
+See the [machine-readable inventory](https://github.com/rustcommons/rust-mirror/blob/280214c70041bf124524bce0383b03da96cf30c7/docs/evals/openpgp-dependencies-20261123.json) for
 new-name flags, MSRVs and the exact baseline.
 
 | Crate | Version | Declared license |

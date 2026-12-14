@@ -71,7 +71,7 @@ fn active(sig: &Signature, at: u64) -> bool {
         created <= at
             && sig
                 .signature_expiration_time()
-                .is_none_or(|d| d.as_secs() == 0 || at < created + u64::from(d.as_secs()))
+                .is_none_or(|d| d.as_secs().is_none_or(|seconds| seconds == 0 || at < created + u64::from(seconds)))
     })
 }
 fn latest<'a>(signatures: impl Iterator<Item = &'a Signature>, at: u64) -> Result<&'a Signature> {
@@ -84,7 +84,7 @@ fn lifetime(created: u64, binding: &Signature, at: u64) -> Result<()> {
     if at < created
         || binding
             .key_expiration_time()
-            .is_some_and(|d| d.as_secs() != 0 && at >= created + u64::from(d.as_secs()))
+            .is_some_and(|d| d.as_secs().is_some_and(|seconds| seconds != 0 && at >= created + u64::from(seconds)))
     {
         return Err(refusal(
             "release key or subkey was expired or not yet valid at signing time",

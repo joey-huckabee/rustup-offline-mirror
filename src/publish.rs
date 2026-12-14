@@ -12,7 +12,6 @@ use std::{
     fs::File,
     io::Read,
     path::{Path, PathBuf},
-    sync::Arc,
     time::Duration,
 };
 
@@ -254,27 +253,45 @@ impl Client {
         name: &str,
         body: Option<&Path>,
         len: u64,
-    ) -> Result<ureq::Response> {
-        let mut request = self.agent.request(method, &format!("{}/{name}", self.base));
+    ) -> Result<ureq::http::Response<ureq::Body>> {
+        let mut request = ureq::http::Request::builder()
+            .method(method)
+            .uri(format!("{}/{name}", self.base));
         if let Some(auth) = &self.authorization {
-            request = request.set("Authorization", auth);
+            request = request.header("Authorization", auth);
+        }
+        if method == "GET" {
+            request = request.header("Accept-Encoding", "identity");
         }
         let result = if let Some(path) = body {
-            request
-                .set("Content-Length", &len.to_string())
-                .set("Content-Type", "application/octet-stream")
-                .set("If-None-Match", "*")
-                .send(Upload {
-                    file: File::open(path)?,
-                    path: name.into(),
-                    count: 0,
-                })
+            let mut upload = Upload {
+                file: File::open(path)?,
+                path: name.into(),
+                count: 0,
+            };
+            self.agent.run(
+                self.agent
+                    .configure_request(
+                        request
+                            .header("Content-Length", len.to_string())
+                            .header("Content-Type", "application/octet-stream")
+                            .header("If-None-Match", "*")
+                            .body(ureq::SendBody::from_reader(&mut upload))?,
+                    )
+                    .http_status_as_error(false)
+                    .build(),
+            )
         } else {
-            request.call()
+            self.agent.run(
+                self.agent
+                    .configure_request(request.body(())?)
+                    .http_status_as_error(false)
+                    .build(),
+            )
         };
         crate::events::check()?;
         match result {
-            Ok(r) | Err(ureq::Error::Status(_, r)) => Ok(r),
+            Ok(r) => Ok(r),
             Err(error) => Err(crate::Error::new(
                 crate::error_kind(&error),
                 "publication transport failed (check endpoint, TLS trust and network)",
@@ -313,16 +330,24 @@ fn publish_client(root: &Path, client: &Client) -> Result<Report> {
         }
         crate::events::artifact(&f.path, "upload", 0, Some(f.bytes))?;
         let response = client.request("PUT", &f.path, Some(&path), f.bytes)?;
-        if ![200, 201, 204].contains(&response.status()) {
-            return Err(status_error(response.status(), "upload failed").into());
+        if ![200, 201, 204].contains(&response.status().as_u16()) {
+            return Err(status_error(response.status().as_u16(), "upload failed").into());
         }
         crate::events::complete(&f.path, "upload", Some(f.bytes), false)?;
         crate::events::artifact(&f.path, "verify", 0, Some(f.bytes))?;
         let response = client.request("GET", &f.path, None, 0)?;
-        if response.status() != 200 {
-            return Err(status_error(response.status(), "remote verification GET failed").into());
+        if response.status().as_u16() != 200 {
+            return Err(
+                status_error(response.status().as_u16(), "remote verification GET failed").into(),
+            );
         }
-        let mut reader = response.into_reader().take(f.bytes + 1);
+        if response.headers().contains_key("Content-Encoding") {
+            return Err(crate::Error::new(
+                crate::ErrorKind::Integrity,
+                "publication verification GET has Content-Encoding; incomplete publication must not be activated",
+            ).into());
+        }
+        let mut reader = response.into_body().into_reader().take(f.bytes + 1);
         let mut hasher = Sha256::new();
         let mut n = 0u64;
         let mut buffer = [0u8; 64 * 1024];
@@ -376,34 +401,28 @@ fn client(options: &Options) -> Result<Client> {
 }
 fn client_with_timeouts(options: &Options, idle: Duration) -> Result<Client> {
     let base = base_url(options)?;
-    let mut builder = ureq::AgentBuilder::new()
-        .redirects(0)
-        .try_proxy_from_env(false)
-        .timeout_connect(Duration::from_secs(180))
-        .timeout_read(idle)
-        .timeout_write(idle);
-    if let Some(path) = &options.ca_file {
-        let mut roots = ureq::rustls::RootCertStore::empty();
-        for cert in crate::network::ca_certificates(path)? {
-            roots
-                .add(cert)
-                .map_err(|_| crate::Error::new(crate::ErrorKind::Tls, "invalid CA certificate"))?;
-        }
-        let config = ureq::rustls::ClientConfig::builder_with_provider(Arc::new(
-            ureq::rustls::crypto::ring::default_provider(),
-        ))
-        .with_safe_default_protocol_versions()?
-        .with_root_certificates(roots)
-        .with_no_client_auth();
-        builder = builder.tls_config(Arc::new(config));
-    }
+    let network = crate::NetworkOptions {
+        read_timeout: idle,
+        ..crate::NetworkOptions::default()
+    };
+    let target: ureq::http::Uri = base.parse()?;
+    let agent = crate::network::agent_with_base_ca(
+        &network,
+        target.host().ok_or("missing publication host")?,
+        crate::network::uri_port(&target)?.unwrap_or(if target.scheme_str() == Some("https") {
+            443
+        } else {
+            80
+        }),
+        options.ca_file.as_deref(),
+    )?;
     let authorization = options
         .credentials
         .as_ref()
         .map(|(u, p)| authorization(u, p))
         .transpose()?;
     Ok(Client {
-        agent: builder.build(),
+        agent,
         base,
         authorization,
     })
@@ -419,7 +438,7 @@ fn status_error(status: u16, message: &str) -> crate::Error {
 fn absent(client: &Client, files: &[SnapshotFile]) -> Result<()> {
     for f in files {
         crate::events::artifact(&f.path, "head", 0, None)?;
-        match client.request("HEAD", &f.path, None, 0)?.status() {
+        match client.request("HEAD", &f.path, None, 0)?.status().as_u16() {
             404 => crate::events::complete(&f.path, "head", None, false)?,
             200..=299 => {
                 return Err(crate::Error::new(
@@ -502,13 +521,15 @@ fn configured_client(
     network: &crate::network::NetworkOptions,
 ) -> Result<Client> {
     let mut client = client(options)?;
-    let target = ureq::get(&client.base).request_url()?;
+    let target: ureq::http::Uri = client.base.parse()?;
     client.agent = crate::network::agent_with_base_ca(
         network,
-        target.host(),
-        target
-            .port()
-            .unwrap_or(if target.scheme() == "https" { 443 } else { 80 }),
+        target.host().ok_or("missing publication host")?,
+        crate::network::uri_port(&target)?.unwrap_or(if target.scheme_str() == Some("https") {
+            443
+        } else {
+            80
+        }),
         options.ca_file.as_deref(),
     )?;
     Ok(client)
@@ -626,11 +647,15 @@ mod tests {
             let result = client
                 .agent
                 .put(&format!("{}/file", client.base))
-                .set("Content-Length", "32768")
-                .send(Slow { chunks: 8 })
+                .header("Content-Length", "32768")
+                .send(ureq::SendBody::from_reader(&mut Slow { chunks: 8 }))
                 .map(|response| {
                     let mut body = Vec::new();
-                    response.into_reader().read_to_end(&mut body).unwrap();
+                    response
+                        .into_body()
+                        .into_reader()
+                        .read_to_end(&mut body)
+                        .unwrap();
                     assert_eq!(body, vec![42; 4096]);
                 });
             let stored = server.join().unwrap();

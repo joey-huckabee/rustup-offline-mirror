@@ -2,8 +2,103 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Request identity encoding for publication verification GETs and refuse any
+  Content-Encoding response before reading its body or completing the inventory.
+  Both crate sparse-index clients also refuse non-identity content encodings,
+  including duplicate headers, before consuming metadata. Disable ureq's HTTP
+  gzip decoder so it cannot hide encoding headers; archive compression is
+  unchanged. Embedders must keep HTTP decoding features off in their unified
+  ureq graph too.
+
+- Explicitly release all workspace and catalog locks on return or error: toolchain
+  and crate fetch/sync, prune/generation ownership, catalog writes, release-cache
+  writes and retention shared probes. A transient fork-inherited descriptor
+  cannot cause a false busy refusal after completion. Investigated under [#85](https://github.com/rustcommons/rust-mirror/issues/85);
+  the original intermittent failure has no diagnostic proving its cause.
+
 ### Repository
 
+- Migrate the HTTP client from ureq 2 to 3.6, preserving fixed origins, explicit
+  proxies, credential redaction, additive CA roots, TLS verification, Range/resume
+  checks and idle read/write timeouts without a total transfer deadline. Remove
+  the webpki-roots 0.26 shim. Resolve the Rustls hold with 0.23.49 and explicit ring
+  selection through one narrowly allowed constructor, per the owner's decision;
+  no AWS-LC dependency or trust-policy change. Track the eventual crypto-provider
+  choice before Rustls removes ring. No public ureq types, version bump or release.
+
+- Refresh the root and fuzz lockfiles with Cargo's Rust 1.90-compatible fallback
+  resolver. Keep dependency manifests, the package version and ureq 2.12.1
+  unchanged. Hold rustls at 0.23.47 because 0.23.48+ deprecates the approved ring
+  provider calls; review the provider decision with the separate ureq 3 migration.
+  Refresh the Rust 1.90.0 action pins after upstream regenerated its branch; the
+  referenced action definition is unchanged.
+
+- Sample current live corpus archives weekly and on full dispatch through native
+  approved fetches, with rotating roots, checksum verification, byte/time reports
+  and bounded transfer budgets. Require at least five verified archives and exact
+  index yank/removal evidence for upstream disappearance; a listed unyanked 404 is
+  a regression. Retry transient sampler failures once only when no payload bytes
+  were transferred; product retry policy remains unchanged.
+
+- Classify exact pinned-root yank refusals as upstream only with matching native
+  and Cargo reasons plus the recorded yank flip; qualify other cohort roots
+  independently and preserve all selection, provenance and over-selection guards.
+
+- Update serde_json from 1.0.154 to 1.0.157 in the root and fuzz lockfiles for
+  RUSTSEC-2026-0649 and RUSTSEC-2026-0650. The standalone and fuzz dependency
+  graphs enable only serde_json's default/std features, not `raw_value`, and the
+  product source does not use RawValue. Published 0.6.1's standalone crate/CLI
+  and official binaries did not enable the affected feature and were not affected.
+  This does not cover library consumers whose other dependencies enable
+  `raw_value` through Cargo feature unification; no version bump or advisory
+  exception is included.
+
+- Refresh crate corpus expectations and live sparse-index observations from the
+  full 2026-11-30 weekly run after reviewing upstream additions and Cargo agreement;
+  preserve frozen historical inputs, declared roots and over-selection allowances.
+
+- Move the maintained pin-project-lite corpus pin from yanked 0.2.18 to the
+  nearest non-yanked patch, 0.2.19; record the profile override and refresh affected
+  expectations from new full Cargo evidence, preserving the historical corpus.
+
+- Treat crate corpus inclusion reasons and other listed explanatory metadata as
+  informational while preserving selection, checksum, served-index and Cargo
+  checks, including `source_ordinal` because it controls served index-line order.
+  Compare shared dependency membership per root; fast CI also qualifies
+  every changed root with Cargo, keeping causal and over-selection guards intact.
+
+- Replay the historical MVP top-100 job against its pinned frozen index for both
+  native planning and Cargo, with no live fallback. Keep its verified archive
+  fetch and measured-byte gate, and preserve the original fixture and yank policy.
+
+- Freeze throwaway GnuPG test clocks so slow key generation cannot make the
+  next simulated signing step run backwards in time.
+
+- Sign release SHA256SUMS with the environment-protected Rust Commons OpenPGP
+  key before publishing; add SHA256SUMS.asc after 0.6.1 with pinned-primary
+  verification, isolated keyrings, safe retries and throwaway-key CI proofs.
+  Refuse revoked signatures; accept expired signing keys only for signatures
+  made before expiry, without rejecting good signatures because a sibling expired.
+  Use preinstalled python3 without setup-python and runner rustup only after
+  signing-secret cleanup; verify both signatures across subkey rotation. Earlier release layouts
+  and their verification remain unchanged.
+
+- Include results and scenario context in sync test assertion failures to help
+  diagnose the intermittent incomplete-assembly resume failure tracked in
+  [#85](https://github.com/rustcommons/rust-mirror/issues/85); behavior is unchanged.
+
+- Track versioned top-crate, tricky and real-lock regression corpora with frozen
+  replay, explicit upstream/regression classification, CI-only Cargo conformance,
+  weekly reports and a corpus release gate; refreshes require reviewed PRs.
+  Require exact before/after Cargo agreement for transitive upstream exemptions,
+  fail unconfirmed roots as upstream-needs-review, reject per-root over-selection
+  growth, require weekly qualification to cover all executed source/helpers,
+  and restrict tracking-issue updates to labeled, marked bot-owned issues.
+
+- Record the OpenPGP dependency/key approvals and preserved prototype; integration
+  waits for an rPGP release that clears both dependency advisories without exceptions.
 - Contain offline-proof uploads within the served directory and reject symlinked
   parents, with regression tests; require TLS 1.2 or newer in the test servers.
 - Record the completed 0.6.1 publication and first real phase 2 pipeline run,

@@ -95,18 +95,17 @@ pub fn error_kind(error: &(dyn std::error::Error + 'static)) -> ErrorKind {
     }
     if let Some(e) = error.downcast_ref::<ureq::Error>() {
         return match e {
-            ureq::Error::Status(401 | 403 | 407, _) => ErrorKind::Auth,
-            ureq::Error::Status(409 | 412, _) => ErrorKind::RemoteExists,
-            ureq::Error::Status(_, _) => ErrorKind::Network,
-            ureq::Error::Transport(t) => match t.kind() {
-                ureq::ErrorKind::ProxyUnauthorized => ErrorKind::Auth,
-                ureq::ErrorKind::ConnectionFailed
-                    if t.message() == Some("tls connection init failed") =>
-                {
-                    ErrorKind::Tls
-                }
-                _ => ErrorKind::Network,
-            },
+            ureq::Error::StatusCode(401 | 403 | 407) => ErrorKind::Auth,
+            ureq::Error::StatusCode(409 | 412) => ErrorKind::RemoteExists,
+            ureq::Error::Rustls(_) | ureq::Error::Tls(_) => ErrorKind::Tls,
+            ureq::Error::ConnectProxyFailed(message)
+                if [401, 403, 407].iter().any(|code| {
+                    message.starts_with(&format!("proxy server responded {code}/"))
+                }) =>
+            {
+                ErrorKind::Auth
+            }
+            _ => ErrorKind::Network,
         };
     }
     ErrorKind::Invalid

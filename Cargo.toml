@@ -10,14 +10,16 @@ readme = "README.md"
 include = ["src/**", "examples/**", "Cargo.toml", "Cargo.lock", "README.md", "CHANGELOG.md", "LICENSE"]
 
 [dependencies]
-pgp = { version = "0.21.1", default-features = false }
+# TEMPORARY: blocked from merge until a crates.io release clears both RustSec advisories.
+pgp = { git = "https://github.com/rpgp/rpgp", rev = "4113869140cae807474ce8c1be5a0618c35aeaee", default-features = false }
 semver = "1.0"
 serde_json = "1.0"
 hex = "0.4"
 serde = { version = "1.0", features = ["derive"] }
 sha2 = "0.11"
 toml = "1"
-ureq = { version = "2.9", features = ["tls"] }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 tempfile = "3.10"
 webpki-roots = "1"
 x509-parser = { version = "0.18", default-features = false }

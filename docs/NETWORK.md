@@ -5,6 +5,54 @@ not available in 0.2.0.** This guide defines the library/GUI contract and bounde
 validation. The coordinator published after owner confirmation; see the
 [publication verification](evals/2026-11-12-publication-0.3.0.md).
 
+## HTTP client and explicit TLS provider
+
+The development branch uses ureq 3.6 with default features disabled and
+only `rustls-no-provider` enabled. Rustls 0.23.49 uses **ring explicitly** for
+every TLS configuration; a library consumer's process-wide provider cannot change
+that choice. No AWS-LC dependency is enabled. Mozilla roots come directly from
+webpki-roots 1.x; the obsolete 0.26 compatibility shim is removed. HTTP automatic
+decompression is disabled: every mirror GET demands identity encoding and retains
+its byte, checksum and Range checks. Publication verification GETs
+explicitly request `Accept-Encoding: identity` and refuse any `Content-Encoding`
+header (including an explicit `identity`) before consuming the body. The inventory
+marker stays last; a refusal stops further uploads and never reports publication
+success.
+Both crate sparse-index clients also demand identity and reject any non-identity
+content coding, including coding lists or duplicate headers, before consuming
+metadata. An absent header or only `Content-Encoding: identity` is accepted for
+index metadata. Refusals have the typed `integrity` error kind.
+
+ureq's optional gzip/brotli decoders strip Content-Encoding before returning a
+response, regardless of the requested identity encoding. Keep those features off:
+the regression tests require encoded responses to fail at headers, before body
+decoding. This is qualified for the repository's locked standalone/fuzz graphs.
+Embedding applications must also keep ureq's gzip/brotli features disabled in
+their unified dependency graph; another dependency enabling them can hide those
+headers from these checks. This policy does not disable HTTP chunked framing or
+change archive compression (for example a `.tar.gz` payload served without a
+Content-Encoding header).
+
+
+Owner decision, 2026-12-13: Rustls deprecated ring's provider helper in 0.23.48
+because ring lacks post-quantum key exchange. Retain ring to avoid adding the
+C-based aws-lc-rs dependency before its platform/reproducibility impact is reviewed.
+One crate-internal helper has a narrow deprecation allowance for that constructor;
+there is no implicit provider selection or change to certificate verification.
+See the [provider decision](ROADMAP.md#tls-crypto-provider) and
+[migration inventory](evals/2026-12-13-ureq-3-migration.md).
+
+A small crate-internal ureq transport adapter supplies our existing Rustls
+configuration, preserving Mozilla-plus-extra trust anchors and display-only chain
+diagnostics. ureq handles TCP, CONNECT, HTTP framing and connection pooling;
+Rustls handles all TLS checks. Redirects and environment-derived routing are
+explicitly disabled unless the documented proxy opt-in selects a route. Both
+publisher paths and upstream transfers set per-read/write idle limits and a
+bounded connection-setup timeout, with no global, per-call or whole-body deadline.
+Time waiting on DNS remains separate. A peer can trickle bytes indefinitely if
+each underlying read/write completes within its idle limit; byte budgets and
+cancellation still apply.
+
 ## Network options and secrets
 
 Public `network::{NetworkOptions, ProxyMode, ProxyCredentials, NetworkConfig}` and
@@ -46,9 +94,8 @@ HTTP CONNECT proxies (`http://host:port`) carry HTTPS to the official origin;
 proxy authentication is explicitly supplied Basic authentication. Basic proxy
 credentials travel to an HTTP proxy without transport encryption: use a trusted
 corporate network/proxy. TLS for the upstream endpoint remains mandatory. SOCKS
-would enable a new dependency in ureq 2 and is deferred. IPv6-literal proxy endpoints
-are refused because ureq 2's proxy parser does not support them; DNS proxy names
-may resolve to IPv6. Upstream/destination origin restrictions remain unchanged.
+remains disabled. IPv6-literal proxy endpoints remain refused by our proxy
+policy; DNS proxy names may resolve to IPv6. Upstream/destination origin restrictions remain unchanged.
 NO_PROXY supports `*`, exact hosts, dot/domain suffixes and optional ports; match
 domain boundaries, never string substrings; IP literals match exactly. CIDR and
 embedded wildcard patterns are refused. Unsupported syntax is an explicit error.

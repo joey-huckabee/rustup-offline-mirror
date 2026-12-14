@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - name: Check every direct third-party action pin and version comment
         run: python3 scripts/check_action_pins.py
-      - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.32.0
           inputs: .github
@@ -34,7 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
       - name: Install the pinned audit tool
         run: cargo install cargo-deny --version =0.20.2 --locked -j 2
       - name: Audit advisories, licenses, duplicate versions and sources

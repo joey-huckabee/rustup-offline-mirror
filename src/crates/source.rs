@@ -86,15 +86,22 @@ impl RegistrySource {
             }
         )
     }
-    fn call(&self, request: ureq::Request) -> Result<ureq::Response> {
+    fn call(
+        &self,
+        request: ureq::RequestBuilder<ureq::typestate::WithoutBody>,
+    ) -> Result<ureq::http::Response<ureq::Body>> {
         events::check()?;
-        match request
-            .set("User-Agent", &self.user_agent)
-            .set("Accept-Encoding", "identity")
+        let response = request
+            .header("User-Agent", &self.user_agent)
+            .header("Accept-Encoding", "identity")
+            .config()
+            .http_status_as_error(false)
+            .build()
             .call()
-        {
-            Ok(response) => Ok(response),
-            Err(ureq::Error::Status(status, response)) if status == 429 || status == 503 => {
+            .map_err(network::transport_error)?;
+        let status = response.status().as_u16();
+        match status {
+            429 | 503 => {
                 let mut error = Error::new(
                     ErrorKind::Network,
                     if status == 429 {
@@ -115,7 +122,7 @@ impl RegistrySource {
                         .into(),
                     ),
                 );
-                if let Some(header) = response.header("Retry-After") {
+                if let Some(header) = crate::network::header(&response, "Retry-After")? {
                     let seconds = retry_after(
                         header,
                         SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs(),
@@ -131,7 +138,7 @@ impl RegistrySource {
                 error.report = Some(toml::Value::Table(report));
                 Err(error.into())
             }
-            Err(ureq::Error::Status(status, _)) => {
+            400..=599 => {
                 let mut error = Error::new(
                     if matches!(status, 401 | 403 | 407) {
                         ErrorKind::Auth
@@ -146,16 +153,26 @@ impl RegistrySource {
                 error.report = Some(toml::Value::Table(report));
                 Err(error.into())
             }
-            Err(error) => Err(network::transport_error(error)),
+            _ => Ok(response),
         }
     }
     fn metadata(&self, name: &str, limit: usize) -> Result<Vec<u8>> {
         let path = index_path(name)?;
         let response = self.call(self.index_agent.get(&self.url(true, &path)))?;
-        if response.status() != 200 {
+        if response.status().as_u16() != 200 {
             return Err(invalid("sparse metadata did not return HTTP 200"));
         }
-        let mut reader = network::NetworkReader(response.into_reader());
+        if network::headers(&response, "Content-Encoding")?
+            .into_iter()
+            .any(|encoding| encoding != "identity")
+        {
+            return Err(Error::new(
+                ErrorKind::Integrity,
+                "sparse index response is encoded despite requesting identity",
+            )
+            .into());
+        }
+        let mut reader = network::NetworkReader(response.into_body().into_reader());
         let mut data = Vec::new();
         let mut buffer = [0; 16384];
         loop {
@@ -209,11 +226,10 @@ impl CrateSource for RegistrySource {
         for attempt in 1..=self.policy.attempts {
             match self.call(self.archive_agent.head(&self.url(false, upstream))) {
                 Ok(response) => {
-                    if response.status() != 200 {
+                    if response.status().as_u16() != 200 {
                         return Err(invalid("archive HEAD did not return HTTP 200"));
                     }
-                    if response
-                        .header("Content-Encoding")
+                    if crate::network::header(&response, "Content-Encoding")?
                         .is_some_and(|v| v != "identity")
                     {
                         return Err(crate::Error::new(
@@ -222,7 +238,7 @@ impl CrateSource for RegistrySource {
                         )
                         .into());
                     }
-                    let lengths = response.all("Content-Length");
+                    let lengths = crate::network::headers(&response, "Content-Length")?;
                     let mut length = None;
                     for value in lengths {
                         let n = number(value)?;
@@ -270,7 +286,7 @@ impl CrateSource for RegistrySource {
         let upstream = path.strip_prefix("cargo/").unwrap();
         let mut request = self.archive_agent.get(&self.url(false, upstream));
         if offset > 0 {
-            request = request.set("Range", &format!("bytes={offset}-"));
+            request = request.header("Range", &format!("bytes={offset}-"));
         }
         let response = match self.call(request) {
             Err(error)
@@ -286,13 +302,10 @@ impl CrateSource for RegistrySource {
             }
             result => result?,
         };
-        if offset > 0 && response.status() == 200 {
+        if offset > 0 && response.status().as_u16() == 200 {
             return Ok(Transfer::Restart);
         }
-        if response
-            .header("Content-Encoding")
-            .is_some_and(|v| v != "identity")
-        {
+        if crate::network::header(&response, "Content-Encoding")?.is_some_and(|v| v != "identity") {
             return Err(Error::new(
                 ErrorKind::Integrity,
                 "encoded crate response cannot be resumed",
@@ -300,11 +313,10 @@ impl CrateSource for RegistrySource {
             .into());
         }
         let expected = if offset > 0 {
-            if response.status() != 206 {
+            if response.status().as_u16() != 206 {
                 return Err(invalid("crate range expected HTTP 206"));
             }
-            let (span, total) = response
-                .header("Content-Range")
+            let (span, total) = crate::network::header(&response, "Content-Range")?
                 .and_then(|s| s.strip_prefix("bytes "))
                 .and_then(|s| s.split_once('/'))
                 .ok_or_else(|| invalid("missing or invalid crate Content-Range"))?;
@@ -323,13 +335,13 @@ impl CrateSource for RegistrySource {
             }
             Some(total - offset)
         } else {
-            if response.status() != 200 {
+            if response.status().as_u16() != 200 {
                 return Err(invalid("crate download expected HTTP 200"));
             }
             None
         };
         let mut length = None;
-        for value in response.all("Content-Length") {
+        for value in crate::network::headers(&response, "Content-Length")? {
             let n = number(value)?;
             if length.is_some_and(|old| old != n) {
                 return Err(invalid("conflicting archive lengths"));
@@ -339,7 +351,7 @@ impl CrateSource for RegistrySource {
         if length.is_some_and(|n| n > limit) || length.zip(expected).is_some_and(|(a, b)| a != b) {
             return Err(budget("crate response length exceeds budget or range"));
         }
-        let mut reader = network::NetworkReader(response.into_reader());
+        let mut reader = network::NetworkReader(response.into_body().into_reader());
         let mut count = 0;
         let mut buffer = [0; 65536];
         loop {

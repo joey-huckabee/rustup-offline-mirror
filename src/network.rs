@@ -1,5 +1,11 @@
 //! Explicit corporate-network routing, additive TLS trust and display-only diagnostics.
 use crate::{events, Error, ErrorKind, Result};
+mod transport;
+use rustls::{
+    client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier},
+    pki_types::{pem::PemObject, CertificateDer, ServerName, UnixTime},
+    DigitallySignedStruct, SignatureScheme,
+};
 use serde::{Deserialize, Serialize};
 use std::{
     fmt,
@@ -9,12 +15,6 @@ use std::{
     path::{Path, PathBuf},
     sync::{Arc, Mutex},
     time::Duration,
-};
-use ureq::rustls::{
-    self,
-    client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier},
-    pki_types::{pem::PemObject, CertificateDer, ServerName, UnixTime},
-    DigitallySignedStruct, SignatureScheme,
 };
 
 /// Explicit proxy selection; the default never reads environment variables.
@@ -233,65 +233,47 @@ fn proxy_url(url: &str, allow_credentials: bool) -> Result<Proxy> {
     if !clean(url) {
         return Err(invalid("invalid proxy URL"));
     }
-    let parsed = ureq::get(url)
-        .request_url()
-        .map_err(|_| invalid("invalid proxy URL"))?;
-    let u = parsed.as_url();
-    if u.scheme() != "http"
-        || u.path() != "/"
+    if !url.starts_with("http://") || url.contains('#') {
+        return Err(invalid(
+            "proxy must be an HTTP CONNECT URL without fragment",
+        ));
+    }
+    for (i, byte) in url.bytes().enumerate() {
+        if byte == b'%'
+            && !url
+                .as_bytes()
+                .get(i + 1..i + 3)
+                .is_some_and(|pair| pair.iter().all(u8::is_ascii_hexdigit))
+        {
+            return Err(invalid("invalid proxy credential encoding"));
+        }
+    }
+    let parsed = ureq::Proxy::new(url).map_err(|_| invalid("invalid proxy URL"))?;
+    let u = parsed.uri();
+    if u.path() != "/"
         || u.query().is_some()
-        || u.fragment().is_some()
-        || u.host_str().is_none()
-        || u.host_str().is_some_and(|h| h.contains(':'))
+        || parsed.host().is_empty()
+        || parsed.host().contains(':')
     {
         return Err(invalid(
             "proxy must be an HTTP CONNECT hostname/IPv4 URL without path, query or fragment",
         ));
     }
-    let credentials = if !u.username().is_empty() || u.password().is_some() {
+    let credentials = if parsed.username().is_some() || parsed.password().is_some() {
         if !allow_credentials {
             return Err(invalid(
                 "proxy URL credentials are forbidden; use explicit secret inputs",
             ));
         }
-        // URL userinfo is percent-encoded. Decode without interpreting '+' as space.
-        fn decode(s: &str) -> Result<String> {
-            let mut bytes = vec![];
-            let b = s.as_bytes();
-            let mut i = 0;
-            while i < b.len() {
-                if b[i] == b'%' {
-                    if i + 2 >= b.len() {
-                        return Err(invalid("invalid proxy credential encoding"));
-                    }
-                    let digit = |v: u8| match v {
-                        b'0'..=b'9' => Some(v - b'0'),
-                        b'a'..=b'f' => Some(v - b'a' + 10),
-                        b'A'..=b'F' => Some(v - b'A' + 10),
-                        _ => None,
-                    };
-                    let hi = digit(b[i + 1])
-                        .ok_or_else(|| invalid("invalid proxy credential encoding"))?;
-                    let lo = digit(b[i + 2])
-                        .ok_or_else(|| invalid("invalid proxy credential encoding"))?;
-                    bytes.push(hi * 16 + lo);
-                    i += 3;
-                } else {
-                    bytes.push(b[i]);
-                    i += 1;
-                }
-            }
-            String::from_utf8(bytes).map_err(|_| invalid("proxy credentials must be UTF-8"))
-        }
         Some(ProxyCredentials {
-            username: decode(u.username())?,
-            password: decode(u.password().unwrap_or(""))?,
+            username: parsed.username().unwrap_or("").into(),
+            password: parsed.password().unwrap_or("").into(),
         })
     } else {
         None
     };
-    let host = u.host_str().unwrap().to_owned();
-    let port = u.port_or_known_default().unwrap_or(80);
+    let host = parsed.host().to_owned();
+    let port = uri_port(u)?.unwrap_or(80);
     if port == 0 {
         return Err(invalid("proxy port must be positive"));
     }
@@ -578,11 +560,7 @@ fn tls_config(
 ) -> Result<Arc<rustls::ClientConfig>> {
     tls_config_with_base(None, path, seen)
 }
-fn tls_config_with_base(
-    base: Option<&Path>,
-    extra: Option<&Path>,
-    seen: Option<Arc<Mutex<Vec<CertificateInfo>>>>,
-) -> Result<Arc<rustls::ClientConfig>> {
+fn root_store(base: Option<&Path>, extra: Option<&Path>) -> Result<rustls::RootCertStore> {
     let mut roots = if base.is_some() {
         rustls::RootCertStore::empty()
     } else {
@@ -597,7 +575,15 @@ fn tls_config_with_base(
                 .map_err(|_| Error::new(ErrorKind::Tls, "invalid CA certificate"))?;
         }
     }
-    let provider = Arc::new(rustls::crypto::ring::default_provider());
+    Ok(roots)
+}
+fn tls_config_with_base(
+    base: Option<&Path>,
+    extra: Option<&Path>,
+    seen: Option<Arc<Mutex<Vec<CertificateInfo>>>>,
+) -> Result<Arc<rustls::ClientConfig>> {
+    let roots = root_store(base, extra)?;
+    let provider = crate::tls_provider::tls_provider();
     let builder = rustls::ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()?;
     let config = if let Some(seen) = seen {
@@ -624,36 +610,92 @@ pub(crate) fn agent_with_base_ca(
     base: Option<&Path>,
 ) -> Result<ureq::Agent> {
     let proxy = route(options, host, port)?;
-    let mut builder = ureq::AgentBuilder::new()
-        .redirects(0)
-        .try_proxy_from_env(false)
-        .timeout_connect(options.connect_timeout)
-        .timeout_read(options.read_timeout)
-        .timeout_write(options.read_timeout)
-        .tls_config(tls_config_with_base(
-            base,
-            options.extra_ca_file.as_deref(),
-            None,
-        )?);
+    let mut builder = ureq::Agent::config_builder()
+        .max_redirects(0)
+        .max_redirects_will_error(false)
+        // None explicitly overrides ureq's environment-derived proxy default.
+        .proxy(None)
+        .accept_encoding("identity")
+        .timeout_global(None)
+        .timeout_per_call(None)
+        .timeout_connect(Some(options.connect_timeout))
+        .timeout_per_read(Some(options.read_timeout))
+        .timeout_per_write(Some(options.read_timeout));
     if let Some(p) = proxy {
-        let url = match p.credentials {
-            Some(c) => format!("http://{}:{}@{}:{}", c.username, c.password, p.host, p.port),
-            None => p.url,
-        };
-        builder =
-            builder.proxy(ureq::Proxy::new(url).map_err(|_| invalid("invalid CONNECT proxy"))?);
+        let mut proxy = ureq::Proxy::builder(ureq::ProxyProtocol::Http)
+            .host(&p.host)
+            .port(p.port);
+        if let Some(c) = p.credentials {
+            proxy = proxy.username(&c.username).password(&c.password);
+        }
+        builder = builder.proxy(Some(
+            proxy
+                .build()
+                .map_err(|_| invalid("invalid CONNECT proxy"))?,
+        ));
     }
-    Ok(builder.build())
+    let config = tls_config_with_base(base, options.extra_ca_file.as_deref(), None)?;
+    Ok(transport::agent(builder.build(), config))
+}
+/// Validate bracketed IPv6 and optional ports; http::Uri alone accepts malformed values.
+pub(crate) fn uri_port(uri: &ureq::http::Uri) -> Result<Option<u16>> {
+    let authority = uri.authority().ok_or_else(|| invalid("URL needs a host"))?;
+    let host = uri.host().ok_or_else(|| invalid("URL needs a host"))?;
+    if let Some(ip) = host.strip_prefix('[') {
+        ip.strip_suffix(']')
+            .ok_or_else(|| invalid("invalid IPv6 host"))?
+            .parse::<std::net::Ipv6Addr>()
+            .map_err(|_| invalid("invalid IPv6 host"))?;
+    }
+    let host_port = authority.as_str().rsplit('@').next().unwrap();
+    let port = if host_port.starts_with('[') {
+        host_port
+            .split_once(']')
+            .and_then(|(_, tail)| tail.strip_prefix(':'))
+    } else {
+        host_port.split_once(':').map(|(_, port)| port)
+    };
+    match port {
+        Some(port) if port.is_empty() || !port.bytes().all(|b| b.is_ascii_digit()) => {
+            Err(invalid("invalid URL port"))
+        }
+        Some(port) => {
+            let port = port
+                .parse::<u16>()
+                .map_err(|_| invalid("invalid URL port"))?;
+            if port == 0 {
+                return Err(invalid("URL port must be positive"));
+            }
+            Ok(Some(port))
+        }
+        None => Ok(None),
+    }
+}
+/// Reject malformed text headers instead of silently treating them as absent.
+pub(crate) fn headers<'a>(
+    response: &'a ureq::http::Response<ureq::Body>,
+    name: &str,
+) -> Result<Vec<&'a str>> {
+    response
+        .headers()
+        .get_all(name)
+        .iter()
+        .map(|value| {
+            value
+                .to_str()
+                .map_err(|_| Error::new(ErrorKind::Integrity, "invalid HTTP header text").into())
+        })
+        .collect()
+}
+pub(crate) fn header<'a>(
+    response: &'a ureq::http::Response<ureq::Body>,
+    name: &str,
+) -> Result<Option<&'a str>> {
+    Ok(headers(response, name)?.into_iter().next())
 }
 /// Sanitize transport failures at the credential-bearing transport boundary.
 pub(crate) fn transport_error(e: ureq::Error) -> Box<dyn std::error::Error + Send + Sync> {
-    let kind = match &e {
-        ureq::Error::Status(401 | 403 | 407, _) => ErrorKind::Auth,
-        ureq::Error::Transport(t) if t.kind() == ureq::ErrorKind::ProxyUnauthorized => {
-            ErrorKind::Auth
-        }
-        _ => crate::error_kind(&e),
-    };
+    let kind = crate::error_kind(&e);
     Error::new(
         kind,
         match kind {
@@ -664,6 +706,7 @@ pub(crate) fn transport_error(e: ureq::Error) -> Box<dyn std::error::Error + Sen
     )
     .into()
 }
+
 /// Result of an individual ordered connection check.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -932,5 +975,67 @@ impl<R: Read> Read for NetworkReader<R> {
                 "network read failed or timed out",
             ))
         })
+    }
+}
+
+#[cfg(test)]
+mod migration_tests {
+    use super::*;
+
+    #[test]
+    fn extra_roots_extend_mozilla_and_explicit_provider_ignores_process_default() {
+        let dir = tempfile::tempdir().unwrap();
+        let openssl = if cfg!(windows) {
+            PathBuf::from(
+                std::env::var_os("ProgramFiles").unwrap_or_else(|| "C:/Program Files".into()),
+            )
+            .join("Git/usr/bin/openssl.exe")
+        } else {
+            PathBuf::from("openssl")
+        };
+        let output = std::process::Command::new(openssl)
+            .args([
+                "req",
+                "-x509",
+                "-newkey",
+                "rsa:2048",
+                "-nodes",
+                "-days",
+                "1",
+                "-subj",
+                "/CN=Additive Trust Fixture",
+                "-keyout",
+                "key.pem",
+                "-out",
+                "ca.pem",
+            ])
+            .current_dir(dir.path())
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "fixture certificate generation failed"
+        );
+        let path = dir.path().join("ca.pem");
+        let ordinary = root_store(None, None).unwrap();
+        let extra = root_store(None, Some(&path)).unwrap();
+        assert_eq!(extra.roots.len(), ordinary.roots.len() + 1);
+        assert_eq!(&extra.roots[..ordinary.roots.len()], ordinary.roots);
+        // A publisher-selected private base stays private, and explicit network
+        // extra CAs extend that base, rather than silently enabling public roots.
+        assert_eq!(root_store(Some(&path), None).unwrap().roots.len(), 1);
+        let mut unrelated_default = (*crate::tls_provider::tls_provider()).clone();
+        unrelated_default.cipher_suites.clear();
+        unrelated_default.kx_groups.clear();
+        unrelated_default
+            .install_default()
+            .expect("no TLS path should install an implicit provider");
+        let config = tls_config(None, None).unwrap();
+        assert!(!config.crypto_provider().cipher_suites.is_empty());
+        assert!(!config.crypto_provider().kx_groups.is_empty());
+        assert!(rustls::crypto::CryptoProvider::get_default()
+            .unwrap()
+            .cipher_suites
+            .is_empty());
     }
 }

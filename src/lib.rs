@@ -12,6 +12,8 @@ pub use error::{error_kind, Error, ErrorKind};
 mod resume;
 pub mod selection;
 pub mod signatures;
+mod tls_provider;
+mod workspace_lock;
 pub use resume::Transfer;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -102,27 +104,28 @@ impl Source for HttpsSource {
                 .ok_or("source must be the official HTTPS origin")?,
         )?;
         events::artifact(url.strip_prefix(ORIGIN).unwrap(), "head", 0, None)?;
-        let response = self.0.head(url).set("Accept-Encoding", "identity").call();
+        let response = self
+            .0
+            .head(url)
+            .header("Accept-Encoding", "identity")
+            .call();
         events::check()?;
         let response = match response {
             Ok(r) => r,
-            Err(ureq::Error::Status(405 | 501, _)) => return Ok(None),
+            Err(ureq::Error::StatusCode(405 | 501)) => return Ok(None),
             Err(e) => return Err(network::transport_error(e)),
         };
-        if response.status() != 200 {
+        if response.status().as_u16() != 200 {
             return Err(Error::new(ErrorKind::Network, "HEAD did not return HTTP 200").into());
         }
-        if response
-            .header("Content-Encoding")
-            .is_some_and(|v| v != "identity")
-        {
+        if crate::network::header(&response, "Content-Encoding")?.is_some_and(|v| v != "identity") {
             return Err(Error::new(
                 ErrorKind::Integrity,
                 "HEAD response uses an unexpected encoding",
             )
             .into());
         }
-        let values = response.all("Content-Length");
+        let values = crate::network::headers(&response, "Content-Length")?;
         if values.is_empty() {
             return Ok(None);
         }
@@ -172,19 +175,18 @@ impl Source for HttpsSource {
         let response = self.0.get(url).call();
         events::check()?;
         let response = response.map_err(network::transport_error)?;
-        if response.status() != 200 {
+        if response.status().as_u16() != 200 {
             return Err("source did not return HTTP 200".into());
         }
         events::artifact(
             path,
             "download",
             0,
-            response
-                .header("Content-Length")
+            crate::network::header(&response, "Content-Length")?
                 .and_then(|s| s.parse::<u64>().ok()),
         )?;
         copy_bounded(
-            network::NetworkReader(response.into_reader()),
+            network::NetworkReader(response.into_body().into_reader()),
             &mut events::ProgressWriter {
                 inner: output,
                 path: path.into(),
