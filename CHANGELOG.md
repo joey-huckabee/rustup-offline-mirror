@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-14
+
 ### Fixed
 
 - Request identity encoding for publication verification GETs and refuse any

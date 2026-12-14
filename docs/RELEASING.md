@@ -369,6 +369,31 @@ tag/run if this refusal occurs. Signing completed before the owner-approval wait
 no collector recovery or manual release creation was needed. Historical 0.6.0
 ordering/recovery evidence above remains unchanged.
 
+## 0.6.2 maintenance release
+
+Owner authorization, 2026-12-14: prepare one patch release PR from current main,
+with the package version and both lock root entries at 0.6.2, dated changelog
+and [versioned notes](releases/v0.6.2.md). Keep Unreleased empty. Include the
+merged ureq 3.6/Rustls 0.23.49 explicit-ring migration, identity-only HTTP
+encoding, workspace/catalog lock release and serde_json 1.0.157 maintenance.
+The separate blocked OpenPGP manifest work in draft PR #104 is excluded.
+
+Require all checks, a clean package audit and the exact-head Trusted publishing
+dry run green, including five native targets, the .crate, Cargo SBOM and single
+seven-entry SHA256SUMS. This is the first planned release with the additional
+SHA256SUMS.asc: ten assets, seven checksum entries and eight Sigstore subjects.
+PR tests use throwaway signing keys; actual owner-secret signing, approval,
+publication and public verification can be established only after an authorized
+tag run. Preserve every earlier release layout and asset.
+
+Prepare and report only; do not merge, tag, publish or push main. After the owner
+merges, qualify the actual merge commit and dispatch the full corpus on that head
+if no qualifying weekly covers its watched files. Do not tag before main CI and
+the corpus release gate pass. The public-download workflow defaults to the current
+published v0.6.1 while this PR is pending, so its PR checks never request unpublished
+assets. After publication, update that default to v0.6.2 in the publication record
+and verify all ten assets and both signature systems. Never mark 0.6.2 live early.
+
 ## Before merge and publication
 
 The [tracked crate corpus](CORPUS.md) is a release gate: the latest weekly must
