@@ -75,7 +75,7 @@ for a large mirror because existence alone does not prove integrity.
   remain disabled. A server unable to supply valid ranges falls back only for
   `200`/`416`; protocol errors are reported explicitly.
 - This is per-output resume, not a global/shared artifact cache, retention/pruning,
-  channel update, independent signature verification or resumable upload feature.
+  channel update, signature freshness service or resumable upload feature.
 
 ## Validation
 
