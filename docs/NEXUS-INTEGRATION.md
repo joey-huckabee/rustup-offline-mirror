@@ -88,7 +88,7 @@ No TLS verification or authentication is disabled by this flag.
 The publisher now accepts:
 
 ```sh
-python3 scripts/publish_raw.py \
+rust-mirror publish \
   --source ./snapshot/mirror \
   --base-url https://nexus.example.local/repository/rust-toolchains/snapshot-001 \
   --ca-file /path/to/internal-ca-bundle.pem

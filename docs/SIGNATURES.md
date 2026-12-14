@@ -77,8 +77,9 @@ matching authenticated dated manifest, never from today's moving channel.
 Offline `load_plan`/`assemble` and publication cannot repair missing signatures.
 They refuse unless the explicit unsigned policy is already recorded. A new
 verified generation must be assembled online before publication of an old mirror
-without sidecars. Publication re-verifies local manifest bytes before remote
-writes. Evidence is diagnostic, not permission to skip cryptographic verification.
+without sidecars. The native Rust publisher re-verifies local manifest bytes before remote
+writes. Legacy stdlib Python HTTP proof helpers do not implement OpenPGP; use the
+Rust publisher for authenticated publication. Evidence is diagnostic, not permission to skip cryptographic verification.
 
 ## Upgrade and dependency gate
 

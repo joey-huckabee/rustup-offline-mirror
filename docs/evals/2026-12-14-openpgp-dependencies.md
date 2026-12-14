@@ -143,3 +143,10 @@ ineligible; do not normalize the temporary source to that registry version.
 | zlib-rs | 0.6.9 | Zlib | 1.75 |
 
 Machine-readable source/license inventory: [JSON](2026-12-14-openpgp-dependencies.json).
+
+The optional full license audit of the fuzz workspace also exposes two pre-existing
+conditions: its private package declares no license, and approved fuzz-only
+libfuzzer-sys 0.4.13 carries `(MIT OR Apache-2.0) AND NCSA`, outside the product's
+allowlist. Neither is introduced by this feature or enters the shipped graph;
+no exception was added. The fuzz advisory check passes. The product license
+check passes for every newly added transitive package.

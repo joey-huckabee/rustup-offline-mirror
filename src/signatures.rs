@@ -218,6 +218,7 @@ fn verify_pinned(
         }
         binding
             .embedded_signature()
+            .filter(|cross| active(cross, at))
             .ok_or_else(|| refusal("missing signing subkey cross-certification"))?
             .verify_primary_key_binding(&sub.key, primary)
             .map_err(|_| refusal("invalid signing subkey cross-certification"))?;
