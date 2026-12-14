@@ -186,3 +186,9 @@ no release records are fabricated.
   preserving reviewed head `6706689c997ab1f442af857771aa98eb16c08a54`.
 - Shared-link checks after the central conventions merge were completed on
   2026-11-01 as recorded above; recheck affected links when documentation targets change.
+
+## 0.6.2 release candidate
+
+| ID | Requirement and source | Implementation / documentation | Evidence | Status and limits |
+| --- | --- | --- | --- | --- |
+| ROM-REQ-071 | Owner-authorized 0.6.2 maintenance release from main, excluding draft #104; qualify the first ten-asset OpenPGP-checksum release. Source: owner, 2026-12-14. | [Notes](releases/v0.6.2.md); [policy](RELEASING.md#062-maintenance-release); root/fuzz lock versions and unchanged signing pipeline. | Exact release-PR checks, package audit, full corpus and Trusted publishing dry run; existing network/lock regressions. | Candidate qualification; owner merge/tag/publication and first real OpenPGP secret provisioning remain separate. No published-0.6.2 claim. |

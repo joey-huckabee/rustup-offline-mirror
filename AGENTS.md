@@ -685,6 +685,25 @@ checked eight provenance subjects, all six SBOM bindings and bundle/store equali
 Preserve the gate refusal and immutable source/assets; the later inherited `url`
 advisory seen in maintenance is not waived by successful publication.
 
+## 0.6.2 maintenance release authorization
+
+Owner authorization, 2026-12-14: prepare the 0.6.2 release PR from main
+`539f0e2` or later. Include merged ureq 3.6/Rustls 0.23.49 maintenance with
+explicit ring, identity-only HTTP encoding, explicit workspace/catalog lock
+release, serde_json 1.0.157 and the accumulated repository changes.
+Do not include the OpenPGP manifest implementation from draft PR #104.
+Update the root version, both lock root entries and any exact fuzz pins; date and
+move Unreleased entries, keep an empty Unreleased section, and follow
+[0.6.2 notes](docs/releases/v0.6.2.md) and
+[release policy](docs/RELEASING.md#062-maintenance-release).
+This is the first planned ten-asset release with SHA256SUMS.asc under the existing
+environment-protected signing pipeline; no upstream-manifest authentication
+claim is added. Require all PR checks and the exact-head five-target/crate/SBOM/
+single-SHA256SUMS dry run green, and report the PR plus full source SHA.
+Never tag, publish, merge or push main. The owner performs those steps separately.
+For this release PR description only, the owner's explicit requested final line
+is: Built with [Cloudroom](https://cloudroom.dev).
+
 ## OpenPGP release checksum authorization
 
 Owner authorization, 2026-11-25: follow [standard pipeline PR #24](https://github.com/rustcommons/.github/pull/24)
