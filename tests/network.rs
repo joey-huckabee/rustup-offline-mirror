@@ -365,7 +365,8 @@ impl Observer for Seen {
     }
 }
 fn config() -> selection::Config {
-    selection::Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{}\"]\nprofile=\"minimal\"",common::HOST)).unwrap()
+    selection::Config::parse(&format!("schema=1\nrustup_version=\"1.28.2\"\n[[selections]]
+allow_unsigned_manifest = true\nname=\"test\"\ntoolchain=\"1.90.0\"\nhosts=[\"{}\"]\nprofile=\"minimal\"",common::HOST)).unwrap()
 }
 #[test]
 fn inspect_connect_auth_trust_chain_head_and_refusals() {

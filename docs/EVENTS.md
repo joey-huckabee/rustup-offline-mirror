@@ -299,3 +299,8 @@ including these command-report fields. This rule does not relax the strict saved
 plan schema. Persist the plan file produced by the command, not an enriched CLI
 report. Library callers obtain typed warnings through the method; `FrozenPlan`,
 `ExplainReport` and `SyncReport` gain no fields. See [crate semantics](CRATES.md).
+
+Manifest authentication adds typed result error kind `signature`. Plan/catalog
+and sync reports include per-manifest verification evidence and the explicit
+unsigned policy; evidence is recomputed from original bytes, not trusted as a
+claim. See [SIGNATURES.md](SIGNATURES.md).

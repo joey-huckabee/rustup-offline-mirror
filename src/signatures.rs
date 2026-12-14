@@ -69,9 +69,10 @@ fn active(sig: &Signature, at: u64) -> bool {
     sig.created().is_some_and(|t| {
         let created = u64::from(t.as_secs());
         created <= at
-            && sig
-                .signature_expiration_time()
-                .is_none_or(|d| d.as_secs().is_none_or(|seconds| seconds == 0 || at < created + u64::from(seconds)))
+            && sig.signature_expiration_time().is_none_or(|d| {
+                d.as_secs()
+                    .is_none_or(|seconds| seconds == 0 || at < created + u64::from(seconds))
+            })
     })
 }
 fn latest<'a>(signatures: impl Iterator<Item = &'a Signature>, at: u64) -> Result<&'a Signature> {
@@ -82,9 +83,10 @@ fn latest<'a>(signatures: impl Iterator<Item = &'a Signature>, at: u64) -> Resul
 }
 fn lifetime(created: u64, binding: &Signature, at: u64) -> Result<()> {
     if at < created
-        || binding
-            .key_expiration_time()
-            .is_some_and(|d| d.as_secs().is_some_and(|seconds| seconds != 0 && at >= created + u64::from(seconds)))
+        || binding.key_expiration_time().is_some_and(|d| {
+            d.as_secs()
+                .is_some_and(|seconds| seconds != 0 && at >= created + u64::from(seconds))
+        })
     {
         return Err(refusal(
             "release key or subkey was expired or not yet valid at signing time",
@@ -229,4 +231,282 @@ fn verify_pinned(
         signer_fingerprint: Some(signer),
         signature_created_at: Some(at),
     })
+}
+
+pub(crate) fn invalid(message: &str) -> Box<dyn std::error::Error + Send + Sync> {
+    refusal(message)
+}
+/// Fetch only the matching sidecar from the fixed official origin and authenticate
+/// before returning it. Opt-out permits HTTP 404 only, never transport failures or
+/// malformed present signatures. Verification itself never makes requests.
+pub(crate) fn fetch(
+    source: &(impl crate::Source + ?Sized),
+    path: &str,
+    manifest: &[u8],
+    allow: bool,
+) -> Result<Vec<u8>> {
+    crate::safe_path(path)?;
+    let mut signature = Vec::new();
+    match source.fetch(
+        &format!("{}{path}.asc", crate::ORIGIN),
+        &mut signature,
+        ARMOR_LIMIT as u64,
+    ) {
+        Ok(()) if signature.is_empty() => return Err(refusal("empty manifest signature armor")),
+        Ok(()) => {}
+        Err(error)
+            if error
+                .downcast_ref::<Error>()
+                .and_then(|e| e.report.as_ref())
+                .and_then(|r| r.get("status"))
+                .and_then(toml::Value::as_integer)
+                == Some(404) =>
+        {
+            signature.clear();
+        }
+        Err(error) => return Err(error),
+    }
+    verify(manifest, &signature, allow)?;
+    Ok(signature)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    const MANIFEST: &[u8] = include_bytes!("../tests/fixtures/openpgp/channel-rust-1.10.0.toml");
+    const SIGNATURE: &[u8] =
+        include_bytes!("../tests/fixtures/openpgp/channel-rust-1.10.0.toml.asc");
+    #[test]
+    fn real_rust_manifest_verifies_and_mutation_missing_and_wrong_key_refuse() {
+        let evidence = verify(MANIFEST, SIGNATURE, false).unwrap();
+        assert_eq!(evidence.result, VerificationResult::Verified);
+        assert_eq!(
+            evidence.primary_fingerprint.as_deref(),
+            Some(RUST_RELEASE_FINGERPRINT)
+        );
+        assert!(evidence.signature_created_at.is_some());
+        let mut tampered = MANIFEST.to_vec();
+        tampered[0] ^= 1;
+        assert!(verify(&tampered, SIGNATURE, false).is_err());
+        assert!(verify(MANIFEST, b"not armor", true).is_err());
+        assert!(verify(MANIFEST, &[], false).is_err());
+        assert_eq!(
+            verify(MANIFEST, &[], true).unwrap().result,
+            VerificationResult::AllowedUnsigned
+        );
+        assert!(verify_pinned(
+            MANIFEST,
+            SIGNATURE,
+            false,
+            RUST_RELEASE_KEY.as_bytes(),
+            &"0".repeat(40)
+        )
+        .is_err());
+        // Refreshing armor headers preserves the actual primary identity.
+        let refreshed = RUST_RELEASE_KEY.replacen(
+            "-----BEGIN PGP PUBLIC KEY BLOCK-----",
+            "-----BEGIN PGP PUBLIC KEY BLOCK-----\nComment: refreshed same-key copy",
+            1,
+        );
+        assert!(verify_with_key(MANIFEST, SIGNATURE, false, refreshed.as_bytes()).is_ok());
+    }
+}
+
+#[cfg(test)]
+mod policy_tests {
+    use super::*;
+    use pgp::{
+        composed::SignedSecretKey,
+        crypto::hash::HashAlgorithm,
+        packet::{KeyFlags, SignatureConfig, Subpacket, SubpacketData},
+        types::{ExpirationDuration, Password, Timestamp},
+    };
+    fn config(secret: &SignedSecretKey, kind: SignatureType, at: u32) -> SignatureConfig {
+        let mut cfg =
+            SignatureConfig::v4(kind, secret.primary_key.algorithm(), HashAlgorithm::Sha512);
+        cfg.hashed_subpackets.push(
+            Subpacket::regular(SubpacketData::SignatureCreationTime(Timestamp::from_secs(
+                at,
+            )))
+            .unwrap(),
+        );
+        cfg
+    }
+    fn material() -> (SignedSecretKey, SignedPublicKey, Vec<u8>, u32) {
+        // Publicly distributed upstream test material, never a production key.
+        let (secret, _) = SignedSecretKey::from_armor_single(
+            include_bytes!("../tests/fixtures/openpgp/alice-test-secret.asc").as_slice(),
+        )
+        .unwrap();
+        let public = secret.to_public_key();
+        let at = secret.primary_key.created_at().as_secs() + 10;
+        let signature = config(&secret, SignatureType::Binary, at)
+            .sign(
+                &secret.primary_key,
+                &Password::empty(),
+                b"manifest".as_slice(),
+            )
+            .unwrap();
+        (
+            secret,
+            public,
+            DetachedSignature::new(signature)
+                .to_armored_bytes(Default::default())
+                .unwrap(),
+            at,
+        )
+    }
+    fn check(public: &SignedPublicKey, signature: &[u8]) -> Result<ManifestVerification> {
+        verify_pinned(
+            b"manifest",
+            signature,
+            false,
+            &public.to_armored_bytes(Default::default()).unwrap(),
+            &hex::encode_upper(public.fingerprint().as_bytes()),
+        )
+    }
+    #[test]
+    fn valid_signature_from_a_revoked_primary_is_refused() {
+        let (secret, mut public, signature, at) = material();
+        check(&public, &signature).unwrap();
+        public.details.revocation_signatures.push(
+            config(&secret, SignatureType::KeyRevocation, at - 1)
+                .sign_key(&secret.primary_key, &Password::empty(), &public.primary_key)
+                .unwrap(),
+        );
+        let error = check(&public, &signature).unwrap_err();
+        assert_eq!(crate::error_kind(error.as_ref()), ErrorKind::Signature);
+        assert!(error.to_string().contains("revoked"));
+    }
+    #[test]
+    fn expired_primary_refused_and_same_primary_expiry_refresh_accepted() {
+        let (secret, mut public, signature, at) = material();
+        let created = secret.primary_key.created_at().as_secs();
+        let mut flags = KeyFlags::default();
+        flags.set_sign(true);
+        flags.set_certify(true);
+        let mut binding = config(&secret, SignatureType::CertPositive, created + 1);
+        binding
+            .hashed_subpackets
+            .push(Subpacket::regular(SubpacketData::KeyFlags(flags.clone())).unwrap());
+        binding.hashed_subpackets.push(
+            Subpacket::regular(SubpacketData::KeyExpirationTime(
+                ExpirationDuration::try_from(std::time::Duration::from_secs(2)).unwrap(),
+            ))
+            .unwrap(),
+        );
+        let certification = binding
+            .sign_certification(
+                &secret.primary_key,
+                &public.primary_key,
+                &Password::empty(),
+                Tag::UserId,
+                &public.details.users[0].id,
+            )
+            .unwrap();
+        for user in &mut public.details.users {
+            user.signatures.clear();
+        }
+        public.details.direct_signatures.clear();
+        public.details.users[0].signatures.push(certification);
+        assert!(check(&public, &signature)
+            .unwrap_err()
+            .to_string()
+            .contains("expired"));
+        let mut refreshed = config(&secret, SignatureType::CertPositive, at - 1);
+        refreshed
+            .hashed_subpackets
+            .push(Subpacket::regular(SubpacketData::KeyFlags(flags)).unwrap());
+        let certification = refreshed
+            .sign_certification(
+                &secret.primary_key,
+                &public.primary_key,
+                &Password::empty(),
+                Tag::UserId,
+                &public.details.users[0].id,
+            )
+            .unwrap();
+        public.details.users[0].signatures.push(certification);
+        check(&public, &signature).unwrap();
+        assert!(validate_key(&public.to_armored_bytes(Default::default()).unwrap()).is_err());
+    }
+    #[test]
+    fn signing_subkey_expiry_revocation_and_cross_certification_are_enforced() {
+        let (secret, mut public, _, at) = material();
+        let (bob, _) = SignedSecretKey::from_armor_single(
+            include_bytes!("../tests/fixtures/openpgp/bob-test-secret.asc").as_slice(),
+        )
+        .unwrap();
+        let primary = &secret.primary_key;
+        let material = &bob.primary_key;
+        let sub = pgp::packet::PublicSubkey::new(
+            primary.version(),
+            primary.algorithm(),
+            Timestamp::from_secs(primary.created_at().as_secs() + 1),
+            None,
+            material.public_params().clone(),
+        )
+        .unwrap();
+        let signing =
+            pgp::packet::SecretSubkey::new(sub.clone(), material.secret_params().clone()).unwrap();
+        let signature = config(&secret, SignatureType::Binary, at)
+            .sign(&signing, &Password::empty(), b"manifest".as_slice())
+            .unwrap();
+        let signature = DetachedSignature::new(signature)
+            .to_armored_bytes(Default::default())
+            .unwrap();
+        let cross = config(&secret, SignatureType::KeyBinding, at - 2)
+            .sign_primary_key_binding(&signing, &sub, &Password::empty(), &public.primary_key)
+            .unwrap();
+        let mut flags = KeyFlags::default();
+        flags.set_sign(true);
+        let mut cfg = config(&secret, SignatureType::SubkeyBinding, at - 1);
+        cfg.hashed_subpackets
+            .push(Subpacket::regular(SubpacketData::KeyFlags(flags)).unwrap());
+        cfg.hashed_subpackets
+            .push(Subpacket::regular(SubpacketData::EmbeddedSignature(Box::new(cross))).unwrap());
+        let binding = cfg
+            .clone()
+            .sign_subkey_binding(primary, &public.primary_key, &Password::empty(), &sub)
+            .unwrap();
+        public.public_subkeys.clear();
+        public
+            .public_subkeys
+            .push(pgp::composed::SignedPublicSubKey::new(
+                sub.clone(),
+                vec![binding.clone()],
+            ));
+        assert_eq!(
+            check(&public, &signature).unwrap().signer_fingerprint,
+            Some(hex::encode_upper(sub.fingerprint().as_bytes()))
+        );
+        let revocation = config(&secret, SignatureType::SubkeyRevocation, at - 1)
+            .sign_subkey_binding(primary, &public.primary_key, &Password::empty(), &sub)
+            .unwrap();
+        public.public_subkeys[0].signatures.push(revocation);
+        assert!(check(&public, &signature)
+            .unwrap_err()
+            .to_string()
+            .contains("revoked"));
+        cfg.hashed_subpackets.push(
+            Subpacket::regular(SubpacketData::KeyExpirationTime(
+                ExpirationDuration::try_from(std::time::Duration::from_secs(2)).unwrap(),
+            ))
+            .unwrap(),
+        );
+        let expired = cfg
+            .sign_subkey_binding(primary, &public.primary_key, &Password::empty(), &sub)
+            .unwrap();
+        public.public_subkeys[0].signatures = vec![expired];
+        assert!(check(&public, &signature)
+            .unwrap_err()
+            .to_string()
+            .contains("expired"));
+        public.public_subkeys[0].signatures = vec![binding];
+        let mut tampered = signature.clone();
+        let pos = tampered.iter().position(|c| *c == b'\n').unwrap() + 3;
+        tampered[pos] = b'!';
+        assert!(check(&public, &tampered).is_err());
+        assert!(verify(b"manifest", &signature, true).is_err());
+    }
 }

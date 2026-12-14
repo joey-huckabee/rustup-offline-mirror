@@ -46,6 +46,9 @@ pub struct Report {
 #[derive(Debug, Serialize)]
 /// Frozen identity of one selection in a synchronization report.
 pub struct SelectionStatus {
+    /// Per-manifest authentication result and the explicitly recorded opt-out.
+    pub verification: Option<crate::signatures::ManifestVerification>,
+
     /// Configuration selection label.
     pub name: String,
     /// Originally requested selector, which may be a moving channel.
@@ -335,10 +338,11 @@ fn named(names: &[&str]) -> BTreeSet<PathBuf> {
     names.iter().map(PathBuf::from).collect()
 }
 fn plan_hash(p: &Plan) -> Result<String> {
-    Ok(sha256(toml::to_string_pretty(p)?.as_bytes()))
+    super::plan_identity(p)
 }
 fn record(p: &Plan) -> ToolchainRecord {
     ToolchainRecord {
+        verification: p.verification.clone(),
         selection: p.selection.clone(),
         release: p.resolved_release.clone(),
         date: p.date.clone(),
@@ -437,6 +441,7 @@ fn result(
             frozen: plans
                 .iter()
                 .map(|p| SelectionStatus {
+                    verification: p.plan.verification.clone(),
                     name: p.plan.selection.name.clone(),
                     requested: p.plan.selection.toolchain.clone(),
                     pinned_toolchain: p.plan.pinned_toolchain.clone(),
@@ -610,7 +615,9 @@ fn run_inner(
     } else {
         "start new mirror"
     })?;
-    let old = previous.map(collection::read_input).transpose()?;
+    let old = previous
+        .map(|p| collection::read_input_with_source(p, source))
+        .transpose()?;
     if old
         .as_ref()
         .is_some_and(|i| i.rustup != config.rustup_version)
@@ -670,7 +677,7 @@ fn run_inner(
         children(&plan_root, &allowed_indices)?;
         let mut plans = Vec::new();
         for (index, selected) in config.selections.iter().enumerate() {
-            let p = super::load_plan(&plan_root.join(index.to_string()))?;
+            let p = super::load_plan_with_source(&plan_root.join(index.to_string()), source)?;
             if p.plan.selection != *selected
                 || p.plan.rustup_version != config.rustup_version
                 || p.plan.max_download_bytes != config.max_download_bytes
