@@ -1055,7 +1055,7 @@ profile="minimal"
                     source: PathBuf::from(&path),
                     _cache: None,
                     bytes: data.len() as u64,
-                    sha256: sha256(&data),
+                    sha256: sha256(data),
                 },
             );
         }

@@ -131,6 +131,7 @@ fn verify_pinned(
     armor: &[u8],
     fingerprint: &str,
 ) -> Result<ManifestVerification> {
+    let key = key(armor, fingerprint)?;
     if signature.is_empty() {
         if !allow_unsigned_manifest {
             return Err(refusal("missing manifest .asc; unsigned historical manifests require --allow-unsigned-manifest"));
@@ -148,7 +149,6 @@ fn verify_pinned(
             "manifest or armored signature exceeds verification limits",
         ));
     }
-    let key = key(armor, fingerprint)?;
     let (mut signatures, _) = DetachedSignature::from_armor_many(signature)
         .map_err(|_| refusal("malformed manifest signature armor"))?;
     let sig = signatures
@@ -509,5 +509,12 @@ mod policy_tests {
         tampered[pos] = b'!';
         assert!(check(&public, &tampered).is_err());
         assert!(verify(b"manifest", &signature, true).is_err());
+        assert!(verify_with_key(
+            b"manifest",
+            &[],
+            true,
+            &public.to_armored_bytes(Default::default()).unwrap()
+        )
+        .is_err());
     }
 }

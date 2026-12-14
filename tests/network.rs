@@ -1044,7 +1044,11 @@ fn manifest_signature_refusal_is_typed_in_events_and_explicit_opt_out_is_frozen(
     for allow in [false, true] {
         let root = t.path().join(if allow { "unsigned" } else { "strict" });
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_rust-mirror"));
-        cmd.args(["--events", "jsonl", "plan", "--config"])
+        cmd.args(["--events", "jsonl"]);
+        if allow {
+            cmd.arg("--allow-unsigned-manifest");
+        }
+        cmd.args(["plan", "--config"])
             .arg(&file)
             .args(["--selection", &cfg.selections[0].name, "--output"])
             .arg(&root)
@@ -1060,9 +1064,6 @@ fn manifest_signature_refusal_is_typed_in_events_and_explicit_opt_out_is_frozen(
             .arg(proxy.dir.path().join("ca.pem"))
             .env("FIXTURE_PROXY_USER", "proxy-user")
             .env("FIXTURE_PROXY_PASS", "proxy-secret");
-        if allow {
-            cmd.arg("--allow-unsigned-manifest");
-        }
         let output = cmd.output().unwrap();
         let events: Vec<serde_json::Value> = String::from_utf8(output.stdout)
             .unwrap()
@@ -1076,6 +1077,7 @@ fn manifest_signature_refusal_is_typed_in_events_and_explicit_opt_out_is_frozen(
             events.last(),
             String::from_utf8_lossy(&output.stderr)
         );
+        assert_eq!(events.first().unwrap()["command"], "plan");
         if allow {
             let plan = selection::load_plan(&root).unwrap().plan;
             assert!(plan.selection.allow_unsigned_manifest);
