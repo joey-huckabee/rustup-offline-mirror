@@ -501,7 +501,7 @@ pub fn run_forced(
             if prior.starts_with(&target) || target.starts_with(&prior) {
                 return Err("force output and previous mirror must not overlap".into());
             }
-            collection::read_input(previous)?;
+            collection::read_input_with_source(previous, source)?;
         }
         let guard = lock(output)?;
         // Validate the full destructive scope before deleting anything. Never follow
@@ -868,11 +868,16 @@ fn run_inner(
         inputs.push(mirror);
     }
     stage("verify and assemble generation")?;
-    let (inventory, files) = collection::prepare(&inputs, previous, config.max_download_bytes)?;
+    let (inventory, files) =
+        collection::prepare(&inputs, previous, config.max_download_bytes, source)?;
     let completed = output.join("mirror");
     let status = if exists(&completed)? {
-        collection::read_input(&completed)?;
-        if read_inventory(&completed)? != inventory {
+        let authenticated = collection::read_input(&completed)?;
+        let mut actual = read_inventory(&completed)?;
+        // Pre-feature inventories have no derived evidence. Recompute it without
+        // rewriting a completed generation or changing any original proof bytes.
+        actual.toolchains = authenticated.records;
+        if actual != inventory {
             return Err(
                 "completed sync generation differs from frozen run; refusing overwrite".into(),
             );

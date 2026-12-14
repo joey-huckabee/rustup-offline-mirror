@@ -780,9 +780,12 @@ fn load_plan_inner(root: &Path, source: Option<&dyn Source>) -> Result<ResolvedP
             .is_some_and(|v| v.result == crate::signatures::VerificationResult::AllowedUnsigned)
     {
         if let Some(source) = source {
+            // Frozen moving channels must recover the historical sidecar, never
+            // today's root alias. Numeric selectors retain their canonical path.
+            let signature_source = Toolchain::parse(&plan.pinned_toolchain)?.manifest_path();
             meta.signature = crate::signatures::fetch(
                 source,
-                &plan.metadata_source,
+                &signature_source,
                 &meta.manifest,
                 plan.selection.allow_unsigned_manifest,
             )?;
@@ -957,8 +960,13 @@ fn fetch_with_resume(
     let session = crate::resume::Session::open(output, plan, resume)?;
     let completed = output.join("mirror");
     if fs::symlink_metadata(&completed).is_ok() {
+        for path in metadata.keys().filter(|path| path.ends_with(".asc")) {
+            if !completed.join(path).try_exists()? {
+                return Err(crate::signatures::invalid("completed snapshot lacks its manifest .asc; use online assembly to create a repaired generation"));
+            }
+        }
         crate::resume::validate_tree(&completed, &expected)?;
-        let actual: SelectionSnapshot = toml::from_str(std::str::from_utf8(&read_file(
+        let mut actual: SelectionSnapshot = toml::from_str(std::str::from_utf8(&read_file(
             &completed.join("snapshot.toml"),
             SMALL_LIMIT,
         )?)?)?;
@@ -999,6 +1007,9 @@ fn fetch_with_resume(
             });
         }
         files.sort_by(|a, b| a.path.cmp(&b.path));
+        if actual.verification.is_none() {
+            actual.verification = plan.verification.clone();
+        }
         if actual != snapshot(plan, files) {
             return Err(crate::Error::new(
                 crate::ErrorKind::Integrity,

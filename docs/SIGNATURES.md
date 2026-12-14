@@ -74,6 +74,10 @@ signature hashes and lengths must still match. Present invalid sidecars are neve
 replaced. Missing moving/numeric alias signatures are recovered only from the
 matching authenticated dated manifest, never from today's moving channel.
 
+Completed fetch/sync outputs are reverified without rewriting their original
+inventories. If an already-completed output lacks sidecars, use online assembly
+to produce a repaired generation instead of modifying its original proof.
+
 Offline `load_plan`/`assemble` and publication cannot repair missing signatures.
 They refuse unless the explicit unsigned policy is already recorded. A new
 verified generation must be assembled online before publication of an old mirror

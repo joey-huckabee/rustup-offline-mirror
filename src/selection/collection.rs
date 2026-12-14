@@ -696,8 +696,17 @@ pub(super) fn prepare(
     inputs: &[PathBuf],
     previous: Option<&Path>,
     max_bytes: u64,
+    source: &impl crate::Source,
 ) -> Result<(CollectionSnapshot, BTreeMap<String, Entry>)> {
-    prepare_inner(inputs, previous, max_bytes, None)
+    let cache = std::sync::Arc::new(tempfile::tempdir()?);
+    let (inventory, mut files) =
+        prepare_inner(inputs, previous, max_bytes, Some((source, cache.path())))?;
+    for entry in files.values_mut() {
+        if entry.source.starts_with(cache.path()) {
+            entry._cache = Some(cache.clone());
+        }
+    }
+    Ok((inventory, files))
 }
 fn prepare_inner(
     inputs: &[PathBuf],

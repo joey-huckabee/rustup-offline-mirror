@@ -213,3 +213,228 @@ fn assembly_and_publication_require_the_recorded_unsigned_policy() {
         source_inventory
     );
 }
+
+#[test]
+fn old_completed_inventories_are_reverified_without_rewriting_original_proofs() {
+    let t = tempfile::tempdir().unwrap();
+    let mut cfg = config(true);
+    cfg.selections[0].toolchain = "1.90.0".into();
+    let f = Fixture::new();
+    let root = t.path().join("plan");
+    selection::resolve(&cfg, "signed", &f)
+        .unwrap()
+        .save(&root)
+        .unwrap();
+    let output = t.path().join("fetch");
+    let mirror = selection::fetch(&root, &output, &f).unwrap();
+    let path = mirror.join("snapshot.toml");
+    let mut inventory: selection::SelectionSnapshot =
+        toml::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    inventory.verification = None;
+    fs::write(&path, toml::to_string_pretty(&inventory).unwrap()).unwrap();
+    let original = fs::read(&path).unwrap();
+    selection::fetch_resuming(&root, &output, &f).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), original);
+
+    let output = t.path().join("sync");
+    let synced = selection::sync::run(&cfg, None, &output, false, &f).unwrap();
+    let path = synced.mirror.join("snapshot.toml");
+    let mut inventory: selection::collection::CollectionSnapshot =
+        toml::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+    for r in &mut inventory.toolchains {
+        r.verification = None;
+    }
+    fs::write(&path, toml::to_string_pretty(&inventory).unwrap()).unwrap();
+    let original = fs::read(&path).unwrap();
+    assert_eq!(
+        selection::sync::run(&cfg, None, &output, true, &f)
+            .unwrap()
+            .report
+            .status,
+        "validated"
+    );
+    assert_eq!(fs::read(&path).unwrap(), original);
+}
+
+#[test]
+fn resume_reauthenticates_a_missing_old_cache_signature_before_archive_requests() {
+    let t = tempfile::tempdir().unwrap();
+    let root = t.path().join("old");
+    let mut plan = selection::resolve(&config(false), "signed", &source()).unwrap();
+    plan.plan.verification = None;
+    plan.save(&root).unwrap();
+    fs::remove_file(root.join("manifest.asc")).unwrap();
+    // The fixture intentionally has no real 1.40 archives. Both attempts must
+    // reach that payload boundary after authentication, without refreshing hashes.
+    let source = Recorded {
+        f: source(),
+        urls: Mutex::new(vec![]),
+    };
+    let output = t.path().join("fetch");
+    for resume in [false, true] {
+        source.urls.lock().unwrap().clear();
+        let error = if resume {
+            selection::fetch_resuming(&root, &output, &source)
+        } else {
+            selection::fetch(&root, &output, &source)
+        }
+        .unwrap_err();
+        assert_eq!(
+            rust_mirror::error_kind(error.as_ref()),
+            ErrorKind::Network,
+            "{error}"
+        );
+        let urls = source.urls.lock().unwrap();
+        assert_eq!(
+            urls[0],
+            format!("{ORIGIN}dist/channel-rust-1.40.0.toml.asc")
+        );
+        assert!(
+            urls.iter()
+                .skip(1)
+                .all(|url| url.ends_with(".tar.gz") || url.ends_with(".tar.xz")),
+            "{urls:?}"
+        );
+    }
+    assert!(!root.join("manifest.asc").exists());
+}
+
+#[test]
+fn online_assembly_repairs_old_sidecars_before_enforcing_the_signed_archive_closure() {
+    let t = tempfile::tempdir().unwrap();
+    let input = t.path().join("old");
+    fs::create_dir(&input).unwrap();
+    let plan = selection::resolve(&config(false), "signed", &source())
+        .unwrap()
+        .plan;
+    let mut files = Vec::new();
+    let mut add = |path: String, data: &[u8]| {
+        let target = input.join(&path);
+        fs::create_dir_all(target.parent().unwrap()).unwrap();
+        fs::write(target, data).unwrap();
+        files.push(rust_mirror::SnapshotFile {
+            path,
+            sha256: hash(data),
+            bytes: data.len() as u64,
+        });
+    };
+    for path in [
+        &plan.metadata_source,
+        &format!("dist/{}/channel-rust-1.40.0.toml", plan.date),
+    ] {
+        add(path.to_string(), MANIFEST);
+        add(format!("{path}.sha256"), hash(MANIFEST).as_bytes());
+    }
+    let mut fixture = source();
+    fixture.files.insert(
+        format!("{ORIGIN}dist/{}/channel-rust-1.40.0.toml.asc", plan.date),
+        SIGNATURE.to_vec(),
+    );
+    let bootstrap = format!("rustup/archive/1.28.2/{HOST}/rustup-init.sha256");
+    add(
+        bootstrap.clone(),
+        &fixture.files[&format!("{ORIGIN}{bootstrap}")],
+    );
+    // Deliberately incomplete archive closure: no large historical archives are
+    // checked in or downloaded. Authentication must succeed BEFORE this refusal.
+    let inventory = selection::SelectionSnapshot {
+        schema: 2,
+        verification: None,
+        release: plan.resolved_release,
+        date: plan.date,
+        pinned_toolchain: plan.pinned_toolchain,
+        rustup_version: plan.rustup_version,
+        selection: plan.selection,
+        files,
+    };
+    let raw = toml::to_string_pretty(&inventory).unwrap();
+    fs::write(input.join("snapshot.toml"), &raw).unwrap();
+    let roots = vec![input.clone()];
+    let offline =
+        selection::collection::assemble(&roots, None, &t.path().join("offline"), 10_000_000)
+            .unwrap_err();
+    assert_eq!(
+        rust_mirror::error_kind(offline.as_ref()),
+        ErrorKind::Signature
+    );
+    let source = Recorded {
+        f: fixture,
+        urls: Mutex::new(vec![]),
+    };
+    let online = selection::collection::assemble_with_source(
+        &roots,
+        None,
+        &t.path().join("online"),
+        10_000_000,
+        &source,
+    )
+    .unwrap_err();
+    assert_eq!(
+        rust_mirror::error_kind(online.as_ref()),
+        ErrorKind::Integrity,
+        "{online}"
+    );
+    assert!(online
+        .to_string()
+        .contains("source omits a selected artifact"));
+    assert_eq!(
+        *source.urls.lock().unwrap(),
+        vec![format!(
+            "{ORIGIN}dist/{}/channel-rust-1.40.0.toml.asc",
+            inventory.date
+        )]
+    );
+    assert_eq!(
+        fs::read_to_string(input.join("snapshot.toml")).unwrap(),
+        raw
+    );
+    assert!(!input
+        .join(format!(
+            "dist/{}/channel-rust-1.40.0.toml.asc",
+            inventory.date
+        ))
+        .exists());
+}
+
+#[test]
+fn moving_channel_resume_fetches_the_frozen_dated_signature_never_todays_alias() {
+    let t = tempfile::tempdir().unwrap();
+    let mut cfg = config(false);
+    cfg.selections[0].toolchain = "stable".into();
+    let mut f = source();
+    for (suffix, bytes) in [
+        ("", MANIFEST.to_vec()),
+        (".sha256", hash(MANIFEST).into_bytes()),
+        (".asc", SIGNATURE.to_vec()),
+    ] {
+        f.files.insert(
+            format!("{ORIGIN}dist/channel-rust-stable.toml{suffix}"),
+            bytes,
+        );
+    }
+    let mut plan = selection::resolve(&cfg, "signed", &f).unwrap();
+    plan.plan.verification = None;
+    let root = t.path().join("plan");
+    plan.save(&root).unwrap();
+    fs::remove_file(root.join("manifest.asc")).unwrap();
+    let dated = format!(
+        "{ORIGIN}dist/{}/channel-rust-stable.toml.asc",
+        plan.plan.date
+    );
+    f.files.insert(dated.clone(), SIGNATURE.to_vec());
+    // Today's alias no longer authenticates this historical manifest.
+    f.files.insert(
+        format!("{ORIGIN}dist/channel-rust-stable.toml.asc"),
+        b"changed today".to_vec(),
+    );
+    let source = Recorded {
+        f,
+        urls: Mutex::new(vec![]),
+    };
+    let loaded = selection::load_plan_with_source(&root, &source).unwrap();
+    assert_eq!(
+        loaded.plan.verification.unwrap().result,
+        VerificationResult::Verified
+    );
+    assert_eq!(*source.urls.lock().unwrap(), vec![dated]);
+}
