@@ -4,6 +4,9 @@
 
 ### Repository
 
+- Refresh the pinned OSS-Fuzz Rust builder to the current 2026-12-15 image;
+  retain the frozen nightly-2025-09-05 toolchain and existing fuzz targets.
+
 - Anchor root package includes and share the exact CI/registry payload allowlist.
   Record published 0.6.2: ten signed assets, registry/docs.rs/install and public
   GNU/musl/Windows evidence. Its original GNU registry check failed because Cargo
