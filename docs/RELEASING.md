@@ -102,8 +102,8 @@ signs and publishes the crate and all binaries. The flow is:
    every hash.
    Five native builds with every qualification gate (below), the SBOM from the clean
    frozen source with pinned cargo-cyclonedx 0.5.9, `cargo package --locked` with a
-   package audit (regular members equal to the commit, clean VCS record, no fuzz/CI
-   content) and a packaged install (version, protocol 1, typed refusal), then one
+   package audit (the exact shared `crate_payload_paths` allowlist, regular members
+   equal to the commit, clean VCS record, no fuzz/CI content) and a packaged install (version, protocol 1, typed refusal), then one
    SHA256SUMS over the .crate, the five archives and the SBOM.
 5. **Build / Checksums and attestations** (nested in the same reusable workflow; there
    is no top-level `attest` job here). Only on a v* tag push it re-verifies the tag
@@ -669,3 +669,12 @@ The five-archive layout starts with owner-authorized 0.5.2, one SHA256SUMS for
 all five. Do not backfill GNU into v0.5.1, replace its manifest/assets, add a second
 manifest or move its tag. No new crate dependency, version bump or crate publication
 is authorized by this pipeline/measurement task.
+
+## Published 0.6.2 package layout
+
+[The publication record](evals/2026-12-15-publication-0.6.2.md) preserves the failed
+GNU registry verify leg: the immutable 49-member crate contains one nested README.
+Future packages anchor root includes and have 48 intended members. Both the CI
+audit and registry checker use `release_binaries.crate_payload_paths`; only the
+exact 0.6.2 source commit allows its historical README, still checked byte for
+byte. Do not broaden the exception or treat the original publication run as green.
