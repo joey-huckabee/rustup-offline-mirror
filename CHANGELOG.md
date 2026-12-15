@@ -4,6 +4,13 @@
 
 ### Repository
 
+- Anchor root package includes and share the exact CI/registry payload allowlist.
+  Record published 0.6.2: ten signed assets, registry/docs.rs/install and public
+  GNU/musl/Windows evidence. Its original GNU registry check failed because Cargo
+  included one extra docs file, tests/corpus/README.md (49 members); preserve that
+  immutable archive with a commit-scoped byte check. Future packages have 48
+  intended members. No yank or new release; public-download default is v0.6.2.
+
 - Refresh the maintained crate corpus after the 2026-12-14 weekly upstream
   changes. Advance the yanked serde/serde_derive 1.0.229 profiles to non-yanked
   1.0.230 and qualify fresh expectations with Cargo; preserve the frozen

@@ -54,8 +54,7 @@ def verify_payload(raw, root, record):
     vcs = json.loads(files['.cargo_vcs_info.json'])
     if vcs['git']['sha1'] != record['commit'] or vcs['git'].get('dirty', False):
         raise ValueError('registry VCS differs from clean release tag')
-    allowed = {p for p in release.run('git', 'ls-tree', '-r', '--name-only', record['commit'], cwd=root).splitlines()
-               if p.startswith(('src/', 'examples/')) or p in ('Cargo.toml', 'Cargo.lock', 'README.md', 'CHANGELOG.md', 'LICENSE')}
+    allowed = release.crate_payload_paths(root, record['commit'])
     if set(files) != allowed | {'Cargo.toml.orig', '.cargo_vcs_info.json'}:
         raise ValueError('unexpected registry payload paths')
     for path in allowed:
