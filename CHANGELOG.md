@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Repository
+
+- Refresh the maintained crate corpus after the 2026-12-14 weekly upstream
+  changes. Advance the yanked serde/serde_derive 1.0.229 profiles to non-yanked
+  1.0.230 and qualify fresh expectations with Cargo; preserve the frozen
+  2026-11-13 corpus, root features and over-selection allowances.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed

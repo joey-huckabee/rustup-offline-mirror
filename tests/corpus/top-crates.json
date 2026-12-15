@@ -113,7 +113,7 @@
       "default_features": true,
       "features": [],
       "name": "serde",
-      "version": "1.0.229"
+      "version": "1.0.230"
     },
     {
       "default_features": true,
@@ -137,7 +137,7 @@
       "default_features": true,
       "features": [],
       "name": "serde_derive",
-      "version": "1.0.229"
+      "version": "1.0.230"
     },
     {
       "default_features": true,
@@ -612,6 +612,22 @@
         "reason": "0.2.18 was yanked upstream; 0.2.19 is the nearest non-yanked patch pin, retaining the existing features and defaults. This is a reviewed profile override, not a ranking refresh.",
         "source": "https://crates.io/api/v1/crates/pin-project-lite/0.2.19",
         "version": "0.2.19"
+      },
+      {
+        "checked_at": "2026-12-15",
+        "name": "serde",
+        "previous_version": "1.0.229",
+        "reason": "1.0.229 was yanked upstream; 1.0.230 is the next non-yanked patch, retaining existing features and defaults. This is a reviewed profile override, not a ranking refresh.",
+        "source": "https://crates.io/api/v1/crates/serde/1.0.230",
+        "version": "1.0.230"
+      },
+      {
+        "checked_at": "2026-12-15",
+        "name": "serde_derive",
+        "previous_version": "1.0.229",
+        "reason": "1.0.229 was yanked upstream; 1.0.230 is the next non-yanked patch, retaining existing features and defaults. This is a reviewed profile override, not a ranking refresh.",
+        "source": "https://crates.io/api/v1/crates/serde_derive/1.0.230",
+        "version": "1.0.230"
       }
     ],
     "response_sha256": "b039b3d6f5347e2ca92d2b52617979f163d5cd9538f7dea9f4fc738fd79ff64c",
