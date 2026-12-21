@@ -66,6 +66,24 @@ unresponsive event sink can prevent delivery. The GUI owns its monotonic watchdo
 stall warning, grace period and eventual process kill; no network timeout substitutes
 for that watchdog. It must keep draining both output pipes to avoid pipe deadlock.
 
+## Unsigned manifest warnings
+
+The planned 0.7.0 backend emits nonterminal `warning` events for each distinct
+manifest accepted without a signature under the explicit saved opt-out:
+
+```json
+{"type":"warning","seq":2,"elapsed_ms":10,"code":"unsigned_manifest","manifest_sha256":"<64 lowercase hex characters>","message":"unsigned manifest ... accepted under explicit allow_unsigned_manifest policy"}
+```
+
+`manifest_sha256` identifies the original bytes; it is not an authentication
+claim. The warning appears before the terminal result, which may still fail at
+a later stage. Repeated verification of the same manifest in one CLI invocation
+(or shared Control session) emits one warning. Each warning also has one plain
+stderr line in both human and JSON CLI modes. Library observers receive the event
+without library code writing directly to stderr. Preserve unknown-field/type
+tolerance; use `code` rather than parsing the human message. Malformed or bad
+present signatures are refused and never produce an unsigned acceptance warning.
+
 ## Reports and typed errors
 
 `result.report` is command-specific JSON data. Plans, catalogs, publication/preflight

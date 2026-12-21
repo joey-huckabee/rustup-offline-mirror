@@ -170,7 +170,7 @@ PUBLISHED_CRATE_EXTRAS = {
 def crate_payload_paths(source, commit):
     """One exact tracked-file policy shared by CI and registry verification."""
     tracked = set(run('git', 'ls-tree', '-r', '--name-only', commit, cwd=source).splitlines())
-    allowed = {p for p in tracked if p.startswith(('src/', 'examples/', 'tests/fixtures/openpgp/')) or
+    allowed = {p for p in tracked if p.startswith(('src/', 'examples/')) or
                p in ('Cargo.toml', 'Cargo.lock', 'README.md', 'CHANGELOG.md', 'LICENSE')}
     return allowed | (tracked & PUBLISHED_CRATE_EXTRAS.get(commit, frozenset()))
 

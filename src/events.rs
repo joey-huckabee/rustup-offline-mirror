@@ -163,6 +163,16 @@ pub enum EventKind {
         /// Sanitized human context, never raw headers.
         reason: String,
     },
+    /// Sanitized nonterminal diagnostic; clients must tolerate additive warnings.
+    #[non_exhaustive]
+    Warning {
+        /// Stable warning identifier, currently `unsigned_manifest`.
+        code: String,
+        /// SHA-256 of the original manifest accepted without a signature.
+        manifest_sha256: String,
+        /// Human context; consumers must not parse this text.
+        message: String,
+    },
     /// Last CLI event; a killed process or broken output may lack this event.
     Result {
         /// Whether the operation completed successfully.
@@ -373,6 +383,7 @@ struct Shared {
     cancel: CancelToken,
     state: Mutex<State>,
     sequence: Mutex<u64>,
+    unsigned_manifests: Mutex<std::collections::BTreeSet<String>>,
     start: Instant,
 }
 /// Per-operation context shared by all safe checkpoints and heartbeat delivery.
@@ -399,6 +410,7 @@ impl Control {
                 active: None,
             }),
             sequence: Mutex::new(0),
+            unsigned_manifests: Mutex::new(std::collections::BTreeSet::new()),
             start: Instant::now(),
         }))
     }
@@ -580,6 +592,25 @@ pub(crate) fn complete(path: &str, action: &str, bytes: Option<u64>, verified: b
             bytes,
             verified,
         })?;
+    }
+    Ok(())
+}
+pub(crate) fn unsigned_manifest(manifest: &[u8]) -> Result<()> {
+    if let Some(control) = current() {
+        let hash = crate::sha256(manifest);
+        let first = control
+            .0
+            .unsigned_manifests
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .insert(hash.clone());
+        if first {
+            control.emit(EventKind::Warning {
+                code: "unsigned_manifest".into(),
+                manifest_sha256: hash.clone(),
+                message: format!("unsigned manifest SHA-256 {hash} accepted under explicit allow_unsigned_manifest policy"),
+            })?;
+        }
     }
     Ok(())
 }

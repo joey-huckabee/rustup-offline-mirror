@@ -12,3 +12,9 @@ They are known test material, never production secrets. Tests use them in proces
 to produce genuine revocations, expiry bindings and signatures. No shell/GnuPG,
 network or additional randomness dependency is needed. Production verification
 still pins the Rust primary key and refuses these test keys.
+
+`rsa-test-secret.asc` is the public RSA v4 test vector from RFC 9580, copied from
+pgp 0.23.0 `tests/rfc9580/v4-rsa/tsk.asc` (the MIT/Apache-2.0 rPGP test suite).
+It exercises hash-policy refusals with genuine test signatures. Like Alice and
+Bob, it is public test material, never a production secret. All files in this
+folder are excluded from the published rust-mirror crate.

@@ -676,7 +676,7 @@ is authorized by this pipeline/measurement task.
 [The publication record](evals/2026-12-15-publication-0.6.2.md) preserves the failed
 GNU registry verify leg: the immutable 49-member crate contains one nested README.
 The 0.6.2 correction anchors root includes and has 48 intended members. The
-planned 0.7.0 feature also packages its explicit OpenPGP unit-test fixtures. Both the CI
+planned 0.7.0 feature keeps all OpenPGP test fixtures outside the package. Both the CI
 audit and registry checker use `release_binaries.crate_payload_paths`; only the
 exact 0.6.2 source commit allows its historical README, still checked byte for
 byte. Do not broaden the exception or treat the original publication run as green.

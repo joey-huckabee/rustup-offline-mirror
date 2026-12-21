@@ -765,7 +765,10 @@ pub fn run_with_events<W: Write + Send + 'static>(
     writer: W,
     cancel: CancelToken,
 ) -> i32 {
-    let control = Control::new(Arc::new(JsonLines::new(writer)), cancel.clone());
+    let control = Control::new(
+        Arc::new(WithWarnings(JsonLines::new(writer))),
+        cancel.clone(),
+    );
     let command = network_options::command(&args);
     if control
         .emit(EventKind::Hello {
@@ -918,7 +921,7 @@ pub fn execute(args: Vec<std::ffi::OsString>, cancel: CancelToken) -> i32 {
         let _ = writeln!(io::stderr(), "--cancel-stdin requires --events jsonl");
         return 1;
     }
-    let control = Control::new(Arc::new(Human), cancel);
+    let control = Control::new(Arc::new(WithWarnings(Human)), cancel);
     match control.run("command", || run(clean.into_iter())) {
         Ok(()) => 0,
         Err(error) => {
@@ -929,6 +932,15 @@ pub fn execute(args: Vec<std::ffi::OsString>, cancel: CancelToken) -> i32 {
                 1
             }
         }
+    }
+}
+struct WithWarnings<O>(O);
+impl<O: crate::events::Observer> crate::events::Observer for WithWarnings<O> {
+    fn observe(&self, event: &crate::events::Event) -> io::Result<()> {
+        if let EventKind::Warning { message, .. } = &event.kind {
+            writeln!(io::stderr().lock(), "rust-mirror: warning: {message}")?;
+        }
+        self.0.observe(event)
     }
 }
 struct Human;

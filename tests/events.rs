@@ -339,3 +339,84 @@ fn cli_blocked_preflight_heartbeats_and_stdin_cancellation() {
             .starts_with("HEAD "));
     }
 }
+
+#[test]
+fn unsigned_manifests_emit_one_warning_per_distinct_manifest_in_a_control() {
+    let seen = Arc::new(Seen::default());
+    let control = Control::new(seen.clone(), CancelToken::new());
+    control
+        .run("unsigned manifests", || {
+            rust_mirror::signatures::verify(b"first", &[], true)?;
+            rust_mirror::signatures::verify(b"first", &[], true)?;
+            rust_mirror::signatures::verify(b"second", &[], true)?;
+            Ok(())
+        })
+        .unwrap();
+    let events = seen.0.lock().unwrap();
+    let warnings: Vec<_> = events
+        .iter()
+        .map(|e| serde_json::to_value(e).unwrap())
+        .filter(|e| e["type"] == "warning")
+        .collect();
+    assert_eq!(warnings.len(), 2);
+    for (event, manifest) in warnings
+        .iter()
+        .zip([b"first".as_slice(), b"second".as_slice()])
+    {
+        assert_eq!(event["code"], "unsigned_manifest");
+        assert_eq!(event["manifest_sha256"], common::hash(manifest));
+    }
+}
+
+#[test]
+fn unsigned_manifest_warning_reaches_stderr_in_human_and_json_cli_modes() {
+    let t = tempfile::tempdir().unwrap();
+    let fixture = Fixture::new();
+    let plan = selection::resolve(&config(), "test", &fixture).unwrap();
+    let frozen = t.path().join("plan");
+    plan.save(&frozen).unwrap();
+    let mirror = selection::fetch(&frozen, &t.path().join("snapshot"), &fixture).unwrap();
+    for events in [false, true] {
+        let output = t.path().join(if events {
+            "assembled-events"
+        } else {
+            "assembled-human"
+        });
+        let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_rust-mirror"));
+        if events {
+            command.args(["--events", "jsonl"]);
+        }
+        let result = command
+            .arg("assemble")
+            .arg("--snapshot")
+            .arg(&mirror)
+            .arg("--output")
+            .arg(output)
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8(result.stderr).unwrap();
+        assert!(result.status.success(), "{stderr}");
+        assert_eq!(
+            stderr
+                .lines()
+                .filter(|l| l.contains("unsigned manifest"))
+                .count(),
+            1,
+            "{stderr}"
+        );
+        if events {
+            let records: Vec<serde_json::Value> = String::from_utf8(result.stdout)
+                .unwrap()
+                .lines()
+                .map(|s| serde_json::from_str(s).unwrap())
+                .collect();
+            assert_eq!(
+                records
+                    .iter()
+                    .filter(|r| r["type"] == "warning" && r["code"] == "unsigned_manifest")
+                    .count(),
+                1
+            );
+        }
+    }
+}

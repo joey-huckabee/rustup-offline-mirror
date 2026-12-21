@@ -9,7 +9,12 @@
   verification evidence and explicit historical unsigned opt-outs, and revalidate
   replay, assembly and publication boundaries. Intended for 0.7.0; public
   policy/evidence fields and the new signature error kind require API migration.
-  Uses published pgp 0.23 with default features disabled.
+  Uses published pgp 0.23 with default features disabled. Compromise/unspecified/
+  unknown revocations invalidate all signatures; only superseded/retired revocations
+  preserve older signatures. Require one armor block and one signature packet,
+  reject creation times over 24 hours ahead, and allow SHA-2 hashes (SHA-1 only
+  before 2019-01-01). Explicit unsigned acceptance emits JSON and stderr warnings.
+  Keep historical manifests and private test keys out of the published crate.
 ### Repository
 
 - Refresh the pinned OSS-Fuzz Rust builder to the current 2026-12-15 image;
