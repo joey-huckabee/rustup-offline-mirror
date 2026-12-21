@@ -190,8 +190,15 @@ no release records are fabricated.
 - Shared-link checks after the central conventions merge were completed on
   2026-11-01 as recorded above; recheck affected links when documentation targets change.
 
+## Pending 0.7.0 manifest authentication
+
+| ID | Requirement | Implementation | Evidence | Status and limits |
+| --- | --- | --- | --- | --- |
+| ROM-REQ-072 | Verify original channel manifests with the pinned Rust key before trusting hashes; retain sidecars; reject bad or expired/revoked-at-signing signers. | src/signatures.rs; selection; publish; [contract](SIGNATURES.md). | Real Rust 1.10/1.40 fixtures; genuine key/subkey revocation and expiry tests. | Feature PR implementation; published pgp dependency, full qualification and review precede 0.7.0. Not shipped in 0.6.2. |
+| ROM-REQ-073 | Explicit recorded unsigned policy; revalidate old caches, resume, assembly and publication. | selection; CLI; signatures; [contract](SIGNATURES.md). | tests/signatures.rs and synthetic opt-out fetch/sync/assembly/publish tests. | Feature PR implementation; published pgp dependency, full qualification and review precede 0.7.0. Not shipped in 0.6.2. |
+| ROM-REQ-074 | No shell/keyserver; MSRV 1.90; no new advisory/license exceptions; bounded parser fuzzing. | fuzz/fuzz_targets/openpgp.rs; Cargo.lock; [contract](SIGNATURES.md). | Dependency inventory and branch CI report. | Feature PR implementation; published pgp dependency, full qualification and review precede 0.7.0. Not shipped in 0.6.2. |
 ## 0.6.2 release candidate
 
 | ID | Requirement and source | Implementation / documentation | Evidence | Status and limits |
 | --- | --- | --- | --- | --- |
-| ROM-REQ-071 | Owner-authorized 0.6.2 maintenance release from main, excluding draft #104; qualify the first ten-asset OpenPGP-checksum release. Source: owner, 2026-12-14. | [Notes](releases/v0.6.2.md); [policy](RELEASING.md#062-maintenance-release); root/fuzz lock versions and unchanged signing pipeline. | Exact release-PR checks, package audit, full corpus and Trusted publishing dry run; existing network/lock regressions. | Candidate qualification; owner merge/tag/publication and first real OpenPGP secret provisioning remain separate. No published-0.6.2 claim. |
+Owner-authorized 0.6.2 release preparation (ROM-REQ-071) is now [published](evals/2026-12-15-publication-0.6.2.md); the original GNU registry-path failure, ten-asset OpenPGP release and separate follow-up evidence remain recorded. Native manifest authentication is separate, pending this feature PR and 0.7.0 review.

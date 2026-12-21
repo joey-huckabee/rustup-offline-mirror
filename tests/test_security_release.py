@@ -180,13 +180,39 @@ class SecurityReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unexpected.*payload paths'):
                 check()
 
+    def test_packaged_openpgp_fixtures_are_excluded_from_both_allowlists(self):
+        r, files = self.fixture()
+        fixture = self.root / 'tests/fixtures/openpgp/manifest.asc'
+        fixture.parent.mkdir(parents=True)
+        fixture.write_bytes(b'public test fixture')
+        foreign = self.root / 'tests/corpus/README.md'
+        foreign.parent.mkdir(parents=True)
+        foreign.write_bytes(b'not package content')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'Explicit OpenPGP fixture and foreign docs'], cwd=self.root, check=True)
+        r['commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.root, text=True).strip()
+        files['.cargo_vcs_info.json'] = json.dumps({'git': {'sha1': r['commit']}}).encode()
+        crate = self.root / 'rust-mirror-1.2.3.crate'
+        for extra in ({}, {'tests/fixtures/openpgp/manifest.asc': fixture.read_bytes()}, {'tests/corpus/README.md': foreign.read_bytes()}):
+            raw = self.archive(dict(files, **extra))
+            crate.write_bytes(raw)
+            checks = (lambda: registry.verify_payload(raw, self.root, r),
+                      lambda: release.audit_crate(self.root, r['commit'], crate))
+            for check in checks:
+                if extra:
+                    with self.assertRaisesRegex(ValueError, 'unexpected.*payload paths'):
+                        check()
+                else:
+                    check()
+
     def test_cargo_root_includes_do_not_pick_up_nested_docs(self):
         import tomllib
         source = Path(__file__).resolve().parents[1]
         includes = tomllib.loads((source / 'Cargo.toml').read_text())['package']['include']
         (self.root / 'Cargo.toml').write_text('[package]\nname="package-policy-test"\nversion="1.0.0"\ninclude=' + json.dumps(includes) + '\n')
         for name in ('src/lib.rs', 'README.md', 'CHANGELOG.md', 'LICENSE',
-                     'tests/corpus/README.md', 'tests/corpus/CHANGELOG.md', 'tests/corpus/LICENSE'):
+                     'tests/corpus/README.md', 'tests/corpus/CHANGELOG.md', 'tests/corpus/LICENSE',
+                     'tests/fixtures/openpgp/alice-test-secret.asc', 'tests/fixtures/openpgp/channel-rust.toml'):
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text('// fixture\n')

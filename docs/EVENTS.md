@@ -66,6 +66,24 @@ unresponsive event sink can prevent delivery. The GUI owns its monotonic watchdo
 stall warning, grace period and eventual process kill; no network timeout substitutes
 for that watchdog. It must keep draining both output pipes to avoid pipe deadlock.
 
+## Unsigned manifest warnings
+
+The planned 0.7.0 backend emits nonterminal `warning` events for each distinct
+manifest accepted without a signature under the explicit saved opt-out:
+
+```json
+{"type":"warning","seq":2,"elapsed_ms":10,"code":"unsigned_manifest","manifest_sha256":"<64 lowercase hex characters>","message":"unsigned manifest ... accepted under explicit allow_unsigned_manifest policy"}
+```
+
+`manifest_sha256` identifies the original bytes; it is not an authentication
+claim. The warning appears before the terminal result, which may still fail at
+a later stage. Repeated verification of the same manifest in one CLI invocation
+(or shared Control session) emits one warning. Each warning also has one plain
+stderr line in both human and JSON CLI modes. Library observers receive the event
+without library code writing directly to stderr. Preserve unknown-field/type
+tolerance; use `code` rather than parsing the human message. Malformed or bad
+present signatures are refused and never produce an unsigned acceptance warning.
+
 ## Reports and typed errors
 
 `result.report` is command-specific JSON data. Plans, catalogs, publication/preflight
@@ -83,7 +101,7 @@ An unsuccessful result has `report: null` and:
 
 `error.kind` is a stable machine identifier: `output_exists`, `resume_mismatch`,
 `locked`, `network`, `integrity`, `budget`, `remote_exists`, `auth`, `tls`, `cancelled`,
-`invalid`, `io`, or `internal`. Unknown future kinds are generic failures.
+`invalid`, `io`, `signature`, or `internal`. Unknown future kinds are generic failures.
 `message` is human context, never a field to parse. `error.report` optionally carries
 partial-operation evidence (not success), notably the successful prefix of pruning.
 Credentials, authorization headers and private key bytes never belong in events.
@@ -299,3 +317,8 @@ including these command-report fields. This rule does not relax the strict saved
 plan schema. Persist the plan file produced by the command, not an enriched CLI
 report. Library callers obtain typed warnings through the method; `FrozenPlan`,
 `ExplainReport` and `SyncReport` gain no fields. See [crate semantics](CRATES.md).
+
+Manifest authentication adds typed result error kind `signature`. Plan/catalog
+and sync reports include per-manifest verification evidence and the explicit
+unsigned policy; evidence is recomputed from original bytes, not trusted as a
+claim. See [SIGNATURES.md](SIGNATURES.md).
