@@ -22,6 +22,11 @@
 
 ### Repository
 
+- Refresh the maintained crate corpus baseline from the 2026-12-21 full weekly
+  Cargo qualification. Record upstream dependency additions; preserve all root
+  pins/features, over-selection allowances, imported locks and the frozen
+  100-root/186-version historical control.
+
 - Move fixture-dependent signature policy coverage into checkout-only integration
   tests and make the sync repair unit regression self-contained. CI unpacks the
   candidate crate and runs `cargo test --locked --lib` before its fresh install;

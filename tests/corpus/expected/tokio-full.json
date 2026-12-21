@@ -1,12 +1,12 @@
 {
-  "created_at": "2026-12-15",
+  "created_at": "2026-12-21",
   "expected": {
     "index_line_sha256": {
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
       "bytes@1.12.2": "0f8cee52f22757223577bb8d5785c84cc9580b861fceabffe5d0421141c9362a",
       "cfg-if@1.0.5": "f550e8d5946ee852b8f07725532772c7e6b2d4b5c15990738c83b8a6222fdea3",
       "errno@0.3.15": "23915257a7ef880a2b66f419700d148de87612be853fe385e7c1bb86bfc5d42a",
-      "libc@0.2.191": "d236f292a83b0d9953a6bd811533acc994ef8c39bb5a705cb85e1d5f93fd6171",
+      "libc@0.2.192": "2090366919340360fac48f22fcedcb79ed2c4aaf825e6c5a21893dd914bbd108",
       "lock_api@0.4.14": "231a9ba51c8dbbddef00829e153a8be8013d5527ec8de9178a1d327163262641",
       "mio@1.2.6": "d2caa76dff1bf302455384a3411fe6f285848b425c67f91eb505658f38c9bb19",
       "parking_lot@0.12.5": "3745bc6ee4fd4ede78d601fa671200807614b4dd13586585c7596f09d701f483",
@@ -17,7 +17,7 @@
       "redox_syscall@0.5.18": "e02f5bbeea7846b76117eebb4275711a15e73ea2d0188adf99e4ea535e1bacd1",
       "scopeguard@1.2.0": "01e7bdbbbcce9eb8e061366b6ac3cf7874af2f94a109d1de7265b600f495bc69",
       "signal-hook-registry@1.4.9": "5a7e662110ee106b83c9917469d8a9bceb2772a94567e98ed5c9670d6df2e551",
-      "smallvec@1.16.6": "d00d1065f53cc92ce232deb1d538ccf77b769cc8488be69dcb1d290a725b09fb",
+      "smallvec@1.16.7": "945054c1f0a7da243df96a507e2c69515b6f4a04e47dfee680e6ee393c46d58f",
       "socket2@0.6.7": "808079a1f5dcdf294f77021140d31e87e31bd5bc09c604ba791f411cf9c497b7",
       "syn@3.0.10": "e5e62c634c3f0bcb443e2c5e5975c92fc9fb78a8b7f854f924719579efcc3bc1",
       "tokio-macros@2.7.2": "9ed69a3f296c6179ce9cc0d635fe6c1a7f1c42be30c3ec7bd0f04be141a22b75",
@@ -55,7 +55,7 @@
           "bytes@1.12.2",
           "cfg-if@1.0.5",
           "errno@0.3.15",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "lock_api@0.4.14",
           "mio@1.2.6",
           "parking_lot@0.12.5",
@@ -66,7 +66,7 @@
           "redox_syscall@0.5.18",
           "scopeguard@1.2.0",
           "signal-hook-registry@1.4.9",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "socket2@0.6.7",
           "syn@3.0.10",
           "tokio-macros@2.7.2",
@@ -343,8 +343,8 @@
         "vers": "0.3.15",
         "yanked": false
       },
-      "libc@0.2.191": {
-        "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
         "deps": [
           {
             "default_features": true,
@@ -373,9 +373,9 @@
           ]
         },
         "name": "libc",
-        "pubtime": "2026-10-16T22:56:46Z",
+        "pubtime": "2026-12-20T00:52:09Z",
         "rust_version": "1.65",
-        "vers": "0.2.191",
+        "vers": "0.2.192",
         "yanked": false
       },
       "lock_api@0.4.14": {
@@ -904,8 +904,8 @@
         "vers": "1.4.9",
         "yanked": false
       },
-      "smallvec@1.16.6": {
-        "cksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
         "deps": [
           {
             "default_features": true,
@@ -982,8 +982,8 @@
           "write": []
         },
         "name": "smallvec",
-        "pubtime": "2026-11-18T08:09:40Z",
-        "vers": "1.16.6",
+        "pubtime": "2026-12-19T09:16:56Z",
+        "vers": "1.16.7",
         "yanked": false
       },
       "socket2@0.6.7": {
@@ -2767,8 +2767,8 @@
         "version": "0.3.15",
         "yanked": false
       },
-      "libc@0.2.191": {
-        "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
         "expected_bytes": null,
         "lock_only": false,
         "name": "libc",
@@ -2918,7 +2918,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 208,
+        "source_ordinal": 209,
         "sources": [
           {
             "digest": null,
@@ -2926,7 +2926,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.191",
+        "version": "0.2.192",
         "yanked": false
       },
       "lock_api@0.4.14": {
@@ -3533,8 +3533,8 @@
         "version": "1.4.9",
         "yanked": false
       },
-      "smallvec@1.16.6": {
-        "cksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
         "expected_bytes": null,
         "lock_only": false,
         "name": "smallvec",
@@ -3575,7 +3575,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 89,
+        "source_ordinal": 92,
         "sources": [
           {
             "digest": null,
@@ -3583,7 +3583,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.16.6",
+        "version": "1.16.7",
         "yanked": false
       },
       "socket2@0.6.7": {
@@ -4138,7 +4138,7 @@
       "bytes@1.12.2",
       "cfg-if@1.0.5",
       "errno@0.3.15",
-      "libc@0.2.191",
+      "libc@0.2.192",
       "lock_api@0.4.14",
       "mio@1.2.6",
       "parking_lot@0.12.5",
@@ -4149,7 +4149,7 @@
       "redox_syscall@0.5.18",
       "scopeguard@1.2.0",
       "signal-hook-registry@1.4.9",
-      "smallvec@1.16.6",
+      "smallvec@1.16.7",
       "socket2@0.6.7",
       "syn@3.0.10",
       "tokio-macros@2.7.2",
@@ -4171,7 +4171,7 @@
         "bytes@1.12.2",
         "cfg-if@1.0.5",
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "lock_api@0.4.14",
         "mio@1.2.6",
         "parking_lot@0.12.5",
@@ -4182,7 +4182,7 @@
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
         "signal-hook-registry@1.4.9",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "socket2@0.6.7",
         "syn@3.0.10",
         "tokio-macros@2.7.2",
@@ -4197,7 +4197,7 @@
         "bytes@1.12.2",
         "cfg-if@1.0.5",
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "lock_api@0.4.14",
         "mio@1.2.6",
         "parking_lot@0.12.5",
@@ -4208,7 +4208,7 @@
         "redox_syscall@0.5.18",
         "scopeguard@1.2.0",
         "signal-hook-registry@1.4.9",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "socket2@0.6.7",
         "syn@3.0.10",
         "tokio-macros@2.7.2",
@@ -4232,8 +4232,6 @@
   "schema": 1,
   "source": {
     "case": "tokio-full",
-    "product_commit": "06982cde41dc694e9833907b09e5c46ea206c161",
-    "run_id": "49428229825",
-    "run_url": "https://github.com/rustcommons/rust-mirror/actions/runs/49428229825"
+    "product_commit": "4d05bfc09ec6ff80c5df5b7bfe2a65bc3351186b"
   }
 }
