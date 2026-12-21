@@ -15,7 +15,17 @@
   reject creation times over 24 hours ahead, and allow SHA-2 hashes (SHA-1 only
   before 2019-01-01). Explicit unsigned acceptance emits JSON and stderr warnings.
   Keep historical manifests and private test keys out of the published crate.
+### Fixed
+
+- Keep explicit unsigned-manifest JSON warnings when stderr is closed; failure to
+  write the supplementary human warning no longer aborts the operation.
+
 ### Repository
+
+- Move fixture-dependent signature policy coverage into checkout-only integration
+  tests and make the sync repair unit regression self-contained. CI unpacks the
+  candidate crate and runs `cargo test --locked --lib` before its fresh install;
+  historical manifests and private test keys remain excluded from the package.
 
 - Refresh the pinned OSS-Fuzz Rust builder to the current 2026-12-15 image;
   retain the frozen nightly-2025-09-05 toolchain and existing fuzz targets.

@@ -1003,14 +1003,28 @@ mod lock_lifetime_tests {
 }
 
 #[cfg(test)]
-mod signature_repair_tests {
+mod repaired_metadata_tests {
     use super::*;
     struct Metadata;
     impl crate::Source for Metadata {
         fn fetch(&self, url: &str, output: &mut dyn std::io::Write, _: u64) -> Result<()> {
-            let manifest = include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml");
+            let hash = "0".repeat(64);
+            let host = "x86_64-unknown-linux-gnu";
+            let mut manifest = format!(
+                "manifest-version = \"2\"\ndate = \"2025-09-18\"\n[profiles]\nminimal = [\"rustc\", \"cargo\", \"rust-std\"]\n[pkg.rust]\nversion = \"1.90.0\"\n[pkg.rust.target.{host}]\navailable = true\ncomponents = [{{pkg=\"rustc\",target=\"{host}\"}},{{pkg=\"cargo\",target=\"{host}\"}},{{pkg=\"rust-std\",target=\"{host}\"}}]\n"
+            );
+            for package in ["rustc", "cargo", "rust-std"] {
+                manifest.push_str(&format!(
+                    "[pkg.{package}]\nversion = \"1.90.0\"\n[pkg.{package}.target.{host}]\navailable = true\nurl = \"https://static.rust-lang.org/dist/2025-09-18/{package}.tar.gz\"\nhash = \"{hash}\"\n"
+                ));
+            }
+            let manifest = manifest.as_bytes();
             let bytes = if url.ends_with(".toml.asc") {
-                include_bytes!("../../tests/fixtures/openpgp/channel-rust-1.40.0.toml.asc").to_vec()
+                let mut error =
+                    crate::Error::new(crate::ErrorKind::Network, "unsigned synthetic metadata");
+                error.report =
+                    Some(toml::Value::try_from(BTreeMap::from([("status", 404)])).unwrap());
+                return Err(error.into());
             } else if url.ends_with(".toml") {
                 manifest.to_vec()
             } else if url.contains("channel-rust-") {
@@ -1023,13 +1037,14 @@ mod signature_repair_tests {
         }
     }
     #[test]
-    fn repaired_previous_sidecar_requires_a_new_generation_even_with_identical_closure() {
+    fn repaired_previous_metadata_requires_a_new_generation_even_with_identical_closure() {
         let config = Config::parse(
             r#"schema=1
 rustup_version="1.28.2"
 [[selections]]
 name="signed"
-toolchain="1.40.0"
+toolchain="1.90.0"
+allow_unsigned_manifest=true
 hosts=["x86_64-unknown-linux-gnu"]
 profile="minimal"
 "#,
@@ -1079,13 +1094,13 @@ profile="minimal"
         let entry = previous
             .files
             .iter_mut()
-            .find(|(path, _)| path.ends_with(".asc"))
+            .find(|(path, _)| path.ends_with(".toml"))
             .unwrap()
             .1;
         entry._cache = Some(cache);
         assert!(
             !preflight(&[plan], Some(&previous), config.max_download_bytes).unwrap(),
-            "returning the old generation would lose the repaired sidecar"
+            "returning the old generation would lose repaired metadata"
         );
     }
 }
