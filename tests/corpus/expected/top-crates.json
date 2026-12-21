@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-15",
+  "created_at": "2026-12-21",
   "expected": {
     "index_line_sha256": {
       "adler2@2.0.1": "278b09de5740c5b42a355f0372ca61ab4a785c11eba8ec9b69dbb5860b147359",
@@ -18,10 +18,10 @@
       "base64@0.23.1": "28de15dbec9596e68b71f3c93e7f525af2f0ce74ad499c4decc4cec2f0f2adb9",
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
       "block-buffer@0.12.1": "d048e888d7c76b99e2e7df6fe67f257fe503c9d39fac3d2081c8f7a3665dd965",
-      "block-buffer@0.12.2": "0dca59f76538ff3928ab20235157a7d69291124c77e19db7db194bfc43915c76",
+      "block-buffer@0.12.3": "3c287c8e22d8183eec932ebc5f370768e6f9f98f82dfba6ee657833f167236ff",
       "bytes@1.12.2": "0f8cee52f22757223577bb8d5785c84cc9580b861fceabffe5d0421141c9362a",
       "cc@1.11.3": "54f36670776d7f5b01c6c41f90b5a24dad848cd20e3cd82bc8fbe43be3d0ebb6",
-      "cc@1.14.0": "af4efc3a567b105f5f90c0c5f7697a577ab9eecf5f41efcc831a1082f0524d56",
+      "cc@1.15.0": "b98176a04f852aac4902168db80d0879fb533f1d0c9ee182eabe8f51ded55782",
       "cfg-if@1.0.5": "f550e8d5946ee852b8f07725532772c7e6b2d4b5c15990738c83b8a6222fdea3",
       "chacha20@0.10.2": "79dd9f38fdfa3726570a175d3366e7cc5be5519d860d4e9b4616a0bd401359d2",
       "clap@4.6.9": "895ebe0c7a0c4d7949df213d0c0c6f251158402738e35df38592f9e7b5dda603",
@@ -77,9 +77,10 @@
       "is_terminal_polyfill@1.70.2": "a448b22553e7e430306a2548bcb154364f4f4095b1fbbe4867cc0f4700d05bc5",
       "itertools@0.15.0": "db6dc7087c3efceb9891079877ba658931ce966103caad3bfcfb2f491408f7f0",
       "itoa@1.0.19": "bcc2729e9a9cd67dc37de68bc830d65a061e753f63bcf051a8f7f71720bd9f0e",
-      "jobserver@0.1.35": "497428960f80d1423dfc3a01cee0151252ffbcf71b8319a585b82d7624fb4703",
+      "jobserver@0.1.36": "e985047eb48d94c261c6d21515ed3e730522986948b210619ff4cb2baffda4db",
       "lazy_static@1.5.1": "f80d68fbc277aef870fe58acbdc59c19f5da506ce4c733a897fdc3fa1f098dc3",
       "libc@0.2.191": "d236f292a83b0d9953a6bd811533acc994ef8c39bb5a705cb85e1d5f93fd6171",
+      "libc@0.2.192": "2090366919340360fac48f22fcedcb79ed2c4aaf825e6c5a21893dd914bbd108",
       "linux-raw-sys@0.12.1": "9c6a8529e271d7a4abf911b35519750a5b5a3135b176421569cdd2739fa48dc9",
       "litemap@0.8.3": "27613c85a4b437334c6e79a88489824385d388e4ef21ee99a488e8483c1b4c2b",
       "lock_api@0.5.0": "6d0457e3b7f8c25cbbb7700ea4d079b9e1087ba9a4cc6da77723ed9a4fc58c56",
@@ -130,6 +131,7 @@
       "shlex@2.0.1": "86bf7e4a290e302bac49ac0a2efa9cad32d9cb944289e9996a38c33f1265941d",
       "slab@0.4.12": "378a61676e4b0629521be4523b961ad107d138168b0be2df8e92e75167987be0",
       "smallvec@1.16.6": "d00d1065f53cc92ce232deb1d538ccf77b769cc8488be69dcb1d290a725b09fb",
+      "smallvec@1.16.7": "945054c1f0a7da243df96a507e2c69515b6f4a04e47dfee680e6ee393c46d58f",
       "socket2@0.6.5": "1bb1b937535578597ccfaa5b7e298c472ccfc762a6af0780a5d96323a3c4fc86",
       "stable_deref_trait@1.2.1": "6663b0c70a35663308f6ee3f779ae51009fdc4ff69a266a245d92b24fbf843b1",
       "strsim@0.11.1": "6addcc092b15041ed0a72e63adfdfc3d952574f428b3957d38377407340aa7fa",
@@ -144,7 +146,7 @@
       "time@0.3.55": "cb6b91fa643de04e543cb3dcfb06d46e41d624878f4f0c53d96d3cba527bc661",
       "tinystr@0.8.5": "2023ac14dff6ff9b202c4bfe0b5a24b5ac852296aa4a1c4c10ca74ce61fe1e18",
       "tokio@1.54.1": "87b09e7187b0247a4ad13231d559077a43908452c675c6665d3c9894b3a0c21b",
-      "tokio@1.54.2": "774c63b5d143e61b081431afff9fcab3a46b4b6427190ab9def2326754c708cf",
+      "tokio@1.55.0": "975109b40c6ddafbe9a9fe09c62ca7c0ddd568a0d4f7cf2a105e91a2af0f7bee",
       "toml@1.2.2+spec-1.1.0": "83f0658375d3042fb7d0fcc1873f109103ed652edbc6ee3d85e0428c73835ccc",
       "toml_datetime@1.1.3+spec-1.1.0": "fed65e63ba35d71fe6e342352595b06d5eb356433f629f5ad47098c2476f189f",
       "toml_edit@0.25.20+spec-1.1.0": "ff92d14a5558a52787250bb5a6049e436a6895fc8da5288f8d4058a139edc7e8",
@@ -847,7 +849,7 @@
         "resolved_versions": [
           "cfg-if@1.0.5",
           "getrandom@0.4.3",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "r-efi@6.0.0"
         ]
       },
@@ -885,7 +887,7 @@
           "chacha20@0.10.2",
           "cpufeatures@0.3.2",
           "getrandom@0.4.4",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "r-efi@7.2.0",
           "rand@0.10.4",
           "rand_core@0.10.1"
@@ -1212,7 +1214,7 @@
           "version": "0.6.5"
         },
         "resolved_versions": [
-          "libc@0.2.191",
+          "libc@0.2.192",
           "socket2@0.6.5",
           "windows-link@0.2.1",
           "windows-sys@0.61.2"
@@ -1239,7 +1241,7 @@
         "resolved_versions": [
           "bitflags@2.13.2",
           "errno@0.3.15",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "linux-raw-sys@0.12.1",
           "rustix@1.1.6",
           "windows-link@0.2.1",
@@ -1254,7 +1256,7 @@
           "version": "0.11.3"
         },
         "resolved_versions": [
-          "block-buffer@0.12.2",
+          "block-buffer@0.12.3",
           "crypto-common@0.2.2",
           "digest@0.11.3",
           "hybrid-array@0.4.16",
@@ -1357,7 +1359,7 @@
         },
         "resolved_versions": [
           "cpufeatures@0.3.1",
-          "libc@0.2.191"
+          "libc@0.2.192"
         ]
       },
       {
@@ -1369,10 +1371,10 @@
         },
         "resolved_versions": [
           "bitflags@2.13.2",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "parking_lot_core@0.10.0",
           "redox_syscall@0.9.5",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "windows-link@0.2.1"
         ]
       },
@@ -1407,13 +1409,13 @@
         },
         "resolved_versions": [
           "bitflags@2.13.2",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "lock_api@0.5.0",
           "parking_lot@0.13.0",
           "parking_lot_core@0.10.0",
           "redox_syscall@0.9.5",
           "scopeguard@1.2.0",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "windows-link@0.2.1"
         ]
       },
@@ -1436,7 +1438,7 @@
           "version": "1.2.5"
         },
         "resolved_versions": [
-          "libc@0.2.191",
+          "libc@0.2.192",
           "log@0.4.35",
           "mio@1.2.5",
           "wasi@0.11.1+wasi-snapshot-preview1",
@@ -1487,14 +1489,14 @@
           "version": "0.11.1"
         },
         "resolved_versions": [
-          "block-buffer@0.12.2",
+          "block-buffer@0.12.3",
           "cfg-if@1.0.5",
           "const-oid@0.10.3",
           "cpufeatures@0.3.2",
           "crypto-common@0.2.2",
           "digest@0.11.3",
           "hybrid-array@0.4.16",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "sha2@0.11.1",
           "typenum@1.20.1"
         ]
@@ -1739,7 +1741,7 @@
           "potential_utf@0.1.6",
           "proc-macro2@1.0.107",
           "quote@1.0.47",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "stable_deref_trait@1.2.1",
           "syn@3.0.10",
           "synstructure@0.14.0",
@@ -1849,7 +1851,7 @@
           "hyper@1.12.0",
           "itoa@1.0.19",
           "pin-project-lite@0.2.19",
-          "tokio@1.54.2"
+          "tokio@1.55.0"
         ]
       },
       {
@@ -1896,15 +1898,15 @@
         "resolved_versions": [
           "aws-lc-rs@1.20.0",
           "aws-lc-sys@0.48.0",
-          "cc@1.14.0",
+          "cc@1.15.0",
           "cfg-if@1.0.5",
           "cmake@0.1.58",
           "dunce@1.0.5",
           "find-msvc-tools@0.1.18",
           "getrandom@0.2.17",
           "getrandom@0.4.4",
-          "jobserver@0.1.35",
-          "libc@0.2.191",
+          "jobserver@0.1.36",
+          "libc@0.2.192",
           "log@0.4.35",
           "once_cell@1.21.4",
           "pkg-config@0.3.34",
@@ -2089,7 +2091,7 @@
           "serde@1.0.230",
           "serde_core@1.0.230",
           "serde_derive@1.0.230",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "stable_deref_trait@1.2.1",
           "syn@3.0.10",
           "synstructure@0.14.0",
@@ -2130,7 +2132,7 @@
         },
         "resolved_versions": [
           "errno@0.3.15",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "windows-link@0.2.1",
           "windows-sys@0.61.2"
         ]
@@ -2241,7 +2243,7 @@
           "errno@0.3.15",
           "fastrand@2.5.0",
           "getrandom@0.4.4",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "linux-raw-sys@0.12.1",
           "once_cell@1.21.4",
           "r-efi@7.2.0",
@@ -3239,8 +3241,8 @@
         "vers": "0.12.1",
         "yanked": false
       },
-      "block-buffer@0.12.2": {
-        "cksum": "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7",
+      "block-buffer@0.12.3": {
+        "cksum": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
         "deps": [
           {
             "default_features": true,
@@ -3272,9 +3274,9 @@
         ],
         "features": {},
         "name": "block-buffer",
-        "pubtime": "2026-12-07T11:21:22Z",
+        "pubtime": "2026-12-18T16:01:48Z",
         "rust_version": "1.85",
-        "vers": "0.12.2",
+        "vers": "0.12.3",
         "yanked": false
       },
       "bytes@1.12.2": {
@@ -3400,8 +3402,8 @@
         "vers": "1.11.3",
         "yanked": false
       },
-      "cc@1.14.0": {
-        "cksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+      "cc@1.15.0": {
+        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
         "deps": [
           {
             "default_features": true,
@@ -3460,10 +3462,10 @@
           ]
         },
         "name": "cc",
-        "pubtime": "2026-12-11T06:46:55Z",
+        "pubtime": "2026-12-18T08:28:29Z",
         "rust_version": "1.65.0",
         "v": 2,
-        "vers": "1.14.0",
+        "vers": "1.15.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -8342,8 +8344,8 @@
         "vers": "1.0.19",
         "yanked": false
       },
-      "jobserver@0.1.35": {
-        "cksum": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3",
+      "jobserver@0.1.36": {
+        "cksum": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2",
         "deps": [
           {
             "default_features": true,
@@ -8388,9 +8390,9 @@
         ],
         "features": {},
         "name": "jobserver",
-        "pubtime": "2026-07-06T01:43:15Z",
+        "pubtime": "2026-12-16T01:33:15Z",
         "rust_version": "1.85",
-        "vers": "0.1.35",
+        "vers": "0.1.36",
         "yanked": false
       },
       "lazy_static@1.5.1": {
@@ -8469,6 +8471,41 @@
         "pubtime": "2026-10-16T22:56:46Z",
         "rust_version": "1.65",
         "vers": "0.2.191",
+        "yanked": false
+      },
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
+        "deps": [
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "rustc-std-workspace-core",
+            "optional": true,
+            "req": "^1.0.1",
+            "target": null
+          }
+        ],
+        "features": {
+          "align": [],
+          "const-extern-fn": [],
+          "default": [
+            "std"
+          ],
+          "extra_traits": [],
+          "rustc-dep-of-std": [
+            "align",
+            "rustc-std-workspace-core"
+          ],
+          "std": [],
+          "use_std": [
+            "std"
+          ]
+        },
+        "name": "libc",
+        "pubtime": "2026-12-20T00:52:09Z",
+        "rust_version": "1.65",
+        "vers": "0.2.192",
         "yanked": false
       },
       "linux-raw-sys@0.12.1": {
@@ -12359,6 +12396,88 @@
         "vers": "1.16.6",
         "yanked": false
       },
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+        "deps": [
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "normal",
+            "name": "arbitrary",
+            "optional": true,
+            "req": "^1",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "bincode",
+            "optional": true,
+            "req": "^2",
+            "target": null
+          },
+          {
+            "default_features": true,
+            "features": [],
+            "kind": "dev",
+            "name": "bincode1",
+            "optional": false,
+            "package": "bincode",
+            "req": "^1.0.1",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "malloc_size_of",
+            "optional": true,
+            "req": "^0.1",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "serde",
+            "optional": true,
+            "req": "^1",
+            "target": null
+          },
+          {
+            "default_features": false,
+            "features": [],
+            "kind": "normal",
+            "name": "unty",
+            "optional": true,
+            "req": "^0.0.4",
+            "target": null
+          }
+        ],
+        "features": {
+          "const_generics": [],
+          "const_new": [
+            "const_generics"
+          ],
+          "drain_filter": [],
+          "drain_keep_rest": [
+            "drain_filter"
+          ],
+          "impl_bincode": [
+            "bincode",
+            "unty"
+          ],
+          "may_dangle": [],
+          "specialization": [],
+          "union": [],
+          "write": []
+        },
+        "name": "smallvec",
+        "pubtime": "2026-12-19T09:16:56Z",
+        "vers": "1.16.7",
+        "yanked": false
+      },
       "socket2@0.6.5": {
         "cksum": "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4",
         "deps": [
@@ -13923,8 +14042,8 @@
         "vers": "1.54.1",
         "yanked": false
       },
-      "tokio@1.54.2": {
-        "cksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
+      "tokio@1.55.0": {
+        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
         "deps": [
           {
             "default_features": true,
@@ -14054,7 +14173,7 @@
             "kind": "normal",
             "name": "mio",
             "optional": true,
-            "req": "^1.2.0",
+            "req": "^1.2.5",
             "target": null
           },
           {
@@ -14066,7 +14185,7 @@
             "kind": "normal",
             "name": "mio",
             "optional": true,
-            "req": "^1.2.0",
+            "req": "^1.2.5",
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
           },
           {
@@ -14098,7 +14217,7 @@
             "kind": "dev",
             "name": "nix",
             "optional": false,
-            "req": "^0.31.0",
+            "req": "^0.32.0",
             "target": "cfg(all(unix, not(target_os = \"emscripten\")))"
           },
           {
@@ -14107,7 +14226,7 @@
             "kind": "normal",
             "name": "parking_lot",
             "optional": true,
-            "req": "^0.12.0",
+            "req": "^0.13.0",
             "target": null
           },
           {
@@ -14134,7 +14253,7 @@
             "kind": "dev",
             "name": "rand",
             "optional": false,
-            "req": "^0.9",
+            "req": "^0.10.3",
             "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
           },
           {
@@ -14244,41 +14363,29 @@
             "default_features": true,
             "features": [],
             "kind": "normal",
-            "name": "windows-sys",
+            "name": "windows-link",
             "optional": true,
-            "req": "^0.61",
+            "req": "^0.101",
             "target": "cfg(windows)"
           },
           {
             "default_features": true,
             "features": [
               "Win32_Foundation",
-              "Win32_Security_Authorization"
+              "Win32_Security_Authorization",
+              "Win32_Storage_FileSystem",
+              "Win32_System_Threading"
             ],
             "kind": "dev",
             "name": "windows-sys",
             "optional": false,
-            "req": "^0.61",
+            "req": "^0.101",
             "target": "cfg(windows)"
           }
         ],
         "features": {
           "default": [],
           "fs": [],
-          "full": [
-            "fs",
-            "io-util",
-            "io-std",
-            "macros",
-            "net",
-            "parking_lot",
-            "process",
-            "rt",
-            "rt-multi-thread",
-            "signal",
-            "sync",
-            "time"
-          ],
           "io-std": [],
           "io-util": [
             "bytes"
@@ -14286,17 +14393,48 @@
           "macros": [
             "tokio-macros"
           ],
+          "rt": [],
+          "rt-multi-thread": [
+            "rt"
+          ],
+          "schedule-latency": [],
+          "sync": [],
+          "test-util": [
+            "rt",
+            "sync",
+            "time"
+          ],
+          "time": [],
+          "windows-sys": []
+        },
+        "features2": {
+          "full": [
+            "fs",
+            "io-util",
+            "io-std",
+            "macros",
+            "net",
+            "process",
+            "rt",
+            "rt-multi-thread",
+            "signal",
+            "sync",
+            "time"
+          ],
+          "io-uring": [
+            "dep:io-uring",
+            "libc",
+            "mio/os-poll",
+            "mio/os-ext",
+            "dep:slab"
+          ],
           "net": [
             "libc",
             "mio/os-poll",
             "mio/os-ext",
             "mio/net",
             "socket2",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_Security",
-            "windows-sys/Win32_Storage_FileSystem",
-            "windows-sys/Win32_System_Pipes",
-            "windows-sys/Win32_System_SystemServices"
+            "dep:windows-link"
           ],
           "process": [
             "bytes",
@@ -14305,49 +14443,25 @@
             "mio/os-ext",
             "mio/net",
             "signal-hook-registry",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_System_Threading",
-            "windows-sys/Win32_System_WindowsProgramming"
+            "dep:windows-link"
           ],
-          "rt": [],
-          "rt-multi-thread": [
-            "rt"
-          ],
-          "schedule-latency": [],
           "signal": [
             "libc",
             "mio/os-poll",
             "mio/net",
             "mio/os-ext",
             "signal-hook-registry",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_System_Console"
-          ],
-          "sync": [],
-          "test-util": [
-            "rt",
-            "sync",
-            "time"
-          ],
-          "time": []
-        },
-        "features2": {
-          "io-uring": [
-            "dep:io-uring",
-            "libc",
-            "mio/os-poll",
-            "mio/os-ext",
-            "dep:slab"
+            "dep:windows-link"
           ],
           "taskdump": [
             "dep:backtrace"
           ]
         },
         "name": "tokio",
-        "pubtime": "2026-12-11T23:00:03Z",
+        "pubtime": "2026-12-20T19:49:08Z",
         "rust_version": "1.85",
         "v": 2,
-        "vers": "1.54.2",
+        "vers": "1.55.0",
         "yanked": false
       },
       "toml@1.2.2+spec-1.1.0": {
@@ -19684,7 +19798,7 @@
       }
     },
     "status": "ok",
-    "unknown_archives": 200,
+    "unknown_archives": 202,
     "version_details": {
       "adler2@2.0.1": {
         "cksum": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
@@ -20805,8 +20919,8 @@
         "version": "0.12.1",
         "yanked": false
       },
-      "block-buffer@0.12.2": {
-        "cksum": "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7",
+      "block-buffer@0.12.3": {
+        "cksum": "43e7eabd7bc4da18c621ff9b7b3c6709f373bc4894616cdc37a72d4cf98b5e88",
         "expected_bytes": null,
         "lock_only": false,
         "name": "block-buffer",
@@ -20869,7 +20983,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 41,
+        "source_ordinal": 42,
         "sources": [
           {
             "digest": null,
@@ -20882,7 +20996,7 @@
             "name": "r0050"
           }
         ],
-        "version": "0.12.2",
+        "version": "0.12.3",
         "yanked": false
       },
       "bytes@1.12.2": {
@@ -21109,8 +21223,8 @@
         "version": "1.11.3",
         "yanked": false
       },
-      "cc@1.14.0": {
-        "cksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+      "cc@1.15.0": {
+        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
         "expected_bytes": null,
         "lock_only": false,
         "name": "cc",
@@ -21179,7 +21293,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 236,
+        "source_ordinal": 237,
         "sources": [
           {
             "digest": null,
@@ -21187,7 +21301,7 @@
             "name": "r0079"
           }
         ],
-        "version": "1.14.0",
+        "version": "1.15.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -23074,7 +23188,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.18",
             "root": 79,
             "target": null
@@ -23085,7 +23199,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.18",
             "root": 79,
             "target": null
@@ -23928,7 +24042,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "jobserver@0.1.35",
+            "parent": "jobserver@0.1.36",
             "requirement": "^0.4",
             "root": 79,
             "target": "cfg(windows)"
@@ -23941,7 +24055,7 @@
               "std"
             ],
             "lock_only": false,
-            "parent": "jobserver@0.1.35",
+            "parent": "jobserver@0.1.36",
             "requirement": "^0.4",
             "root": 79,
             "target": "cfg(windows)"
@@ -24422,7 +24536,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "block-buffer@0.12.2",
+          "parent": "block-buffer@0.12.3",
           "requirement": "^0.4",
           "root": 33,
           "target": null
@@ -24434,7 +24548,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "block-buffer@0.12.2",
+            "parent": "block-buffer@0.12.3",
             "requirement": "^0.4",
             "root": 33,
             "target": null
@@ -24445,7 +24559,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "block-buffer@0.12.2",
+            "parent": "block-buffer@0.12.3",
             "requirement": "^0.4",
             "root": 33,
             "target": null
@@ -24489,7 +24603,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "block-buffer@0.12.2",
+            "parent": "block-buffer@0.12.3",
             "requirement": "^0.4",
             "root": 50,
             "target": null
@@ -24500,7 +24614,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "block-buffer@0.12.2",
+            "parent": "block-buffer@0.12.3",
             "requirement": "^0.4",
             "root": 50,
             "target": null
@@ -25914,8 +26028,8 @@
         "version": "1.0.19",
         "yanked": false
       },
-      "jobserver@0.1.35": {
-        "cksum": "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3",
+      "jobserver@0.1.36": {
+        "cksum": "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2",
         "expected_bytes": null,
         "lock_only": false,
         "name": "jobserver",
@@ -25925,7 +26039,7 @@
           "default_features": false,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.14.0",
+          "parent": "cc@1.15.0",
           "requirement": "^0.1.32",
           "root": 79,
           "target": null
@@ -25937,7 +26051,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.32",
             "root": 79,
             "target": null
@@ -25948,7 +26062,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.32",
             "root": 79,
             "target": null
@@ -25956,7 +26070,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 35,
+        "source_ordinal": 36,
         "sources": [
           {
             "digest": null,
@@ -25964,7 +26078,7 @@
             "name": "r0079"
           }
         ],
-        "version": "0.1.35",
+        "version": "0.1.36",
         "yanked": false
       },
       "lazy_static@1.5.1": {
@@ -26024,6 +26138,61 @@
       },
       "libc@0.2.191": {
         "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "libc",
+        "primary_reason": {
+          "alias": "libc",
+          "conservative": false,
+          "default_features": true,
+          "features": [],
+          "lock_only": false,
+          "parent": null,
+          "requirement": "=0.2.191",
+          "root": 7,
+          "target": null
+        },
+        "reasons": [
+          {
+            "alias": "libc",
+            "conservative": false,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": null,
+            "requirement": "=0.2.191",
+            "root": 7,
+            "target": null
+          },
+          {
+            "alias": "libc",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": null,
+            "requirement": "=0.2.191",
+            "root": 7,
+            "target": null
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [
+          "r0007"
+        ],
+        "source_ordinal": 208,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0007"
+          }
+        ],
+        "version": "0.2.191",
+        "yanked": false
+      },
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
         "expected_bytes": null,
         "lock_only": false,
         "name": "libc",
@@ -26298,28 +26467,6 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": null,
-            "requirement": "=0.2.191",
-            "root": 7,
-            "target": null
-          },
-          {
-            "alias": "libc",
-            "conservative": true,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
-            "parent": null,
-            "requirement": "=0.2.191",
-            "root": 7,
-            "target": null
-          },
-          {
-            "alias": "libc",
-            "conservative": false,
-            "default_features": true,
-            "features": [],
-            "lock_only": false,
             "parent": "socket2@0.6.5",
             "requirement": "^0.2.172",
             "root": 30,
@@ -26618,7 +26765,7 @@
             "default_features": false,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.2.168",
             "root": 79,
             "target": "cfg(unix)"
@@ -26739,7 +26886,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "jobserver@0.1.35",
+            "parent": "jobserver@0.1.36",
             "requirement": "^0.2.171",
             "root": 79,
             "target": "cfg(unix)"
@@ -27008,10 +27155,8 @@
           }
         ],
         "retained_from_previous": false,
-        "root_aliases": [
-          "r0007"
-        ],
-        "source_ordinal": 208,
+        "root_aliases": [],
+        "source_ordinal": 209,
         "sources": [
           {
             "digest": null,
@@ -27022,11 +27167,6 @@
             "digest": null,
             "kind": "manual",
             "name": "r0005"
-          },
-          {
-            "digest": null,
-            "kind": "manual",
-            "name": "r0007"
           },
           {
             "digest": null,
@@ -27079,7 +27219,7 @@
             "name": "r0099"
           }
         ],
-        "version": "0.2.191",
+        "version": "0.2.192",
         "yanked": false
       },
       "linux-raw-sys@0.12.1": {
@@ -28595,7 +28735,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.11",
             "root": 75,
             "target": null
@@ -28606,7 +28746,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.11",
             "root": 75,
             "target": null
@@ -33339,7 +33479,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^2.0.1",
             "root": 79,
             "target": null
@@ -33350,7 +33490,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^2.0.1",
             "root": 79,
             "target": null
@@ -33527,7 +33667,40 @@
             "requirement": "=1.16.6",
             "root": 31,
             "target": null
-          },
+          }
+        ],
+        "retained_from_previous": false,
+        "root_aliases": [
+          "r0031"
+        ],
+        "source_ordinal": 89,
+        "sources": [
+          {
+            "digest": null,
+            "kind": "manual",
+            "name": "r0031"
+          }
+        ],
+        "version": "1.16.6",
+        "yanked": false
+      },
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
+        "expected_bytes": null,
+        "lock_only": false,
+        "name": "smallvec",
+        "primary_reason": {
+          "alias": "smallvec",
+          "conservative": false,
+          "default_features": true,
+          "features": [],
+          "lock_only": false,
+          "parent": "parking_lot_core@0.10.0",
+          "requirement": "^1.15.2",
+          "root": 41,
+          "target": null
+        },
+        "reasons": [
           {
             "alias": "smallvec",
             "conservative": false,
@@ -33648,16 +33821,9 @@
           }
         ],
         "retained_from_previous": false,
-        "root_aliases": [
-          "r0031"
-        ],
-        "source_ordinal": 89,
+        "root_aliases": [],
+        "source_ordinal": 92,
         "sources": [
-          {
-            "digest": null,
-            "kind": "manual",
-            "name": "r0031"
-          },
           {
             "digest": null,
             "kind": "manual",
@@ -33679,7 +33845,7 @@
             "name": "r0090"
           }
         ],
-        "version": "1.16.6",
+        "version": "1.16.7",
         "yanked": false
       },
       "socket2@0.6.5": {
@@ -35285,8 +35451,8 @@
         "version": "1.54.1",
         "yanked": false
       },
-      "tokio@1.54.2": {
-        "cksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
+      "tokio@1.55.0": {
+        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
         "expected_bytes": null,
         "lock_only": false,
         "name": "tokio",
@@ -35333,7 +35499,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 203,
+        "source_ordinal": 204,
         "sources": [
           {
             "digest": null,
@@ -35341,7 +35507,7 @@
             "name": "r0075"
           }
         ],
-        "version": "1.54.2",
+        "version": "1.55.0",
         "yanked": false
       },
       "toml@1.2.2+spec-1.1.0": {
@@ -41006,10 +41172,10 @@
       "base64@0.23.1",
       "bitflags@2.13.2",
       "block-buffer@0.12.1",
-      "block-buffer@0.12.2",
+      "block-buffer@0.12.3",
       "bytes@1.12.2",
       "cc@1.11.3",
-      "cc@1.14.0",
+      "cc@1.15.0",
       "cfg-if@1.0.5",
       "chacha20@0.10.2",
       "clap@4.6.9",
@@ -41065,9 +41231,10 @@
       "is_terminal_polyfill@1.70.2",
       "itertools@0.15.0",
       "itoa@1.0.19",
-      "jobserver@0.1.35",
+      "jobserver@0.1.36",
       "lazy_static@1.5.1",
       "libc@0.2.191",
+      "libc@0.2.192",
       "linux-raw-sys@0.12.1",
       "litemap@0.8.3",
       "lock_api@0.5.0",
@@ -41118,6 +41285,7 @@
       "shlex@2.0.1",
       "slab@0.4.12",
       "smallvec@1.16.6",
+      "smallvec@1.16.7",
       "socket2@0.6.5",
       "stable_deref_trait@1.2.1",
       "strsim@0.11.1",
@@ -41132,7 +41300,7 @@
       "time@0.3.55",
       "tinystr@0.8.5",
       "tokio@1.54.1",
-      "tokio@1.54.2",
+      "tokio@1.55.0",
       "toml@1.2.2+spec-1.1.0",
       "toml_datetime@1.1.3+spec-1.1.0",
       "toml_edit@0.25.20+spec-1.1.0",
@@ -41243,13 +41411,13 @@
       "cargo_versions": [
         "cfg-if@1.0.5",
         "getrandom@0.4.3",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "r-efi@6.0.0"
       ],
       "filtered_versions": [
         "cfg-if@1.0.5",
         "getrandom@0.4.3",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "r-efi@6.0.0"
       ],
       "native_only": [],
@@ -41296,7 +41464,7 @@
         "chacha20@0.10.2",
         "cpufeatures@0.3.2",
         "getrandom@0.4.4",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "r-efi@7.2.0",
         "rand@0.10.4",
         "rand_core@0.10.1"
@@ -41306,7 +41474,7 @@
         "chacha20@0.10.2",
         "cpufeatures@0.3.2",
         "getrandom@0.4.4",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "r-efi@7.2.0",
         "rand@0.10.4",
         "rand_core@0.10.1"
@@ -41779,13 +41947,13 @@
     },
     {
       "cargo_versions": [
-        "libc@0.2.191",
+        "libc@0.2.192",
         "socket2@0.6.5",
         "windows-link@0.2.1",
         "windows-sys@0.61.2"
       ],
       "filtered_versions": [
-        "libc@0.2.191",
+        "libc@0.2.192",
         "socket2@0.6.5",
         "windows-link@0.2.1",
         "windows-sys@0.61.2"
@@ -41817,7 +41985,7 @@
       "cargo_versions": [
         "bitflags@2.13.2",
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "rustix@1.1.6",
         "windows-link@0.2.1",
@@ -41826,7 +41994,7 @@
       "filtered_versions": [
         "bitflags@2.13.2",
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "rustix@1.1.6",
         "windows-link@0.2.1",
@@ -41842,14 +42010,14 @@
     },
     {
       "cargo_versions": [
-        "block-buffer@0.12.2",
+        "block-buffer@0.12.3",
         "crypto-common@0.2.2",
         "digest@0.11.3",
         "hybrid-array@0.4.16",
         "typenum@1.20.1"
       ],
       "filtered_versions": [
-        "block-buffer@0.12.2",
+        "block-buffer@0.12.3",
         "crypto-common@0.2.2",
         "digest@0.11.3",
         "hybrid-array@0.4.16",
@@ -41998,11 +42166,11 @@
     {
       "cargo_versions": [
         "cpufeatures@0.3.1",
-        "libc@0.2.191"
+        "libc@0.2.192"
       ],
       "filtered_versions": [
         "cpufeatures@0.3.1",
-        "libc@0.2.191"
+        "libc@0.2.192"
       ],
       "native_only": [],
       "profile": {
@@ -42015,18 +42183,18 @@
     {
       "cargo_versions": [
         "bitflags@2.13.2",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "parking_lot_core@0.10.0",
         "redox_syscall@0.9.5",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "windows-link@0.2.1"
       ],
       "filtered_versions": [
         "bitflags@2.13.2",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "parking_lot_core@0.10.0",
         "redox_syscall@0.9.5",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "windows-link@0.2.1"
       ],
       "native_only": [],
@@ -42070,24 +42238,24 @@
     {
       "cargo_versions": [
         "bitflags@2.13.2",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "lock_api@0.5.0",
         "parking_lot@0.13.0",
         "parking_lot_core@0.10.0",
         "redox_syscall@0.9.5",
         "scopeguard@1.2.0",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "windows-link@0.2.1"
       ],
       "filtered_versions": [
         "bitflags@2.13.2",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "lock_api@0.5.0",
         "parking_lot@0.13.0",
         "parking_lot_core@0.10.0",
         "redox_syscall@0.9.5",
         "scopeguard@1.2.0",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "windows-link@0.2.1"
       ],
       "native_only": [],
@@ -42115,7 +42283,7 @@
     },
     {
       "cargo_versions": [
-        "libc@0.2.191",
+        "libc@0.2.192",
         "log@0.4.35",
         "mio@1.2.5",
         "wasi@0.11.1+wasi-snapshot-preview1",
@@ -42123,7 +42291,7 @@
         "windows-sys@0.61.2"
       ],
       "filtered_versions": [
-        "libc@0.2.191",
+        "libc@0.2.192",
         "log@0.4.35",
         "mio@1.2.5",
         "wasi@0.11.1+wasi-snapshot-preview1",
@@ -42189,26 +42357,26 @@
     },
     {
       "cargo_versions": [
-        "block-buffer@0.12.2",
+        "block-buffer@0.12.3",
         "cfg-if@1.0.5",
         "const-oid@0.10.3",
         "cpufeatures@0.3.2",
         "crypto-common@0.2.2",
         "digest@0.11.3",
         "hybrid-array@0.4.16",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "sha2@0.11.1",
         "typenum@1.20.1"
       ],
       "filtered_versions": [
-        "block-buffer@0.12.2",
+        "block-buffer@0.12.3",
         "cfg-if@1.0.5",
         "const-oid@0.10.3",
         "cpufeatures@0.3.2",
         "crypto-common@0.2.2",
         "digest@0.11.3",
         "hybrid-array@0.4.16",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "sha2@0.11.1",
         "typenum@1.20.1"
       ],
@@ -42546,7 +42714,7 @@
         "potential_utf@0.1.6",
         "proc-macro2@1.0.107",
         "quote@1.0.47",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "stable_deref_trait@1.2.1",
         "syn@3.0.10",
         "synstructure@0.14.0",
@@ -42578,7 +42746,7 @@
         "potential_utf@0.1.6",
         "proc-macro2@1.0.107",
         "quote@1.0.47",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "stable_deref_trait@1.2.1",
         "syn@3.0.10",
         "synstructure@0.14.0",
@@ -42732,7 +42900,7 @@
         "hyper@1.12.0",
         "itoa@1.0.19",
         "pin-project-lite@0.2.19",
-        "tokio@1.54.2"
+        "tokio@1.55.0"
       ],
       "filtered_versions": [
         "bytes@1.12.2",
@@ -42741,7 +42909,7 @@
         "hyper@1.12.0",
         "itoa@1.0.19",
         "pin-project-lite@0.2.19",
-        "tokio@1.54.2"
+        "tokio@1.55.0"
       ],
       "native_only": [],
       "profile": {
@@ -42802,15 +42970,15 @@
       "cargo_versions": [
         "aws-lc-rs@1.20.0",
         "aws-lc-sys@0.48.0",
-        "cc@1.14.0",
+        "cc@1.15.0",
         "cfg-if@1.0.5",
         "cmake@0.1.58",
         "dunce@1.0.5",
         "find-msvc-tools@0.1.18",
         "getrandom@0.2.17",
         "getrandom@0.4.4",
-        "jobserver@0.1.35",
-        "libc@0.2.191",
+        "jobserver@0.1.36",
+        "libc@0.2.192",
         "log@0.4.35",
         "once_cell@1.21.4",
         "pkg-config@0.3.34",
@@ -42838,15 +43006,15 @@
       "filtered_versions": [
         "aws-lc-rs@1.20.0",
         "aws-lc-sys@0.48.0",
-        "cc@1.14.0",
+        "cc@1.15.0",
         "cfg-if@1.0.5",
         "cmake@0.1.58",
         "dunce@1.0.5",
         "find-msvc-tools@0.1.18",
         "getrandom@0.2.17",
         "getrandom@0.4.4",
-        "jobserver@0.1.35",
-        "libc@0.2.191",
+        "jobserver@0.1.36",
+        "libc@0.2.192",
         "log@0.4.35",
         "once_cell@1.21.4",
         "pkg-config@0.3.34",
@@ -43094,7 +43262,7 @@
         "serde@1.0.230",
         "serde_core@1.0.230",
         "serde_derive@1.0.230",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "stable_deref_trait@1.2.1",
         "syn@3.0.10",
         "synstructure@0.14.0",
@@ -43132,7 +43300,7 @@
         "serde@1.0.230",
         "serde_core@1.0.230",
         "serde_derive@1.0.230",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "stable_deref_trait@1.2.1",
         "syn@3.0.10",
         "synstructure@0.14.0",
@@ -43180,13 +43348,13 @@
     {
       "cargo_versions": [
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "windows-link@0.2.1",
         "windows-sys@0.61.2"
       ],
       "filtered_versions": [
         "errno@0.3.15",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "windows-link@0.2.1",
         "windows-sys@0.61.2"
       ],
@@ -43349,7 +43517,7 @@
         "errno@0.3.15",
         "fastrand@2.5.0",
         "getrandom@0.4.4",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "once_cell@1.21.4",
         "r-efi@7.2.0",
@@ -43364,7 +43532,7 @@
         "errno@0.3.15",
         "fastrand@2.5.0",
         "getrandom@0.4.4",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "once_cell@1.21.4",
         "r-efi@7.2.0",
@@ -43385,8 +43553,6 @@
   "schema": 1,
   "source": {
     "case": "top-crates",
-    "product_commit": "06982cde41dc694e9833907b09e5c46ea206c161",
-    "run_id": "49428229825",
-    "run_url": "https://github.com/rustcommons/rust-mirror/actions/runs/49428229825"
+    "product_commit": "4d05bfc09ec6ff80c5df5b7bfe2a65bc3351186b"
   }
 }

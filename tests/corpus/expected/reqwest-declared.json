@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-15",
+  "created_at": "2026-12-21",
   "expected": {
     "index_line_sha256": {
       "atomic-waker@1.1.2": "e6e5344255c0ebf14c00bb2567986aaa55f25e0287b42cbc4364d3f85f0d08d3",
@@ -8,7 +8,7 @@
       "bitflags@2.13.2": "01142108ed6dc81d2d9eb10a54bb12fca2948c18d5cebd308c71748c8c9a7489",
       "bumpalo@3.20.4": "590ffac2754f62d7ad858a741e193c5e4f706d374e6e56e9318307e5dec860f9",
       "bytes@1.12.2": "0f8cee52f22757223577bb8d5785c84cc9580b861fceabffe5d0421141c9362a",
-      "cc@1.14.0": "af4efc3a567b105f5f90c0c5f7697a577ab9eecf5f41efcc831a1082f0524d56",
+      "cc@1.15.0": "b98176a04f852aac4902168db80d0879fb533f1d0c9ee182eabe8f51ded55782",
       "cfg-if@1.0.5": "f550e8d5946ee852b8f07725532772c7e6b2d4b5c15990738c83b8a6222fdea3",
       "core-foundation-sys@0.8.7": "4ad33161d71dcc6f28e6853bbe6a0dbcb0b0832bf0d591574ebe76180be3e8d2",
       "core-foundation@0.10.1": "7ea16bf966aefba550c243ba2a8c1e1bb0ac966952f2712b5a600eafa15f6f39",
@@ -36,7 +36,7 @@
       "http-body@1.1.0": "58975379bd4c5cac78217bd63a6446d423b4a28ae1ef950f6336c1fc1d186be2",
       "http@1.6.0": "7e0da91874ae22ce53aae6204aa413e31ce5feb2f640c608e6ba06f71df3f8cc",
       "httparse@1.10.1": "eb75f01f81bff9f4dadab5c2f511fb334fa324ac2087b66be0d13521d89f33b3",
-      "hyper-rustls@0.27.10": "f0ca31b96f935694ab5ed63787f5888202f512f66eb2e8b1585770759f1c1124",
+      "hyper-rustls@0.27.11": "0bb62e4f2945033f64d4a6e5b4841502df4cd5eb1a26524a880c6e91846884ba",
       "hyper-tls@0.6.0": "41148698caccae10c02afd6c8e9ece9a1ffd1e38b1494594ee70661e536163a2",
       "hyper-util@0.1.22": "f0e8881f189544008723ca4ea427f7ee8e1793656b9d0315d966cb55c9100bac",
       "hyper@1.13.1": "2b4bee08b395aebcad586a06c321e67c4f0ffbde9a761500594918cda3a63cc6",
@@ -53,7 +53,7 @@
       "ipnet@2.12.3": "2846ddb6aef0129df865b14cf72c66909452d64958be362b69756fb9ea3a3359",
       "itoa@1.0.19": "bcc2729e9a9cd67dc37de68bc830d65a061e753f63bcf051a8f7f71720bd9f0e",
       "js-sys@0.3.107": "ac759e9f50421c5bfc609b28f95705536904bcdf48b847780611153c0f1e2ae2",
-      "libc@0.2.191": "d236f292a83b0d9953a6bd811533acc994ef8c39bb5a705cb85e1d5f93fd6171",
+      "libc@0.2.192": "2090366919340360fac48f22fcedcb79ed2c4aaf825e6c5a21893dd914bbd108",
       "linux-raw-sys@0.12.1": "9c6a8529e271d7a4abf911b35519750a5b5a3135b176421569cdd2739fa48dc9",
       "litemap@0.8.3": "27613c85a4b437334c6e79a88489824385d388e4ef21ee99a488e8483c1b4c2b",
       "log@0.4.35": "b5af21a29aed505392fe7bf57131b616c8e770f9aa46dcb684c60bc27a5e7e65",
@@ -65,8 +65,8 @@
       "once_cell@1.21.4": "a65758557c5a58e89539b49411fc0567d38c12840a0ea18515aa556b1046ef2a",
       "openssl-macros@0.1.2": "7098059e78b626d885502d64ceaace9e3ad5e2c29f32b02d9dd0e52a55fd54e7",
       "openssl-probe@0.2.2": "888ed408b9d203d1a5a0f0e457cd0054d152a9c26b34f66e5125d557a0d65fed",
-      "openssl-sys@0.9.118": "b789f698eb8a10d45e8459da5a9e27592e084d7ad068a892eacedac2cec9a461",
-      "openssl@0.10.82": "cf859e69713f1a82b1c63f63619dd074f871797830e00adf43ab068de4c0c03c",
+      "openssl-sys@0.9.119": "10b4355f6f6fce8debfaf1dcedd5267911ed007ed4e6a69ffaad072c18ab99e9",
+      "openssl@0.10.83": "b243dee27829bea9b7363fedf019631a2993cc1fe946c6cd0388f190f572f89a",
       "percent-encoding@2.3.2": "1c245fbaff2ecf0178b6c61ce5a3a91e579160965eb71ebcedb701864c036b23",
       "pin-project-lite@0.2.19": "ba150e4d28ef4d7b3bd40bc4a63916e03a697e45258e6b320629e637d5d29fba",
       "pkg-config@0.3.34": "723939b5e1dc27619461ea73498bbee881763cccf42ab9cdddded84ffadbf0cb",
@@ -94,7 +94,7 @@
       "shlex@2.0.1": "86bf7e4a290e302bac49ac0a2efa9cad32d9cb944289e9996a38c33f1265941d",
       "simdutf8@0.1.5": "256dff3dcc0b5123be454cc252bd11ce08df8e22be0fde05c52a1582cf53f962",
       "slab@0.4.12": "378a61676e4b0629521be4523b961ad107d138168b0be2df8e92e75167987be0",
-      "smallvec@1.16.6": "d00d1065f53cc92ce232deb1d538ccf77b769cc8488be69dcb1d290a725b09fb",
+      "smallvec@1.16.7": "945054c1f0a7da243df96a507e2c69515b6f4a04e47dfee680e6ee393c46d58f",
       "socket2@0.6.7": "808079a1f5dcdf294f77021140d31e87e31bd5bc09c604ba791f411cf9c497b7",
       "stable_deref_trait@1.2.1": "6663b0c70a35663308f6ee3f779ae51009fdc4ff69a266a245d92b24fbf843b1",
       "subtle@2.6.1": "3468bd356446db27ef74961a9bc8e7cb812efbc6c07fff971af65ac23fe0ace0",
@@ -108,7 +108,7 @@
       "tokio-native-tls@0.3.1": "5389362ab624d94d509381fefaf6c21dcf1e67eba596cde998d197f9324bfa17",
       "tokio-rustls@0.26.6": "f6f6011b3a06832b9e8b1c9cb38a678a313260e34698aab5d9576785641f5f40",
       "tokio-util@0.7.20": "08c60be238a823f671aedf0b338724409c58eadcfdb9059e66af6f7005c146ee",
-      "tokio@1.54.2": "774c63b5d143e61b081431afff9fcab3a46b4b6427190ab9def2326754c708cf",
+      "tokio@1.55.0": "975109b40c6ddafbe9a9fe09c62ca7c0ddd568a0d4f7cf2a105e91a2af0f7bee",
       "tower-http@0.6.11": "e9d2324ba294d0762e2e476d0cdd7f420c1a5f61b273f0488d23307eddf492a2",
       "tower-layer@0.3.3": "4dfac0a48ede5d70f8c48fdac8ec2b15b463e68eb48f4e1f06bf979d9d19801e",
       "tower-service@0.3.3": "f82740dd16a9e154fe8e9517a4b520de32d4315ff4b5b04328364c46afa9e7cb",
@@ -183,7 +183,7 @@
           "bitflags@2.13.2",
           "bumpalo@3.20.4",
           "bytes@1.12.2",
-          "cc@1.14.0",
+          "cc@1.15.0",
           "cfg-if@1.0.5",
           "core-foundation-sys@0.8.7",
           "core-foundation@0.10.1",
@@ -211,7 +211,7 @@
           "http-body@1.1.0",
           "http@1.6.0",
           "httparse@1.10.1",
-          "hyper-rustls@0.27.10",
+          "hyper-rustls@0.27.11",
           "hyper-tls@0.6.0",
           "hyper-util@0.1.22",
           "hyper@1.13.1",
@@ -228,7 +228,7 @@
           "ipnet@2.12.3",
           "itoa@1.0.19",
           "js-sys@0.3.107",
-          "libc@0.2.191",
+          "libc@0.2.192",
           "linux-raw-sys@0.12.1",
           "litemap@0.8.3",
           "log@0.4.35",
@@ -240,8 +240,8 @@
           "once_cell@1.21.4",
           "openssl-macros@0.1.2",
           "openssl-probe@0.2.2",
-          "openssl-sys@0.9.118",
-          "openssl@0.10.82",
+          "openssl-sys@0.9.119",
+          "openssl@0.10.83",
           "percent-encoding@2.3.2",
           "pin-project-lite@0.2.19",
           "pkg-config@0.3.34",
@@ -269,7 +269,7 @@
           "shlex@2.0.1",
           "simdutf8@0.1.5",
           "slab@0.4.12",
-          "smallvec@1.16.6",
+          "smallvec@1.16.7",
           "socket2@0.6.7",
           "stable_deref_trait@1.2.1",
           "subtle@2.6.1",
@@ -283,7 +283,7 @@
           "tokio-native-tls@0.3.1",
           "tokio-rustls@0.26.6",
           "tokio-util@0.7.20",
-          "tokio@1.54.2",
+          "tokio@1.55.0",
           "tower-http@0.6.11",
           "tower-layer@0.3.3",
           "tower-service@0.3.3",
@@ -852,8 +852,8 @@
         "vers": "1.12.2",
         "yanked": false
       },
-      "cc@1.14.0": {
-        "cksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+      "cc@1.15.0": {
+        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
         "deps": [
           {
             "default_features": true,
@@ -912,10 +912,10 @@
           ]
         },
         "name": "cc",
-        "pubtime": "2026-12-11T06:46:55Z",
+        "pubtime": "2026-12-18T08:28:29Z",
         "rust_version": "1.65.0",
         "v": 2,
-        "vers": "1.14.0",
+        "vers": "1.15.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -2760,8 +2760,8 @@
         "vers": "1.10.1",
         "yanked": false
       },
-      "hyper-rustls@0.27.10": {
-        "cksum": "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53",
+      "hyper-rustls@0.27.11": {
+        "cksum": "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1",
         "deps": [
           {
             "default_features": true,
@@ -2961,9 +2961,9 @@
           ]
         },
         "name": "hyper-rustls",
-        "pubtime": "2026-09-20T18:30:18Z",
+        "pubtime": "2026-12-15T15:46:40Z",
         "rust_version": "1.85",
-        "vers": "0.27.10",
+        "vers": "0.27.11",
         "yanked": false
       },
       "hyper-tls@0.6.0": {
@@ -5341,8 +5341,8 @@
         "vers": "0.3.107",
         "yanked": false
       },
-      "libc@0.2.191": {
-        "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
         "deps": [
           {
             "default_features": true,
@@ -5371,9 +5371,9 @@
           ]
         },
         "name": "libc",
-        "pubtime": "2026-10-16T22:56:46Z",
+        "pubtime": "2026-12-20T00:52:09Z",
         "rust_version": "1.65",
-        "vers": "0.2.191",
+        "vers": "0.2.192",
         "yanked": false
       },
       "linux-raw-sys@0.12.1": {
@@ -6170,8 +6170,8 @@
         "vers": "0.2.2",
         "yanked": false
       },
-      "openssl-sys@0.9.118": {
-        "cksum": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae",
+      "openssl-sys@0.9.119": {
+        "cksum": "22848cd05d6e4ca75458b03a9723dfec6c9d8827032e53a0d1dc32f2a6e06608",
         "deps": [
           {
             "default_features": true,
@@ -6193,7 +6193,7 @@
             "kind": "normal",
             "name": "aws-lc-sys",
             "optional": true,
-            "req": "^0.41",
+            "req": "^0.47.0",
             "target": null
           },
           {
@@ -6204,7 +6204,7 @@
             "kind": "build",
             "name": "bindgen",
             "optional": true,
-            "req": "^0.72.0",
+            "req": "^0.73.0",
             "target": null
           },
           {
@@ -6242,7 +6242,7 @@
             "kind": "build",
             "name": "openssl-src",
             "optional": true,
-            "req": "^300.2.0",
+            "req": "^400.0.1",
             "target": null
           },
           {
@@ -6282,14 +6282,14 @@
         },
         "links": "openssl",
         "name": "openssl-sys",
-        "pubtime": "2026-11-01T20:48:21Z",
+        "pubtime": "2026-12-19T01:04:54Z",
         "rust_version": "1.80.0",
         "v": 2,
-        "vers": "0.9.118",
+        "vers": "0.9.119",
         "yanked": false
       },
-      "openssl@0.10.82": {
-        "cksum": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+      "openssl@0.10.83": {
+        "cksum": "5afbb421262f92493420c49d81f59a59357241666f42859ed77403785685df51",
         "deps": [
           {
             "default_features": true,
@@ -6316,7 +6316,7 @@
             "name": "ffi",
             "optional": false,
             "package": "openssl-sys",
-            "req": "^0.9.118",
+            "req": "^0.9.119",
             "target": null
           },
           {
@@ -6352,7 +6352,7 @@
             "kind": "normal",
             "name": "openssl-macros",
             "optional": false,
-            "req": "^0.1.1",
+            "req": "^0.1.2",
             "target": null
           }
         ],
@@ -6379,9 +6379,9 @@
           ]
         },
         "name": "openssl",
-        "pubtime": "2026-11-01T20:48:23Z",
+        "pubtime": "2026-12-19T01:04:59Z",
         "rust_version": "1.80.0",
-        "vers": "0.10.82",
+        "vers": "0.10.83",
         "yanked": false
       },
       "percent-encoding@2.3.2": {
@@ -9228,8 +9228,8 @@
         "vers": "0.4.12",
         "yanked": false
       },
-      "smallvec@1.16.6": {
-        "cksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
         "deps": [
           {
             "default_features": true,
@@ -9306,8 +9306,8 @@
           "write": []
         },
         "name": "smallvec",
-        "pubtime": "2026-11-18T08:09:40Z",
-        "vers": "1.16.6",
+        "pubtime": "2026-12-19T09:16:56Z",
+        "vers": "1.16.7",
         "yanked": false
       },
       "socket2@0.6.7": {
@@ -10449,8 +10449,8 @@
         "vers": "0.7.20",
         "yanked": false
       },
-      "tokio@1.54.2": {
-        "cksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
+      "tokio@1.55.0": {
+        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
         "deps": [
           {
             "default_features": true,
@@ -10580,7 +10580,7 @@
             "kind": "normal",
             "name": "mio",
             "optional": true,
-            "req": "^1.2.0",
+            "req": "^1.2.5",
             "target": null
           },
           {
@@ -10592,7 +10592,7 @@
             "kind": "normal",
             "name": "mio",
             "optional": true,
-            "req": "^1.2.0",
+            "req": "^1.2.5",
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
           },
           {
@@ -10624,7 +10624,7 @@
             "kind": "dev",
             "name": "nix",
             "optional": false,
-            "req": "^0.31.0",
+            "req": "^0.32.0",
             "target": "cfg(all(unix, not(target_os = \"emscripten\")))"
           },
           {
@@ -10633,7 +10633,7 @@
             "kind": "normal",
             "name": "parking_lot",
             "optional": true,
-            "req": "^0.12.0",
+            "req": "^0.13.0",
             "target": null
           },
           {
@@ -10660,7 +10660,7 @@
             "kind": "dev",
             "name": "rand",
             "optional": false,
-            "req": "^0.9",
+            "req": "^0.10.3",
             "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
           },
           {
@@ -10770,41 +10770,29 @@
             "default_features": true,
             "features": [],
             "kind": "normal",
-            "name": "windows-sys",
+            "name": "windows-link",
             "optional": true,
-            "req": "^0.61",
+            "req": "^0.101",
             "target": "cfg(windows)"
           },
           {
             "default_features": true,
             "features": [
               "Win32_Foundation",
-              "Win32_Security_Authorization"
+              "Win32_Security_Authorization",
+              "Win32_Storage_FileSystem",
+              "Win32_System_Threading"
             ],
             "kind": "dev",
             "name": "windows-sys",
             "optional": false,
-            "req": "^0.61",
+            "req": "^0.101",
             "target": "cfg(windows)"
           }
         ],
         "features": {
           "default": [],
           "fs": [],
-          "full": [
-            "fs",
-            "io-util",
-            "io-std",
-            "macros",
-            "net",
-            "parking_lot",
-            "process",
-            "rt",
-            "rt-multi-thread",
-            "signal",
-            "sync",
-            "time"
-          ],
           "io-std": [],
           "io-util": [
             "bytes"
@@ -10812,17 +10800,48 @@
           "macros": [
             "tokio-macros"
           ],
+          "rt": [],
+          "rt-multi-thread": [
+            "rt"
+          ],
+          "schedule-latency": [],
+          "sync": [],
+          "test-util": [
+            "rt",
+            "sync",
+            "time"
+          ],
+          "time": [],
+          "windows-sys": []
+        },
+        "features2": {
+          "full": [
+            "fs",
+            "io-util",
+            "io-std",
+            "macros",
+            "net",
+            "process",
+            "rt",
+            "rt-multi-thread",
+            "signal",
+            "sync",
+            "time"
+          ],
+          "io-uring": [
+            "dep:io-uring",
+            "libc",
+            "mio/os-poll",
+            "mio/os-ext",
+            "dep:slab"
+          ],
           "net": [
             "libc",
             "mio/os-poll",
             "mio/os-ext",
             "mio/net",
             "socket2",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_Security",
-            "windows-sys/Win32_Storage_FileSystem",
-            "windows-sys/Win32_System_Pipes",
-            "windows-sys/Win32_System_SystemServices"
+            "dep:windows-link"
           ],
           "process": [
             "bytes",
@@ -10831,49 +10850,25 @@
             "mio/os-ext",
             "mio/net",
             "signal-hook-registry",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_System_Threading",
-            "windows-sys/Win32_System_WindowsProgramming"
+            "dep:windows-link"
           ],
-          "rt": [],
-          "rt-multi-thread": [
-            "rt"
-          ],
-          "schedule-latency": [],
           "signal": [
             "libc",
             "mio/os-poll",
             "mio/net",
             "mio/os-ext",
             "signal-hook-registry",
-            "windows-sys/Win32_Foundation",
-            "windows-sys/Win32_System_Console"
-          ],
-          "sync": [],
-          "test-util": [
-            "rt",
-            "sync",
-            "time"
-          ],
-          "time": []
-        },
-        "features2": {
-          "io-uring": [
-            "dep:io-uring",
-            "libc",
-            "mio/os-poll",
-            "mio/os-ext",
-            "dep:slab"
+            "dep:windows-link"
           ],
           "taskdump": [
             "dep:backtrace"
           ]
         },
         "name": "tokio",
-        "pubtime": "2026-12-11T23:00:03Z",
+        "pubtime": "2026-12-20T19:49:08Z",
         "rust_version": "1.85",
         "v": 2,
-        "vers": "1.54.2",
+        "vers": "1.55.0",
         "yanked": false
       },
       "tower-http@0.6.11": {
@@ -18816,7 +18811,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl@0.10.82",
+          "parent": "openssl@0.10.83",
           "requirement": "^2.2.1",
           "root": 0,
           "target": null
@@ -18828,7 +18823,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
+            "parent": "openssl@0.10.83",
             "requirement": "^2.2.1",
             "root": 0,
             "target": null
@@ -19092,7 +19087,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^1.2.1",
             "root": 0,
             "target": null
@@ -19122,8 +19117,8 @@
         "version": "1.12.2",
         "yanked": false
       },
-      "cc@1.14.0": {
-        "cksum": "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9",
+      "cc@1.15.0": {
+        "cksum": "6bcc41d6ea6a5a81790848dd0b869637a838ca83a3947105d9d9e415cb25f915",
         "expected_bytes": null,
         "lock_only": false,
         "name": "cc",
@@ -19133,7 +19128,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl-sys@0.9.118",
+          "parent": "openssl-sys@0.9.119",
           "requirement": "^1.0.61",
           "root": 0,
           "target": null
@@ -19145,7 +19140,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^1.0.61",
             "root": 0,
             "target": null
@@ -19156,7 +19151,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^1.0.61",
             "root": 0,
             "target": null
@@ -19175,7 +19170,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 236,
+        "source_ordinal": 237,
         "sources": [
           {
             "digest": null,
@@ -19183,7 +19178,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.14.0",
+        "version": "1.15.0",
         "yanked": false
       },
       "cfg-if@1.0.5": {
@@ -19264,7 +19259,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
+            "parent": "openssl@0.10.83",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -19877,7 +19872,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.14.0",
+          "parent": "cc@1.15.0",
           "requirement": "^0.1.18",
           "root": 0,
           "target": null
@@ -19889,7 +19884,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.18",
             "root": 0,
             "target": null
@@ -19900,7 +19895,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^0.1.18",
             "root": 0,
             "target": null
@@ -20036,7 +20031,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl@0.10.82",
+          "parent": "openssl@0.10.83",
           "requirement": "^0.3.1",
           "root": 0,
           "target": null
@@ -20048,7 +20043,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
+            "parent": "openssl@0.10.83",
             "requirement": "^0.3.1",
             "root": 0,
             "target": null
@@ -20059,7 +20054,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
+            "parent": "openssl@0.10.83",
             "requirement": "^0.3.1",
             "root": 0,
             "target": null
@@ -21052,7 +21047,7 @@
             "default_features": true,
             "features": [],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^1",
             "root": 0,
             "target": null
@@ -21190,8 +21185,8 @@
         "version": "1.10.1",
         "yanked": false
       },
-      "hyper-rustls@0.27.10": {
-        "cksum": "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53",
+      "hyper-rustls@0.27.11": {
+        "cksum": "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1",
         "expected_bytes": null,
         "lock_only": true,
         "name": "hyper-rustls",
@@ -21244,7 +21239,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 53,
+        "source_ordinal": 54,
         "sources": [
           {
             "digest": null,
@@ -21252,7 +21247,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.27.10",
+        "version": "0.27.11",
         "yanked": false
       },
       "hyper-tls@0.6.0": {
@@ -21324,7 +21319,7 @@
             "tokio"
           ],
           "lock_only": true,
-          "parent": "hyper-rustls@0.27.10",
+          "parent": "hyper-rustls@0.27.11",
           "requirement": "^0.1",
           "root": 0,
           "target": null
@@ -21341,7 +21336,7 @@
               "tokio"
             ],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.1",
             "root": 0,
             "target": null
@@ -21423,7 +21418,7 @@
           "default_features": false,
           "features": [],
           "lock_only": true,
-          "parent": "hyper-rustls@0.27.10",
+          "parent": "hyper-rustls@0.27.11",
           "requirement": "^1",
           "root": 0,
           "target": null
@@ -21435,7 +21430,7 @@
             "default_features": false,
             "features": [],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^1",
             "root": 0,
             "target": null
@@ -22358,8 +22353,8 @@
         "version": "0.3.107",
         "yanked": false
       },
-      "libc@0.2.191": {
-        "cksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "libc@0.2.192": {
+        "cksum": "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308",
         "expected_bytes": null,
         "lock_only": false,
         "name": "libc",
@@ -22587,7 +22582,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^0.2",
             "root": 0,
             "target": null
@@ -22598,7 +22593,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
+            "parent": "openssl@0.10.83",
             "requirement": "^0.2",
             "root": 0,
             "target": null
@@ -22712,7 +22707,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
@@ -22723,7 +22718,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(target_os = \"wasi\")"
@@ -22734,7 +22729,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.168",
             "root": 0,
             "target": "cfg(unix)"
@@ -22742,7 +22737,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 208,
+        "source_ordinal": 209,
         "sources": [
           {
             "digest": null,
@@ -22750,7 +22745,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.2.191",
+        "version": "0.2.192",
         "yanked": false
       },
       "linux-raw-sys@0.12.1": {
@@ -23086,8 +23081,8 @@
             "os-poll"
           ],
           "lock_only": false,
-          "parent": "tokio@1.54.2",
-          "requirement": "^1.2.0",
+          "parent": "tokio@1.55.0",
+          "requirement": "^1.2.5",
           "root": 0,
           "target": null
         },
@@ -23102,8 +23097,8 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
-            "requirement": "^1.2.0",
+            "parent": "tokio@1.55.0",
+            "requirement": "^1.2.5",
             "root": 0,
             "target": null
           },
@@ -23117,8 +23112,8 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
-            "requirement": "^1.2.0",
+            "parent": "tokio@1.55.0",
+            "requirement": "^1.2.5",
             "root": 0,
             "target": null
           },
@@ -23132,8 +23127,8 @@
               "os-poll"
             ],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
-            "requirement": "^1.2.0",
+            "parent": "tokio@1.55.0",
+            "requirement": "^1.2.5",
             "root": 0,
             "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
           }
@@ -23382,8 +23377,8 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl@0.10.82",
-          "requirement": "^0.1.1",
+          "parent": "openssl@0.10.83",
+          "requirement": "^0.1.2",
           "root": 0,
           "target": null
         },
@@ -23394,8 +23389,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
-            "requirement": "^0.1.1",
+            "parent": "openssl@0.10.83",
+            "requirement": "^0.1.2",
             "root": 0,
             "target": null
           },
@@ -23405,8 +23400,8 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
-            "requirement": "^0.1.1",
+            "parent": "openssl@0.10.83",
+            "requirement": "^0.1.2",
             "root": 0,
             "target": null
           }
@@ -23477,8 +23472,8 @@
         "version": "0.2.2",
         "yanked": false
       },
-      "openssl-sys@0.9.118": {
-        "cksum": "19c413d6ec9ebaf5e1c829d355cb3e9f783778d700f135be0921d52fce3c60ae",
+      "openssl-sys@0.9.119": {
+        "cksum": "22848cd05d6e4ca75458b03a9723dfec6c9d8827032e53a0d1dc32f2a6e06608",
         "expected_bytes": null,
         "lock_only": false,
         "name": "openssl-sys",
@@ -23522,15 +23517,15 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl@0.10.82",
-            "requirement": "^0.9.118",
+            "parent": "openssl@0.10.83",
+            "requirement": "^0.9.119",
             "root": 0,
             "target": null
           }
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 183,
+        "source_ordinal": 184,
         "sources": [
           {
             "digest": null,
@@ -23538,11 +23533,11 @@
             "name": "r0000"
           }
         ],
-        "version": "0.9.118",
+        "version": "0.9.119",
         "yanked": false
       },
-      "openssl@0.10.82": {
-        "cksum": "4de8111e94a56adca7ebfe6c365b6d42f99deb69b74b6becacd4204e2f193aa2",
+      "openssl@0.10.83": {
+        "cksum": "5afbb421262f92493420c49d81f59a59357241666f42859ed77403785685df51",
         "expected_bytes": null,
         "lock_only": false,
         "name": "openssl",
@@ -23583,7 +23578,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 174,
+        "source_ordinal": 175,
         "sources": [
           {
             "digest": null,
@@ -23591,7 +23586,7 @@
             "name": "r0000"
           }
         ],
-        "version": "0.10.82",
+        "version": "0.10.83",
         "yanked": false
       },
       "percent-encoding@2.3.2": {
@@ -23792,7 +23787,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.2.11",
             "root": 0,
             "target": null
@@ -23855,7 +23850,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl-sys@0.9.118",
+          "parent": "openssl-sys@0.9.119",
           "requirement": "^0.3.9",
           "root": 0,
           "target": null
@@ -23867,7 +23862,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^0.3.9",
             "root": 0,
             "target": null
@@ -23878,7 +23873,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^0.3.9",
             "root": 0,
             "target": null
@@ -24708,7 +24703,7 @@
             "tls12"
           ],
           "lock_only": true,
-          "parent": "hyper-rustls@0.27.10",
+          "parent": "hyper-rustls@0.27.11",
           "requirement": "^0.23",
           "root": 0,
           "target": null
@@ -24723,7 +24718,7 @@
               "tls12"
             ],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.23",
             "root": 0,
             "target": null
@@ -24736,7 +24731,7 @@
               "tls12"
             ],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.23",
             "root": 0,
             "target": null
@@ -25446,7 +25441,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "cc@1.14.0",
+          "parent": "cc@1.15.0",
           "requirement": "^2.0.1",
           "root": 0,
           "target": null
@@ -25458,7 +25453,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^2.0.1",
             "root": 0,
             "target": null
@@ -25469,7 +25464,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "cc@1.14.0",
+            "parent": "cc@1.15.0",
             "requirement": "^2.0.1",
             "root": 0,
             "target": null
@@ -25620,8 +25615,8 @@
         "version": "0.4.12",
         "yanked": false
       },
-      "smallvec@1.16.6": {
-        "cksum": "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59",
+      "smallvec@1.16.7": {
+        "cksum": "a45c9b37f353e2af7d6d19bee9af91fb0c46dec0cdf92fa014e882ee916cb56b",
         "expected_bytes": null,
         "lock_only": false,
         "name": "smallvec",
@@ -25695,7 +25690,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 89,
+        "source_ordinal": 92,
         "sources": [
           {
             "digest": null,
@@ -25703,7 +25698,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.16.6",
+        "version": "1.16.7",
         "yanked": false
       },
       "socket2@0.6.7": {
@@ -25759,7 +25754,7 @@
               "all"
             ],
             "lock_only": false,
-            "parent": "tokio@1.54.2",
+            "parent": "tokio@1.55.0",
             "requirement": "^0.6.3",
             "root": 0,
             "target": "cfg(any(not(target_family = \"wasm\"), target_os = \"emscripten\", all(target_os = \"wasi\", not(target_env = \"p1\"))))"
@@ -26492,7 +26487,7 @@
             "tls12"
           ],
           "lock_only": true,
-          "parent": "hyper-rustls@0.27.10",
+          "parent": "hyper-rustls@0.27.11",
           "requirement": "^0.26",
           "root": 0,
           "target": null
@@ -26506,7 +26501,7 @@
               "tls12"
             ],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.26",
             "root": 0,
             "target": null
@@ -26519,7 +26514,7 @@
               "tls12"
             ],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.26",
             "root": 0,
             "target": null
@@ -26600,8 +26595,8 @@
         "version": "0.7.20",
         "yanked": false
       },
-      "tokio@1.54.2": {
-        "cksum": "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312",
+      "tokio@1.55.0": {
+        "cksum": "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e",
         "expected_bytes": null,
         "lock_only": false,
         "name": "tokio",
@@ -26638,7 +26633,7 @@
             "default_features": true,
             "features": [],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^1.0",
             "root": 0,
             "target": null
@@ -26795,7 +26790,7 @@
         ],
         "retained_from_previous": false,
         "root_aliases": [],
-        "source_ordinal": 203,
+        "source_ordinal": 204,
         "sources": [
           {
             "digest": null,
@@ -26803,7 +26798,7 @@
             "name": "r0000"
           }
         ],
-        "version": "1.54.2",
+        "version": "1.55.0",
         "yanked": false
       },
       "tower-http@0.6.11": {
@@ -26940,7 +26935,7 @@
           "default_features": true,
           "features": [],
           "lock_only": true,
-          "parent": "hyper-rustls@0.27.10",
+          "parent": "hyper-rustls@0.27.11",
           "requirement": "^0.3",
           "root": 0,
           "target": null
@@ -26952,7 +26947,7 @@
             "default_features": true,
             "features": [],
             "lock_only": true,
-            "parent": "hyper-rustls@0.27.10",
+            "parent": "hyper-rustls@0.27.11",
             "requirement": "^0.3",
             "root": 0,
             "target": null
@@ -27630,7 +27625,7 @@
           "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "openssl-sys@0.9.118",
+          "parent": "openssl-sys@0.9.119",
           "requirement": "^0.2.8",
           "root": 0,
           "target": null
@@ -27642,7 +27637,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^0.2.8",
             "root": 0,
             "target": null
@@ -27653,7 +27648,7 @@
             "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "openssl-sys@0.9.118",
+            "parent": "openssl-sys@0.9.119",
             "requirement": "^0.2.8",
             "root": 0,
             "target": null
@@ -28220,25 +28215,36 @@
         "primary_reason": {
           "alias": "windows-link",
           "conservative": false,
-          "default_features": false,
+          "default_features": true,
           "features": [],
           "lock_only": false,
-          "parent": "windows-registry@0.101.0",
-          "requirement": "^0.101.0",
+          "parent": "tokio@1.55.0",
+          "requirement": "^0.101",
           "root": 0,
-          "target": null
+          "target": "cfg(windows)"
         },
         "reasons": [
           {
             "alias": "windows-link",
             "conservative": false,
-            "default_features": false,
+            "default_features": true,
             "features": [],
             "lock_only": false,
-            "parent": "windows-registry@0.101.0",
-            "requirement": "^0.101.0",
+            "parent": "tokio@1.55.0",
+            "requirement": "^0.101",
             "root": 0,
-            "target": null
+            "target": "cfg(windows)"
+          },
+          {
+            "alias": "windows-link",
+            "conservative": true,
+            "default_features": true,
+            "features": [],
+            "lock_only": false,
+            "parent": "tokio@1.55.0",
+            "requirement": "^0.101",
+            "root": 0,
+            "target": "cfg(windows)"
           },
           {
             "alias": "windows-link",
@@ -28645,6 +28651,30 @@
           },
           {
             "alias": "windows-sys",
+            "conservative": false,
+            "default_features": true,
+            "features": [
+              "Wdk_Foundation",
+              "Wdk_Storage_FileSystem",
+              "Wdk_System_IO",
+              "Win32_Foundation",
+              "Win32_Networking_WinSock",
+              "Win32_Security",
+              "Win32_Storage_FileSystem",
+              "Win32_System_Diagnostics_Debug",
+              "Win32_System_IO",
+              "Win32_System_Pipes",
+              "Win32_System_Threading",
+              "Win32_System_WindowsProgramming"
+            ],
+            "lock_only": false,
+            "parent": "socket2@0.6.7",
+            "requirement": ">=0.60, <0.62",
+            "root": 0,
+            "target": "cfg(windows)"
+          },
+          {
+            "alias": "windows-sys",
             "conservative": true,
             "default_features": true,
             "features": [
@@ -28671,48 +28701,6 @@
             "lock_only": false,
             "parent": "tempfile@3.27.0",
             "requirement": ">=0.52, <0.62",
-            "root": 0,
-            "target": "cfg(windows)"
-          },
-          {
-            "alias": "windows-sys",
-            "conservative": false,
-            "default_features": true,
-            "features": [
-              "Wdk_Foundation",
-              "Wdk_Storage_FileSystem",
-              "Wdk_System_IO",
-              "Win32_Foundation",
-              "Win32_Networking_WinSock",
-              "Win32_Security",
-              "Win32_Storage_FileSystem",
-              "Win32_System_Diagnostics_Debug",
-              "Win32_System_IO",
-              "Win32_System_Pipes",
-              "Win32_System_SystemServices",
-              "Win32_System_Threading",
-              "Win32_System_WindowsProgramming"
-            ],
-            "lock_only": false,
-            "parent": "tokio@1.54.2",
-            "requirement": "^0.61",
-            "root": 0,
-            "target": "cfg(windows)"
-          },
-          {
-            "alias": "windows-sys",
-            "conservative": true,
-            "default_features": true,
-            "features": [
-              "Win32_Foundation",
-              "Win32_Security",
-              "Win32_Storage_FileSystem",
-              "Win32_System_Pipes",
-              "Win32_System_SystemServices"
-            ],
-            "lock_only": false,
-            "parent": "tokio@1.54.2",
-            "requirement": "^0.61",
             "root": 0,
             "target": "cfg(windows)"
           }
@@ -29964,7 +29952,7 @@
       "bitflags@2.13.2",
       "bumpalo@3.20.4",
       "bytes@1.12.2",
-      "cc@1.14.0",
+      "cc@1.15.0",
       "cfg-if@1.0.5",
       "core-foundation-sys@0.8.7",
       "core-foundation@0.10.1",
@@ -29992,7 +29980,7 @@
       "http-body@1.1.0",
       "http@1.6.0",
       "httparse@1.10.1",
-      "hyper-rustls@0.27.10",
+      "hyper-rustls@0.27.11",
       "hyper-tls@0.6.0",
       "hyper-util@0.1.22",
       "hyper@1.13.1",
@@ -30009,7 +29997,7 @@
       "ipnet@2.12.3",
       "itoa@1.0.19",
       "js-sys@0.3.107",
-      "libc@0.2.191",
+      "libc@0.2.192",
       "linux-raw-sys@0.12.1",
       "litemap@0.8.3",
       "log@0.4.35",
@@ -30021,8 +30009,8 @@
       "once_cell@1.21.4",
       "openssl-macros@0.1.2",
       "openssl-probe@0.2.2",
-      "openssl-sys@0.9.118",
-      "openssl@0.10.82",
+      "openssl-sys@0.9.119",
+      "openssl@0.10.83",
       "percent-encoding@2.3.2",
       "pin-project-lite@0.2.19",
       "pkg-config@0.3.34",
@@ -30050,7 +30038,7 @@
       "shlex@2.0.1",
       "simdutf8@0.1.5",
       "slab@0.4.12",
-      "smallvec@1.16.6",
+      "smallvec@1.16.7",
       "socket2@0.6.7",
       "stable_deref_trait@1.2.1",
       "subtle@2.6.1",
@@ -30064,7 +30052,7 @@
       "tokio-native-tls@0.3.1",
       "tokio-rustls@0.26.6",
       "tokio-util@0.7.20",
-      "tokio@1.54.2",
+      "tokio@1.55.0",
       "tower-http@0.6.11",
       "tower-layer@0.3.3",
       "tower-service@0.3.3",
@@ -30127,7 +30115,7 @@
         "bitflags@2.13.2",
         "bumpalo@3.20.4",
         "bytes@1.12.2",
-        "cc@1.14.0",
+        "cc@1.15.0",
         "cfg-if@1.0.5",
         "core-foundation-sys@0.8.7",
         "core-foundation@0.10.1",
@@ -30155,7 +30143,7 @@
         "http-body@1.1.0",
         "http@1.6.0",
         "httparse@1.10.1",
-        "hyper-rustls@0.27.10",
+        "hyper-rustls@0.27.11",
         "hyper-tls@0.6.0",
         "hyper-util@0.1.22",
         "hyper@1.13.1",
@@ -30172,7 +30160,7 @@
         "ipnet@2.12.3",
         "itoa@1.0.19",
         "js-sys@0.3.107",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "litemap@0.8.3",
         "log@0.4.35",
@@ -30184,8 +30172,8 @@
         "once_cell@1.21.4",
         "openssl-macros@0.1.2",
         "openssl-probe@0.2.2",
-        "openssl-sys@0.9.118",
-        "openssl@0.10.82",
+        "openssl-sys@0.9.119",
+        "openssl@0.10.83",
         "percent-encoding@2.3.2",
         "pin-project-lite@0.2.19",
         "pkg-config@0.3.34",
@@ -30213,7 +30201,7 @@
         "shlex@2.0.1",
         "simdutf8@0.1.5",
         "slab@0.4.12",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "socket2@0.6.7",
         "stable_deref_trait@1.2.1",
         "subtle@2.6.1",
@@ -30227,7 +30215,7 @@
         "tokio-native-tls@0.3.1",
         "tokio-rustls@0.26.6",
         "tokio-util@0.7.20",
-        "tokio@1.54.2",
+        "tokio@1.55.0",
         "tower-http@0.6.11",
         "tower-layer@0.3.3",
         "tower-service@0.3.3",
@@ -30283,7 +30271,7 @@
         "bitflags@2.13.2",
         "bumpalo@3.20.4",
         "bytes@1.12.2",
-        "cc@1.14.0",
+        "cc@1.15.0",
         "cfg-if@1.0.5",
         "core-foundation-sys@0.8.7",
         "core-foundation@0.10.1",
@@ -30311,7 +30299,7 @@
         "http-body@1.1.0",
         "http@1.6.0",
         "httparse@1.10.1",
-        "hyper-rustls@0.27.10",
+        "hyper-rustls@0.27.11",
         "hyper-tls@0.6.0",
         "hyper-util@0.1.22",
         "hyper@1.13.1",
@@ -30328,7 +30316,7 @@
         "ipnet@2.12.3",
         "itoa@1.0.19",
         "js-sys@0.3.107",
-        "libc@0.2.191",
+        "libc@0.2.192",
         "linux-raw-sys@0.12.1",
         "litemap@0.8.3",
         "log@0.4.35",
@@ -30340,8 +30328,8 @@
         "once_cell@1.21.4",
         "openssl-macros@0.1.2",
         "openssl-probe@0.2.2",
-        "openssl-sys@0.9.118",
-        "openssl@0.10.82",
+        "openssl-sys@0.9.119",
+        "openssl@0.10.83",
         "percent-encoding@2.3.2",
         "pin-project-lite@0.2.19",
         "pkg-config@0.3.34",
@@ -30369,7 +30357,7 @@
         "shlex@2.0.1",
         "simdutf8@0.1.5",
         "slab@0.4.12",
-        "smallvec@1.16.6",
+        "smallvec@1.16.7",
         "socket2@0.6.7",
         "stable_deref_trait@1.2.1",
         "subtle@2.6.1",
@@ -30383,7 +30371,7 @@
         "tokio-native-tls@0.3.1",
         "tokio-rustls@0.26.6",
         "tokio-util@0.7.20",
-        "tokio@1.54.2",
+        "tokio@1.55.0",
         "tower-http@0.6.11",
         "tower-layer@0.3.3",
         "tower-service@0.3.3",
@@ -30444,8 +30432,6 @@
   "schema": 1,
   "source": {
     "case": "reqwest-declared",
-    "product_commit": "06982cde41dc694e9833907b09e5c46ea206c161",
-    "run_id": "49428229825",
-    "run_url": "https://github.com/rustcommons/rust-mirror/actions/runs/49428229825"
+    "product_commit": "4d05bfc09ec6ff80c5df5b7bfe2a65bc3351186b"
   }
 }
