@@ -15,19 +15,16 @@ rustls removes ring. Owner decision, 2026-12-13: retain explicit ring selection 
 one narrowly allowed helper for now; never inherit a process-wide provider or
 disable certificate verification. See [NETWORK.md](NETWORK.md#http-client-and-explicit-tls-provider).
 
-## OpenPGP manifest verification: blocked on a published dependency
+## OpenPGP manifest verification: feature review
 
-The owner authorized completing [feat/openpgp-manifests](https://github.com/rustcommons/rust-mirror/tree/feat/openpgp-manifests)
-against exact rPGP git revision `4113869140cae807474ce8c1be5a0618c35aeaee`
-on 2026-12-14. [Upstream PR #573](https://github.com/rpgp/rpgp/pull/573) merged
-2026-12-12 with rsa 0.10 and crypto-bigint 0.7.11 requirements. Published pgp
-0.22.1 still uses rsa 0.9 and is not eligible. No advisory exception is authorized.
-The temporary git dependency blocks merge and registry packaging. Resume by
-switching to a published `pgp` with rsa >=0.10 and crypto-bigint >=0.7.6, confirming
-cargo-deny is clean with no exceptions, and repeating full qualification. A draft
-feature PR is permitted; feature review/merge and the separately authorized 0.7.0
-release PR remain distinct. See [policy and migration](SIGNATURES.md) and the
-[dependency inventory](evals/2026-12-14-openpgp-dependencies.md).
+The implementation is on [feat/openpgp-manifests](https://github.com/rustcommons/rust-mirror/tree/feat/openpgp-manifests).
+Published pgp 0.23.0 (2026-12-19) clears the dependency-release gate, using rsa
+0.10.0 and crypto-bigint 0.7.12 with Rust 1.89. The temporary git dependency is
+replaced by crates.io pgp with default features disabled; no exception is granted.
+Next: complete full audit/MSRV/fuzz/network/release qualification and repository
+review of the feature PR, then prepare the separate 0.7.0 release PR after merge.
+See [policy and migration](SIGNATURES.md) and the [updated dependency inventory](evals/2026-12-14-openpgp-dependencies.md),
+including bp256/bp384 additions compared with the accepted prototype footprint.
 
 ## Maintained crate corpus
 

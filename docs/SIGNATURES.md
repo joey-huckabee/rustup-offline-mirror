@@ -1,7 +1,7 @@
 # Rust manifest signatures
 
-This feature is on the blocked `feat/openpgp-manifests` branch, intended for a
-separately authorized 0.7.0 release. It is not part of published 0.6.1.
+This feature is under review on `feat/openpgp-manifests`, intended for a
+separately authorized 0.7.0 release. It is not part of published 0.6.2.
 
 Every Rust toolchain channel manifest is authenticated before its component hashes
 are trusted. Verification uses rPGP in process, without GnuPG, a keyserver, shell
@@ -96,12 +96,9 @@ the migration above; new evidence fields are not readable by older strict reader
 No patch compatibility is claimed. Derived evidence is excluded from resume plan
 identity; the opt-out and original metadata hashes remain identity inputs.
 
-The temporary exact git dependency is **not mergeable or publishable**. The
-advisories/license checks must pass without exceptions. The unchanged ban policy
-also treats the absent registry version as a wildcard; this is not exempted. Cargo's registry packaging
-also refuses a git-only dependency without a registry version, so package-dependent
-dry-run jobs cannot pass until a published compatible rPGP exists. Do not give the
-git dependency the vulnerable registry version merely to make packaging proceed.
-See the [dependency inventory](evals/2026-12-14-openpgp-dependencies.md). Replacing
-the temporary source with an eligible published release and repeating full
-qualification are required before review for merge; no version bump is in this PR.
+The feature uses crates.io pgp 0.23 with default features disabled. Both locks
+pin pgp 0.23.0, rsa 0.10.0 and crypto-bigint 0.7.12. Advisory, bans, license and
+source checks require no new exceptions. See the [dependency inventory](evals/2026-12-14-openpgp-dependencies.md)
+for the exact versions and the two mandatory transitive additions compared with
+the accepted prototype. Full qualification and repository review precede merge;
+there is no version bump or release in this feature PR.

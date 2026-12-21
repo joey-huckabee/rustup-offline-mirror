@@ -12,7 +12,7 @@ manifests; component `.asc` signatures are not checked separately. TLS remains
 necessary. Rustup bootstrap hashes, crate index metadata, release discovery,
 current revocation discovery and protection against replaying an old legitimate
 manifest remain outside this guarantee. Older publication/proof records keep their
-original evidence bounds; published 0.6.1 does not gain this behavior retroactively.
+original evidence bounds; published 0.6.2 does not gain this behavior retroactively.
 
 Evidence includes unchanged signed Rust 1.10.0 and 1.40.0 manifests; typed refusal
 before parsing a forged manifest; genuine primary/subkey expiry and revocation;
@@ -21,7 +21,8 @@ refusal and online repair of a missing old sidecar without rewriting original
 input. The bounded OpenPGP fuzz target covers certificate/signature parsing.
 Tests cannot establish universal OpenPGP interoperability or an upstream audit.
 
-This draft is blocked on a published dependency with an advisory-clean graph.
+This feature uses published pgp 0.23.0; full no-exception dependency and runtime
+qualification and repository review precede merge.
 The [complete dependency inventory](evals/2026-12-14-openpgp-dependencies.md)
 records all new packages/licenses and the temporary source/packaging refusals.
 Do not treat an advisory-clean git checkout as a mergeable registry release.

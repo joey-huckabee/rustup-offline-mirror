@@ -1,30 +1,43 @@
-# OpenPGP dependency inventory, 2026-12-14
+# OpenPGP dependency inventory, 2026-12-14; registry refresh 2026-12-21
 
-Blocked branch dependency: `pgp`, default features disabled, exact upstream git
-revision `4113869140cae807474ce8c1be5a0618c35aeaee` (PR #573 merge).
-One approved new direct dependency; all other entries below are transitive.
-The comparison is against main's root AND fuzz lockfiles at `539f0e2` and lists
-every added **name/version pair**, including parallel versions of existing names.
-Fuzz uses the same product dependency and no new fuzz-only dependency.
+The owner accepted the rPGP dependency footprint (option A, 2026-12-14).
+This feature now uses published **pgp 0.23.0**, `default-features = false`,
+from crates.io. No other direct dependency is added. The temporary git source
+is removed from both locks; `deny.toml` retains `unknown-git = "deny"` and an
+empty `allow-git`. No advisory, bans, license or source exception is added.
 
-Rust 1.90 builds the product; pgp declares 1.89. Every declared MSRV in the new
-resolved graph is <=1.90. No aws-lc or alternative TLS provider is introduced.
-PGP's compression support does not enable HTTP response decoding in ureq.
+## Differences from the accepted inventory
 
-`cargo deny --locked check advisories`: **advisories ok**. The resolved graph
-contains rsa 0.10.0 and crypto-bigint 0.7.12; RUSTSEC-2023-0071 and
-RUSTSEC-2026-0387 are gone. `cargo deny --locked check licenses sources`:
-**licenses ok; sources FAILED**, solely the unapproved temporary git source.
-The full check also rejects the absent registry version as a wildcard in bans.
-No advisory/license/wildcard exceptions or source-policy relaxation were added.
-Cargo registry packaging also refuses the git-only dependency without a registry
-version. Full CI outcomes are recorded separately after the branch runs.
+The original [accepted inventory JSON](2026-12-14-openpgp-dependencies.json)
+is retained unchanged, including its git-source identity and original MSRVs.
+The current graph has **114 added name/version pairs** against main `4bad815`
+(root and fuzz lock union): pgp directly and 113 transitive pairs. Exactly these
+pairs differ from the accepted list:
 
-The manifest must change to an eligible **published** pgp before merge, followed
-by full audit/MSRV/network/release qualification. Published pgp 0.22.1 remains
-ineligible; do not normalize the temporary source to that registry version.
+| Change | Package | License | MSRV / reason |
+| --- | --- | --- | --- |
+| Added transitive | bp256 0.14.0 | Apache-2.0 OR MIT | 1.85; mandatory dependency of published pgp 0.23.0 |
+| Added transitive | bp384 0.14.0 | Apache-2.0 OR MIT | 1.85; mandatory dependency of published pgp 0.23.0 |
+| Replaced direct | git pgp 0.22.1 → registry pgp 0.23.0 | MIT OR Apache-2.0 | Declared MSRV 1.88 → 1.89 |
+| Removed transitive | base64 0.22.1 | MIT OR Apache-2.0 | Published pgp reuses existing base64 0.23.1 |
 
-113 added package versions (112 transitive; pgp is direct). Licenses below are the SPDX declarations from Cargo metadata; cargo-deny validates their policy acceptance.
+No other accepted package version changes. Both new transitive packages use
+already-accepted license alternatives and fit the Rust 1.90 MSRV. All packages
+in this inventory have crates.io sources. The product keeps the explicit ring
+TLS provider; no AWS-LC or alternative TLS provider is introduced. PGP compression
+does not enable HTTP response decoding in ureq.
+
+The resolved versions remain **rsa 0.10.0** and **crypto-bigint 0.7.12**, above
+RustSec's patched minima 0.10.0 and 0.7.6. RUSTSEC-2023-0071 and
+RUSTSEC-2026-0387 do not affect these locked versions. Full no-exception cargo-deny,
+Rust 1.90, fuzz, network and release qualification are recorded in the PR before
+it is marked ready. This is feature qualification, not a 0.7.0 release.
+
+## Exact current crates.io inventory
+
+Licenses and declared MSRVs come from Cargo metadata for both locked workspaces.
+The comparison lists parallel versions as separate pairs. Fuzz introduces no
+new fuzz-only dependency.
 
 | Crate | Version | License | Declared MSRV |
 | --- | --- | --- | --- |
@@ -34,13 +47,14 @@ ineligible; do not normalize the temporary source to that registry version.
 | aes-kw | 0.3.1 | MIT OR Apache-2.0 | 1.85 |
 | argon2 | 0.6.0 | MIT OR Apache-2.0 | 1.85 |
 | base16ct | 1.0.0 | Apache-2.0 OR MIT | 1.85 |
-| base64 | 0.22.1 | MIT OR Apache-2.0 | 1.48.0 |
 | base64ct | 1.8.3 | Apache-2.0 OR MIT | 1.85 |
 | bitfields | 3.2.4 | MIT | 1.83.0 |
 | bitfields-impl | 3.2.4 | MIT | 1.83.0 |
 | blake2 | 0.11.0 | MIT OR Apache-2.0 | 1.85 |
 | block-padding | 0.4.2 | MIT OR Apache-2.0 | 1.85 |
 | blowfish | 0.10.0 | MIT OR Apache-2.0 | 1.85 |
+| bp256 | 0.14.0 | Apache-2.0 OR MIT | 1.85 |
+| bp384 | 0.14.0 | Apache-2.0 OR MIT | 1.85 |
 | buffer-redux | 2.0.0 | MIT OR Apache-2.0 | 1.71 |
 | byteorder | 1.5.1 | Unlicense OR MIT | 1.60 |
 | camellia | 0.2.1 | MIT OR Apache-2.0 | 1.85 |
@@ -103,7 +117,7 @@ ineligible; do not normalize the temporary source to that registry version.
 | p384 | 0.14.0 | Apache-2.0 OR MIT | 1.85 |
 | p521 | 0.14.1 | Apache-2.0 OR MIT | 1.87 |
 | password-hash | 0.6.1 | MIT OR Apache-2.0 | 1.85 |
-| pgp | 0.22.1 | MIT OR Apache-2.0 | 1.88 |
+| pgp | 0.23.0 | MIT OR Apache-2.0 | 1.89 |
 | phc | 0.6.1 | Apache-2.0 OR MIT | 1.85 |
 | pkcs8 | 0.11.0 | Apache-2.0 OR MIT | 1.85 |
 | polyval | 0.7.3 | Apache-2.0 OR MIT | 1.85 |
@@ -142,11 +156,11 @@ ineligible; do not normalize the temporary source to that registry version.
 | zeroize_derive | 1.5.0 | Apache-2.0 OR MIT | 1.85 |
 | zlib-rs | 0.6.9 | Zlib | 1.75 |
 
-Machine-readable source/license inventory: [JSON](2026-12-14-openpgp-dependencies.json).
+Machine-readable current inventory: [JSON](2026-12-21-openpgp-dependencies.json).
 
-The optional full license audit of the fuzz workspace also exposes two pre-existing
+The optional full license audit of the fuzz workspace has two pre-existing
 conditions: its private package declares no license, and approved fuzz-only
 libfuzzer-sys 0.4.13 carries `(MIT OR Apache-2.0) AND NCSA`, outside the product's
 allowlist. Neither is introduced by this feature or enters the shipped graph;
-no exception was added. The fuzz advisory check passes. The product license
-check passes for every newly added transitive package.
+no exception is added. Product cargo-deny checks cover every newly added
+transitive package. CI's separate fuzz checks remain required.

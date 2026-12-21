@@ -5,8 +5,8 @@
 The owner selected `rust-mirror` for the core tool/CLI and `rust-mirror-gui` for a
 future graphical interface on 2026-11-09. Planned scope is Rust toolchain and crate
 mirroring for offline development, inspired by Panamax. This repository now has an experimental pinned-toolchain CLI/library and a static-host
-publication helper. Versions 0.1.0, documentation-only 0.1.1 and feature releases 0.2.0/0.3.0/0.4.0/0.5.0/0.5.1/0.5.2/0.5.3/0.5.4/0.6.0/0.6.1 are published;
-see docs/evals/2026-11-22-publication-0.6.1.md.
+publication helper. Versions 0.1.0, documentation-only 0.1.1 and feature releases 0.2.0/0.3.0/0.4.0/0.5.0/0.5.1/0.5.2/0.5.3/0.5.4/0.6.0/0.6.1/0.6.2 are published;
+see docs/RELEASE-STATUS.md and docs/evals/2026-12-15-publication-0.6.2.md.
 Describe only demonstrated functionality
 as implemented. Crate mirroring shipped in experimental 0.4.0 with bounded qualification;
 its postpublication record identifies registry, documentation and installed proofs. Other work
@@ -685,6 +685,33 @@ checked eight provenance subjects, all six SBOM bindings and bundle/store equali
 Preserve the gate refusal and immutable source/assets; the later inherited `url`
 advisory seen in maintenance is not waived by successful publication.
 
+## 0.6.2 maintenance release authorization
+
+Owner authorization, 2026-12-14: prepare the 0.6.2 release PR from main
+`539f0e2` or later. Include merged ureq 3.6/Rustls 0.23.49 maintenance with
+explicit ring, identity-only HTTP encoding, explicit workspace/catalog lock
+release, serde_json 1.0.157 and the accumulated repository changes.
+Do not include the OpenPGP manifest implementation from draft PR #104.
+Update the root version, both lock root entries and any exact fuzz pins; date and
+move Unreleased entries, keep an empty Unreleased section, and follow
+[0.6.2 notes](docs/releases/v0.6.2.md) and
+[release policy](docs/RELEASING.md#062-maintenance-release).
+This is the first planned ten-asset release with SHA256SUMS.asc under the existing
+environment-protected signing pipeline; no upstream-manifest authentication
+claim is added. Require all PR checks and the exact-head five-target/crate/SBOM/
+single-SHA256SUMS dry run green, and report the PR plus full source SHA.
+Never tag, publish, merge or push main. The owner performs those steps separately.
+For this release PR description only, the owner's explicit requested final line
+is: Built with [Cloudroom](https://cloudroom.dev).
+
+Published 2026-12-15 UTC. [The 0.6.2 publication record](docs/evals/2026-12-15-publication-0.6.2.md)
+records the first real SHA256SUMS.asc and all ten assets. The original run's GNU
+registry leg failed on one unintended nested README (49 members); docs.rs and
+registry install were skipped there. Separate registry/docs.rs/fresh-install and
+public-download evidence is recorded without erasing that failure. Future root
+includes are anchored; CI and registry share one exact path policy, with only the
+immutable published commit permitted its original byte-checked documentation file.
+
 ## OpenPGP release checksum authorization
 
 Owner authorization, 2026-11-25: follow [standard pipeline PR #24](https://github.com/rustcommons/.github/pull/24)
@@ -717,7 +744,7 @@ and verification primitives with throwaway keys in PR CI; no production trust
 parameter or test bypass. No new action/dependency, version bump, tag or publication
 is authorized. Report a green PR/dry-run ID and stop; never merge or push main.
 This GnuPG use is release automation only; native toolchain-manifest verification
-below remains blocked on the approved rPGP dependency graph.
+below is separately qualified for the planned 0.7.0 feature release.
 
 ## Tracked crate corpus maintenance
 
@@ -798,6 +825,15 @@ MSRV 1.90, list every added transitive crate/license, preserve original cohort
 proofs and finish the boundaries/tests in [SIGNATURES.md](docs/SIGNATURES.md).
 The independent OpenPGP gap is closed only for authenticated toolchain manifests
 on this branch, not bootstrap installers, crates, discovery or published 0.6.1.
+
+Owner authorization, 2026-12-21: advance existing draft #104 using published pgp
+0.23.0 with defaults disabled, retaining the accepted option-A dependency footprint
+(2026-12-14) and recording every difference from its inventory. No other direct
+dependency or new advisory/bans/license/source exception is authorized. Replace
+the temporary source, retain Rust 1.90, fully qualify both locks, fuzzing, network
+workflows and release dry run, and mark the feature ready for review once green.
+Published 0.6.2 is unchanged; 0.7.0 versioning remains a separate post-review PR.
+
 
 ## User-facing documentation
 

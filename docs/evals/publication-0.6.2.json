@@ -1,0 +1,579 @@
+{
+  "docs_rs": {
+    "api_http_status": 200,
+    "doc_status": true,
+    "status_url": "https://docs.rs/crate/rust-mirror/0.6.2/status.json"
+  },
+  "fresh_install": {
+    "command": "cargo install rust-mirror --version =0.6.2 --locked",
+    "hello": {
+      "command": "--version",
+      "elapsed_ms": 0,
+      "protocol": 1,
+      "seq": 0,
+      "tool_version": "0.6.2",
+      "type": "hello"
+    },
+    "human_version": "rust-mirror 0.6.2",
+    "isolated_cargo_home": true,
+    "isolated_target_and_install": true
+  },
+  "future_members": 48,
+  "historical_extra": "tests/corpus/README.md",
+  "observed_at": "2026-12-15",
+  "public_download": {
+    "conclusion": "success",
+    "reports": {
+      "x86_64-pc-windows-msvc": {
+        "assets": {
+          "SHA256SUMS": {
+            "sha256": "15d0ba90b951298786ea0bffadf2b9a68da250bab15c0c35ab85abe222867244",
+            "verified": true
+          },
+          "SHA256SUMS.asc": {
+            "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+            "sha256": "af6d314b2480d3f3e32c2f2219c6d581db9875cf852070fd5640286b8a6598e7",
+            "signature_created": 1797312768,
+            "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+          },
+          "rust-mirror-0.6.2-aarch64-apple-darwin.tar.gz": {
+            "sha256": "116b2efb5e9047941738214545a54e5e1c1d992a4ff5621130036c2b2ded3555",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-apple-darwin.tar.gz": {
+            "sha256": "6e8d16b2e127328500e15e8664a01c8fb520c1f3463700fe75e6501e0d95fed7",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip": {
+            "sha256": "6b48a03b0fa0c1d6622e3daf39693304d2cac06b2915e464cfcde5605615afc2",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz": {
+            "sha256": "5febd7d1484944f33657de73b9b1f1dfdb56fca8479c496cb320a9508406b408",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz": {
+            "sha256": "53e59c0173494ee292140181bfeafe38820e3fb666808ff62ba8cd2aaef9b635",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.cdx.json": {
+            "sha256": "4e7f1ec0866352e64a889466eaf4209eed1332cf239bbafec0730600cf6cec9e",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.crate": {
+            "sha256": "217b6c05055ddb61c0739b8a493aa63ad75ff692c560a9d56c12644da1a1af28",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.intoto.jsonl": {
+            "matches_github_store": true,
+            "sha256": "399b7c6152f55ebabde846b4c3cc02ee8004a4baf2f91f566392a20e760b47a0"
+          }
+        },
+        "binary_sha256": "b8d90920762ebad8f8d90c7ddbfb9ced6ced59e0e33d9e40652e0cbdfd0219be",
+        "checksums_match": true,
+        "downloaded_archive": "rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip",
+        "events": [
+          {
+            "command": "--version",
+            "elapsed_ms": 0,
+            "protocol": 1,
+            "seq": 0,
+            "tool_version": "0.6.2",
+            "type": "hello"
+          },
+          {
+            "elapsed_ms": 0,
+            "index": 1,
+            "name": "--version",
+            "seq": 1,
+            "total": null,
+            "type": "stage"
+          },
+          {
+            "elapsed_ms": 0,
+            "error": null,
+            "ok": true,
+            "report": {
+              "protocol": 1,
+              "tool_version": "0.6.2"
+            },
+            "seq": 2,
+            "type": "result"
+          }
+        ],
+        "human_version": "rust-mirror 0.6.2",
+        "linkage": {
+          "external_crt_imports": false,
+          "imports": [
+            "KERNEL32.dll",
+            "bcryptprimitives.dll",
+            "kernel32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "bcrypt.dll",
+            "ADVAPI32.dll",
+            "ntdll.dll",
+            "WS2_32.dll"
+          ]
+        },
+        "notes_unchanged": true,
+        "openpgp": {
+          "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+          "signature_created": 1797312768,
+          "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+        },
+        "read_only": true,
+        "release_url": "https://github.com/rustcommons/rust-mirror/releases/tag/v0.6.2",
+        "source": "ced1805c4e9e376026352b0ee79c6c909c760c3f",
+        "tag": "v0.6.2",
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "x86_64-unknown-linux-gnu": {
+        "assets": {
+          "SHA256SUMS": {
+            "sha256": "15d0ba90b951298786ea0bffadf2b9a68da250bab15c0c35ab85abe222867244",
+            "verified": true
+          },
+          "SHA256SUMS.asc": {
+            "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+            "sha256": "af6d314b2480d3f3e32c2f2219c6d581db9875cf852070fd5640286b8a6598e7",
+            "signature_created": 1797312768,
+            "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+          },
+          "rust-mirror-0.6.2-aarch64-apple-darwin.tar.gz": {
+            "sha256": "116b2efb5e9047941738214545a54e5e1c1d992a4ff5621130036c2b2ded3555",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-apple-darwin.tar.gz": {
+            "sha256": "6e8d16b2e127328500e15e8664a01c8fb520c1f3463700fe75e6501e0d95fed7",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip": {
+            "sha256": "6b48a03b0fa0c1d6622e3daf39693304d2cac06b2915e464cfcde5605615afc2",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz": {
+            "sha256": "5febd7d1484944f33657de73b9b1f1dfdb56fca8479c496cb320a9508406b408",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz": {
+            "sha256": "53e59c0173494ee292140181bfeafe38820e3fb666808ff62ba8cd2aaef9b635",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.cdx.json": {
+            "sha256": "4e7f1ec0866352e64a889466eaf4209eed1332cf239bbafec0730600cf6cec9e",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.crate": {
+            "sha256": "217b6c05055ddb61c0739b8a493aa63ad75ff692c560a9d56c12644da1a1af28",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.intoto.jsonl": {
+            "matches_github_store": true,
+            "sha256": "399b7c6152f55ebabde846b4c3cc02ee8004a4baf2f91f566392a20e760b47a0"
+          }
+        },
+        "binary_sha256": "95d5a77482d8de3109cc719ffcd9b2d7238b2ac722ba7e2a45679ac6f3190e40",
+        "checksums_match": true,
+        "downloaded_archive": "rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz",
+        "events": [
+          {
+            "command": "--version",
+            "elapsed_ms": 0,
+            "protocol": 1,
+            "seq": 0,
+            "tool_version": "0.6.2",
+            "type": "hello"
+          },
+          {
+            "elapsed_ms": 0,
+            "index": 1,
+            "name": "--version",
+            "seq": 1,
+            "total": null,
+            "type": "stage"
+          },
+          {
+            "elapsed_ms": 0,
+            "error": null,
+            "ok": true,
+            "report": {
+              "protocol": 1,
+              "tool_version": "0.6.2"
+            },
+            "seq": 2,
+            "type": "result"
+          }
+        ],
+        "human_version": "rust-mirror 0.6.2",
+        "linkage": {
+          "file": "/home/runner/work/_temp/live-binary-verification/rust-mirror-0.6.2-x86_64-unknown-linux-gnu/rust-mirror: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=d41091d79d59d0dbfadcd026207251d71dd5b509, for GNU/Linux 2.6.32, not stripped",
+          "ldd": "linux-vdso.so.1 (0x00007ffe815b6000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f70aba00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f70ab919000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f70abc99000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f70abc79000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f70abc74000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f70abcac000)",
+          "maximum_required_glibc": "2.17",
+          "needed": [
+            "libc.so.6",
+            "libm.so.6",
+            "libpthread.so.0",
+            "libgcc_s.so.1",
+            "libdl.so.2"
+          ],
+          "required_glibc_versions": [
+            "2.2.5",
+            "2.3",
+            "2.3.4",
+            "2.4",
+            "2.12",
+            "2.14",
+            "2.16",
+            "2.17"
+          ]
+        },
+        "notes_unchanged": true,
+        "openpgp": {
+          "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+          "signature_created": 1797312768,
+          "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+        },
+        "read_only": true,
+        "release_url": "https://github.com/rustcommons/rust-mirror/releases/tag/v0.6.2",
+        "source": "ced1805c4e9e376026352b0ee79c6c909c760c3f",
+        "tag": "v0.6.2",
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "x86_64-unknown-linux-musl": {
+        "assets": {
+          "SHA256SUMS": {
+            "sha256": "15d0ba90b951298786ea0bffadf2b9a68da250bab15c0c35ab85abe222867244",
+            "verified": true
+          },
+          "SHA256SUMS.asc": {
+            "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+            "sha256": "af6d314b2480d3f3e32c2f2219c6d581db9875cf852070fd5640286b8a6598e7",
+            "signature_created": 1797312768,
+            "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+          },
+          "rust-mirror-0.6.2-aarch64-apple-darwin.tar.gz": {
+            "sha256": "116b2efb5e9047941738214545a54e5e1c1d992a4ff5621130036c2b2ded3555",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-apple-darwin.tar.gz": {
+            "sha256": "6e8d16b2e127328500e15e8664a01c8fb520c1f3463700fe75e6501e0d95fed7",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip": {
+            "sha256": "6b48a03b0fa0c1d6622e3daf39693304d2cac06b2915e464cfcde5605615afc2",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz": {
+            "sha256": "5febd7d1484944f33657de73b9b1f1dfdb56fca8479c496cb320a9508406b408",
+            "verified": true
+          },
+          "rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz": {
+            "sha256": "53e59c0173494ee292140181bfeafe38820e3fb666808ff62ba8cd2aaef9b635",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.cdx.json": {
+            "sha256": "4e7f1ec0866352e64a889466eaf4209eed1332cf239bbafec0730600cf6cec9e",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.crate": {
+            "sha256": "217b6c05055ddb61c0739b8a493aa63ad75ff692c560a9d56c12644da1a1af28",
+            "verified": true
+          },
+          "rust-mirror-0.6.2.intoto.jsonl": {
+            "matches_github_store": true,
+            "sha256": "399b7c6152f55ebabde846b4c3cc02ee8004a4baf2f91f566392a20e760b47a0"
+          }
+        },
+        "binary_sha256": "e14486bd1c7bef7fff0c77779ec735cfd30a9806aa6f3cdda0cc3991cf8dc0b0",
+        "checksums_match": true,
+        "downloaded_archive": "rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz",
+        "events": [
+          {
+            "command": "--version",
+            "elapsed_ms": 0,
+            "protocol": 1,
+            "seq": 0,
+            "tool_version": "0.6.2",
+            "type": "hello"
+          },
+          {
+            "elapsed_ms": 0,
+            "index": 1,
+            "name": "--version",
+            "seq": 1,
+            "total": null,
+            "type": "stage"
+          },
+          {
+            "elapsed_ms": 0,
+            "error": null,
+            "ok": true,
+            "report": {
+              "protocol": 1,
+              "tool_version": "0.6.2"
+            },
+            "seq": 2,
+            "type": "result"
+          }
+        ],
+        "human_version": "rust-mirror 0.6.2",
+        "linkage": {
+          "file": "/home/runner/work/_temp/live-binary-verification/rust-mirror-0.6.2-x86_64-unknown-linux-musl/rust-mirror: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), static-pie linked, BuildID[sha1]=782b00874bc358dee65793b3fb66a181894e0594, not stripped",
+          "ldd": "statically linked",
+          "no_interpreter_or_needed": true
+        },
+        "notes_unchanged": true,
+        "openpgp": {
+          "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+          "signature_created": 1797312768,
+          "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+        },
+        "read_only": true,
+        "release_url": "https://github.com/rustcommons/rust-mirror/releases/tag/v0.6.2",
+        "source": "ced1805c4e9e376026352b0ee79c6c909c760c3f",
+        "tag": "v0.6.2",
+        "target": "x86_64-unknown-linux-musl"
+      }
+    },
+    "run_id": 49472432267
+  },
+  "published_members": 49,
+  "registry": {
+    "archive_sha256": "217b6c05055ddb61c0739b8a493aa63ad75ff692c560a9d56c12644da1a1af28",
+    "published": true,
+    "source": "ced1805c4e9e376026352b0ee79c6c909c760c3f",
+    "vcs": {
+      "git": {
+        "sha1": "ced1805c4e9e376026352b0ee79c6c909c760c3f"
+      },
+      "path_in_vcs": ""
+    },
+    "version": "0.6.2"
+  },
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492247",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:26Z",
+        "digest": "sha256:116b2efb5e9047941738214545a54e5e1c1d992a4ff5621130036c2b2ded3555",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQWX",
+        "label": "",
+        "name": "rust-mirror-0.6.2-aarch64-apple-darwin.tar.gz",
+        "size": 3453475,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:27Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2-aarch64-apple-darwin.tar.gz"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492329",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:27Z",
+        "digest": "sha256:6e8d16b2e127328500e15e8664a01c8fb520c1f3463700fe75e6501e0d95fed7",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQXp",
+        "label": "",
+        "name": "rust-mirror-0.6.2-x86_64-apple-darwin.tar.gz",
+        "size": 3710365,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:28Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2-x86_64-apple-darwin.tar.gz"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492390",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:28Z",
+        "digest": "sha256:6b48a03b0fa0c1d6622e3daf39693304d2cac06b2915e464cfcde5605615afc2",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQYm",
+        "label": "",
+        "name": "rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip",
+        "size": 3433507,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:29Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2-x86_64-pc-windows-msvc.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492446",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:30Z",
+        "digest": "sha256:5febd7d1484944f33657de73b9b1f1dfdb56fca8479c496cb320a9508406b408",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQZe",
+        "label": "",
+        "name": "rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz",
+        "size": 3813366,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:30Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2-x86_64-unknown-linux-gnu.tar.gz"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492476",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:31Z",
+        "digest": "sha256:53e59c0173494ee292140181bfeafe38820e3fb666808ff62ba8cd2aaef9b635",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQZ8",
+        "label": "",
+        "name": "rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz",
+        "size": 3927449,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:32Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2-x86_64-unknown-linux-musl.tar.gz"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492551",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:32Z",
+        "digest": "sha256:4e7f1ec0866352e64a889466eaf4209eed1332cf239bbafec0730600cf6cec9e",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQbH",
+        "label": "",
+        "name": "rust-mirror-0.6.2.cdx.json",
+        "size": 115618,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:33Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2.cdx.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492608",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:33Z",
+        "digest": "sha256:217b6c05055ddb61c0739b8a493aa63ad75ff692c560a9d56c12644da1a1af28",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQcA",
+        "label": "",
+        "name": "rust-mirror-0.6.2.crate",
+        "size": 188158,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:34Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2.crate"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492660",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:34Z",
+        "digest": "sha256:399b7c6152f55ebabde846b4c3cc02ee8004a4baf2f91f566392a20e760b47a0",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQc0",
+        "label": "",
+        "name": "rust-mirror-0.6.2.intoto.jsonl",
+        "size": 12257,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:34Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/rust-mirror-0.6.2.intoto.jsonl"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492159",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:24Z",
+        "digest": "sha256:15d0ba90b951298786ea0bffadf2b9a68da250bab15c0c35ab85abe222867244",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQU_",
+        "label": "",
+        "name": "SHA256SUMS",
+        "size": 750,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:24Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/SHA256SUMS"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/rustcommons/rust-mirror/releases/assets/883492194",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-12-15T05:34:25Z",
+        "digest": "sha256:af6d314b2480d3f3e32c2f2219c6d581db9875cf852070fd5640286b8a6598e7",
+        "downloadCount": 0,
+        "id": "RA_kwDOQm0w5s40qQVi",
+        "label": "",
+        "name": "SHA256SUMS.asc",
+        "size": 833,
+        "state": "uploaded",
+        "updatedAt": "2026-12-15T05:34:26Z",
+        "url": "https://github.com/rustcommons/rust-mirror/releases/download/v0.6.2/SHA256SUMS.asc"
+      }
+    ],
+    "isDraft": false,
+    "isPrerelease": false,
+    "publishedAt": "2026-12-15T05:34:35Z",
+    "tagName": "v0.6.2",
+    "url": "https://github.com/rustcommons/rust-mirror/releases/tag/v0.6.2"
+  },
+  "schema": 1,
+  "signature": {
+    "primary_fingerprint": "B281C3010A76A11737B4D066C7396F6EA7647CC6",
+    "signature_created": 1797312768,
+    "signing_fingerprint": "248DFD639B75D1EFF2A87289D7C7DE7BBCCF35EC"
+  },
+  "source": "ced1805c4e9e376026352b0ee79c6c909c760c3f",
+  "trusted_publishing": {
+    "conclusion": "failure",
+    "gnu_docs_rs": "skipped",
+    "gnu_error": "unexpected registry payload paths",
+    "gnu_registry_install": "skipped",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "Release gate"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / build (macos-15, aarch64-apple-darwin)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / validate"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / build (ubuntu-24.04, x86_64-unknown-linux-gnu)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / build (windows-2025, x86_64-pc-windows-msvc)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / crate-sbom"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / build (ubuntu-22.04, x86_64-unknown-linux-musl)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / build (macos-15-intel, x86_64-apple-darwin)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / binaries / verify"
+      },
+      {
+        "conclusion": "success",
+        "name": "Build / Checksums and attestations"
+      },
+      {
+        "conclusion": "success",
+        "name": "Publish to crates.io"
+      },
+      {
+        "conclusion": "success",
+        "name": "GitHub release"
+      },
+      {
+        "conclusion": "success",
+        "name": "Verify publication (ubuntu-22.04, x86_64-unknown-linux-musl)"
+      },
+      {
+        "conclusion": "success",
+        "name": "Verify publication (windows-2025, x86_64-pc-windows-msvc)"
+      },
+      {
+        "conclusion": "failure",
+        "name": "Verify publication (ubuntu-22.04, x86_64-unknown-linux-gnu)"
+      }
+    ],
+    "run_id": 49309006733
+  },
+  "version": "0.6.2"
+}

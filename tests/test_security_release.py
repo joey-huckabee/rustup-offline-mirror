@@ -136,6 +136,92 @@ class SecurityReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'duplicate'):
             registry.verify_payload(self.archive(files,True),self.root,r)
 
+    def test_nested_readme_is_refused_by_both_package_checks(self):
+        r, files = self.fixture()
+        nested = self.root / 'tests/corpus/README.md'
+        nested.parent.mkdir(parents=True)
+        nested.write_text('Tracked documentation, not package content')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'Nested README'], cwd=self.root, check=True)
+        r['commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.root, text=True).strip()
+        files['.cargo_vcs_info.json'] = json.dumps({'git': {'sha1': r['commit']}}).encode()
+        files['tests/corpus/README.md'] = nested.read_bytes()
+        raw = self.archive(files)
+        crate = self.root / 'rust-mirror-1.2.3.crate'
+        crate.write_bytes(raw)
+        for check in (lambda: registry.verify_payload(raw, self.root, r),
+                      lambda: release.audit_crate(self.root, r['commit'], crate)):
+            with self.subTest(check=check), self.assertRaisesRegex(ValueError, 'unexpected.*payload paths'):
+                check()
+
+    def test_historical_nested_readme_exception_is_exact_and_checks_bytes(self):
+        r, files = self.fixture()
+        nested = self.root / 'tests/corpus/README.md'
+        nested.parent.mkdir(parents=True)
+        nested.write_text('Historical docs')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'Historical nested docs'], cwd=self.root, check=True)
+        r['commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.root, text=True).strip()
+        files['.cargo_vcs_info.json'] = json.dumps({'git': {'sha1': r['commit']}}).encode()
+        files['tests/corpus/README.md'] = nested.read_bytes()
+        crate = self.root / 'rust-mirror-1.2.3.crate'
+        def checks(payload):
+            raw = self.archive(payload)
+            crate.write_bytes(raw)
+            return (lambda: registry.verify_payload(raw, self.root, r),
+                    lambda: release.audit_crate(self.root, r['commit'], crate))
+        with patch.object(release, 'PUBLISHED_CRATE_EXTRAS', {r['commit']: frozenset({'tests/corpus/README.md'})}):
+            for check in checks(files):
+                check()
+            for check in checks(dict(files, **{'tests/corpus/README.md': b'tampered'})):
+                with self.assertRaises(ValueError):
+                    check()
+        for check in checks(files):
+            with self.assertRaisesRegex(ValueError, 'unexpected.*payload paths'):
+                check()
+
+    def test_packaged_openpgp_fixtures_keep_both_allowlists_exact(self):
+        r, files = self.fixture()
+        fixture = self.root / 'tests/fixtures/openpgp/manifest.asc'
+        fixture.parent.mkdir(parents=True)
+        fixture.write_bytes(b'public test fixture')
+        foreign = self.root / 'tests/corpus/README.md'
+        foreign.parent.mkdir(parents=True)
+        foreign.write_bytes(b'not package content')
+        subprocess.run(['git', 'add', '.'], cwd=self.root, check=True)
+        subprocess.run(['git', 'commit', '-qm', 'Explicit OpenPGP fixture and foreign docs'], cwd=self.root, check=True)
+        r['commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.root, text=True).strip()
+        files['.cargo_vcs_info.json'] = json.dumps({'git': {'sha1': r['commit']}}).encode()
+        files['tests/fixtures/openpgp/manifest.asc'] = fixture.read_bytes()
+        crate = self.root / 'rust-mirror-1.2.3.crate'
+        for extra in ({}, {'tests/corpus/README.md': foreign.read_bytes()}):
+            raw = self.archive(dict(files, **extra))
+            crate.write_bytes(raw)
+            checks = (lambda: registry.verify_payload(raw, self.root, r),
+                      lambda: release.audit_crate(self.root, r['commit'], crate))
+            for check in checks:
+                if extra:
+                    with self.assertRaisesRegex(ValueError, 'unexpected.*payload paths'):
+                        check()
+                else:
+                    check()
+
+    def test_cargo_root_includes_do_not_pick_up_nested_docs(self):
+        import tomllib
+        source = Path(__file__).resolve().parents[1]
+        includes = tomllib.loads((source / 'Cargo.toml').read_text())['package']['include']
+        (self.root / 'Cargo.toml').write_text('[package]\nname="package-policy-test"\nversion="1.0.0"\ninclude=' + json.dumps(includes) + '\n')
+        for name in ('src/lib.rs', 'README.md', 'CHANGELOG.md', 'LICENSE',
+                     'tests/corpus/README.md', 'tests/corpus/CHANGELOG.md', 'tests/corpus/LICENSE'):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('// fixture\n')
+        paths = subprocess.check_output(['cargo', 'package', '--list', '--offline', '--allow-dirty'], cwd=self.root, text=True, timeout=60).splitlines()
+        self.assertIn('README.md', paths)
+        self.assertIn('CHANGELOG.md', paths)
+        self.assertIn('LICENSE', paths)
+        self.assertFalse(any(p.startswith('tests/') for p in paths), paths)
+
     def test_registry_checksum_gate_and_existing_manual_release_are_read_only(self):
         r,files=self.fixture();raw=self.archive(files);sha=hashlib.sha256(raw).hexdigest()
         responses={

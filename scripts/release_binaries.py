@@ -160,6 +160,21 @@ def published_profile(version, live_names):
                 assets=set(summed) | {'SHA256SUMS'} | ({bundle} if bundle else set()) | ({signature} if signature else set()))
 
 
+# Immutable 0.6.2 shipped one extra documentation file before root include patterns
+# were anchored. This exact source exception never applies to a future package.
+PUBLISHED_CRATE_EXTRAS = {
+    'ced1805c4e9e376026352b0ee79c6c909c760c3f': frozenset({'tests/corpus/README.md'}),
+}
+
+
+def crate_payload_paths(source, commit):
+    """One exact tracked-file policy shared by CI and registry verification."""
+    tracked = set(run('git', 'ls-tree', '-r', '--name-only', commit, cwd=source).splitlines())
+    allowed = {p for p in tracked if p.startswith(('src/', 'examples/', 'tests/fixtures/openpgp/')) or
+               p in ('Cargo.toml', 'Cargo.lock', 'README.md', 'CHANGELOG.md', 'LICENSE')}
+    return allowed | (tracked & PUBLISHED_CRATE_EXTRAS.get(commit, frozenset()))
+
+
 def audit_crate(source, commit, crate):
     """The packaged crate holds only regular files equal to the clean frozen commit."""
     prefix = crate.name.removesuffix('.crate') + '/'
@@ -169,6 +184,8 @@ def audit_crate(source, commit, crate):
         require(bool(members) and all(m.isfile() and m.name.startswith(prefix) for m in members), 'crate must hold only regular files under one root')
         names = [m.name[len(prefix):] for m in members]
         require(not any(n.startswith(('fuzz/', '.clusterfuzzlite/', '.github/')) for n in names), 'fuzz or CI content packaged')
+        require(len(names) == len(set(names)), 'duplicate crate payload paths')
+        require(set(names) == crate_payload_paths(source, commit) | {'Cargo.toml.orig', '.cargo_vcs_info.json'}, 'unexpected crate payload paths')
         for member, name in zip(members, names):
             if name in ('Cargo.toml', '.cargo_vcs_info.json'):
                 continue

@@ -83,4 +83,4 @@ unsigned historical opt-outs are recorded; bootstrap installers and crate index
 metadata remain outside this OpenPGP guarantee. Published 0.6.1 is unchanged. No hostile-filesystem, NFS, globally atomic
 activation or arbitrary-platform guarantee is implied. Read the
 [requirements and evidence](https://github.com/rustcommons/rust-mirror/blob/main/docs/REQUIREMENTS.md)
-and [release notes](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.6.0.md).
+and [release notes](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.6.2.md).
