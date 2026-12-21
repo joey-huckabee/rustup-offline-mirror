@@ -43,7 +43,7 @@ jobs:
           name: rust-mirror-package
           path: target/package/rust-mirror-*.crate
           if-no-files-found: error
-      - name: Install verified package with a fresh Cargo home
+      - name: Test unpacked library and install verified package with a fresh Cargo home
         if: (github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]') && matrix.os == 'ubuntu-24.04'
         shell: bash
         env:
@@ -56,6 +56,7 @@ jobs:
               archive.extractall(pathlib.Path(os.environ['RUNNER_TEMP'])/'candidate-source', filter='data')
           PYTHON
           candidate_version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["package"]["version"])')
+          CARGO_TARGET_DIR="$GITHUB_WORKSPACE/target" cargo test --locked --lib --manifest-path "$RUNNER_TEMP/candidate-source/rust-mirror-$candidate_version/Cargo.toml"
           CARGO_HOME="$RUNNER_TEMP/candidate-cargo" cargo install rust-mirror --path "$RUNNER_TEMP/candidate-source/rust-mirror-$candidate_version" --version "=$candidate_version" --locked --root "$RUNNER_TEMP/candidate-install" -j 2
           "$RUNNER_TEMP/candidate-install/bin/rust-mirror" --events jsonl --version > "$RUNNER_TEMP/candidate-version.jsonl"
       - name: Installed publisher in a loopback-only namespace

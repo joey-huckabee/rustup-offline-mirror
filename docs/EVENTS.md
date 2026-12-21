@@ -79,8 +79,10 @@ manifest accepted without a signature under the explicit saved opt-out:
 claim. The warning appears before the terminal result, which may still fail at
 a later stage. Repeated verification of the same manifest in one CLI invocation
 (or shared Control session) emits one warning. Each warning also has one plain
-stderr line in both human and JSON CLI modes. Library observers receive the event
-without library code writing directly to stderr. Preserve unknown-field/type
+stderr line in both human and JSON CLI modes. This supplementary write is best-effort:
+a closed or unwritable stderr does not abort the operation or suppress the JSON
+event. JSON output failures still stop normal operation. Library observers receive
+the event without library code writing directly to stderr. Preserve unknown-field/type
 tolerance; use `code` rather than parsing the human message. Malformed or bad
 present signatures are refused and never produce an unsigned acceptance warning.
 

@@ -420,3 +420,56 @@ fn unsigned_manifest_warning_reaches_stderr_in_human_and_json_cli_modes() {
         }
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn closed_stderr_does_not_abort_unsigned_acceptance_or_drop_json_warning() {
+    let t = tempfile::tempdir().unwrap();
+    let fixture = Fixture::new();
+    let frozen = t.path().join("plan");
+    selection::resolve(&config(), "test", &fixture)
+        .unwrap()
+        .save(&frozen)
+        .unwrap();
+    let mirror = selection::fetch(&frozen, &t.path().join("snapshot"), &fixture).unwrap();
+    for events in [false, true] {
+        let mut command = std::process::Command::new(env!("CARGO_BIN_EXE_rust-mirror"));
+        if events {
+            command.args(["--events", "jsonl"]);
+        }
+        // Closing the peer deterministically makes writes fail with BrokenPipe,
+        // without changing stderr for this process or other tests.
+        let (stderr, peer) = std::os::unix::net::UnixStream::pair().unwrap();
+        drop(peer);
+        let result = command
+            .arg("assemble")
+            .arg("--snapshot")
+            .arg(&mirror)
+            .arg("--output")
+            .arg(t.path().join(if events { "json" } else { "human" }))
+            .stderr(std::os::fd::OwnedFd::from(stderr))
+            .output()
+            .unwrap();
+        assert!(
+            result.status.success(),
+            "warning write must not abort assembly: {}",
+            String::from_utf8_lossy(&result.stdout)
+        );
+        if events {
+            let records: Vec<serde_json::Value> = String::from_utf8(result.stdout)
+                .unwrap()
+                .lines()
+                .map(|s| serde_json::from_str(s).unwrap())
+                .collect();
+            assert_eq!(
+                records
+                    .iter()
+                    .filter(|r| r["type"] == "warning" && r["code"] == "unsigned_manifest")
+                    .count(),
+                1
+            );
+            assert_eq!(records.last().unwrap()["type"], "result");
+            assert_eq!(records.last().unwrap()["ok"], true);
+        }
+    }
+}

@@ -104,7 +104,9 @@ signs and publishes the crate and all binaries. The flow is:
    frozen source with pinned cargo-cyclonedx 0.5.9, `cargo package --locked` with a
    package audit (the exact shared `crate_payload_paths` allowlist, regular members
    equal to the commit, clean VCS record, no fuzz/CI content) and a packaged install (version, protocol 1, typed refusal), then one
-   SHA256SUMS over the .crate, the five archives and the SBOM.
+   SHA256SUMS over the .crate, the five archives and the SBOM. Core CI also unpacks
+   the candidate `.crate` and runs `cargo test --locked --lib` against that source
+   before a fresh install, so unit tests cannot depend on excluded repository fixtures.
 5. **Build / Checksums and attestations** (nested in the same reusable workflow; there
    is no top-level `attest` job here). Only on a v* tag push it re-verifies the tag
    record, source and workflow commit and the exact file set, signs SLSA provenance

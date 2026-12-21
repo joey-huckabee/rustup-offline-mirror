@@ -938,7 +938,7 @@ struct WithWarnings<O>(O);
 impl<O: crate::events::Observer> crate::events::Observer for WithWarnings<O> {
     fn observe(&self, event: &crate::events::Event) -> io::Result<()> {
         if let EventKind::Warning { message, .. } = &event.kind {
-            writeln!(io::stderr().lock(), "rust-mirror: warning: {message}")?;
+            let _ = writeln!(io::stderr().lock(), "rust-mirror: warning: {message}");
         }
         self.0.observe(event)
     }

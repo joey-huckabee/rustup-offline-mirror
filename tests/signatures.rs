@@ -300,7 +300,7 @@ fn resume_reauthenticates_a_missing_old_cache_signature_before_archive_requests(
 }
 
 #[test]
-fn online_assembly_repairs_old_sidecars_before_enforcing_the_signed_archive_closure() {
+fn online_assembly_and_sync_repair_old_sidecars_before_enforcing_the_signed_archive_closure() {
     let t = tempfile::tempdir().unwrap();
     let input = t.path().join("old");
     fs::create_dir(&input).unwrap();
@@ -375,6 +375,34 @@ fn online_assembly_repairs_old_sidecars_before_enforcing_the_signed_archive_clos
         "{online}"
     );
     assert!(online
+        .to_string()
+        .contains("source omits a selected artifact"));
+    assert_eq!(
+        *source.urls.lock().unwrap(),
+        vec![format!(
+            "{ORIGIN}dist/{}/channel-rust-1.40.0.toml.asc",
+            inventory.date
+        )]
+    );
+    assert_eq!(
+        fs::read_to_string(input.join("snapshot.toml")).unwrap(),
+        raw
+    );
+    source.urls.lock().unwrap().clear();
+    let sync = selection::sync::run(
+        &config(false),
+        Some(&input),
+        &t.path().join("sync"),
+        false,
+        &source,
+    )
+    .unwrap_err();
+    assert_eq!(
+        rust_mirror::error_kind(sync.as_ref()),
+        ErrorKind::Integrity,
+        "{sync}"
+    );
+    assert!(sync
         .to_string()
         .contains("source omits a selected artifact"));
     assert_eq!(
