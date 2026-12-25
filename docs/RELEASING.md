@@ -420,6 +420,13 @@ and records registry/docs.rs/fresh install, all assets and native public-downloa
 verification. Toolchain manifest signatures use the Rust key ending FA1BE5FE;
 SHA256SUMS.asc uses the separate Rust Commons release key ending A7647CC6.
 
+Published 2026-12-25 UTC from `dedfc60994cbcbd6ac4cfe713055f4990f3d794d`.
+[The publication record](evals/2026-12-25-publication-0.7.0.md) preserves the
+interrupted macOS arm64 first attempt and successful second-attempt chain,
+registry/docs.rs/clean-install and all three native verify legs. The publication
+record PR advances public-download defaults to v0.7.0; immutable release material
+and verification policy remain unchanged.
+
 ## Before merge and publication
 
 The [tracked crate corpus](CORPUS.md) is a release gate: the latest weekly must
