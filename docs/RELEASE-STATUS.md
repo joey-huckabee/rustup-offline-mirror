@@ -1,5 +1,9 @@
 # Release status
 
+Release candidate: **0.7.0**, owner-authorized 2026-12-24; see
+[notes and migration](releases/v0.7.0.md). Not yet published. Keep public-download
+checks on v0.6.2 until the owner merges, tags and publication is verified.
+
 Latest published release: **rust-mirror 0.6.2**, published 2026-12-15 UTC from
 `ced1805c4e9e376026352b0ee79c6c909c760c3f`.
 

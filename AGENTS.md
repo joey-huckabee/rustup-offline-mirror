@@ -712,6 +712,23 @@ public-download evidence is recorded without erasing that failure. Future root
 includes are anchored; CI and registry share one exact path policy, with only the
 immutable published commit permitted its original byte-checked documentation file.
 
+## 0.7.0 release authorization
+
+Owner authorization, 2026-12-24: prepare the separate 0.7.0 release PR from main
+`bf0fef7` or later, after merged and reviewed feature PR #104 and follow-up #109.
+Bump the package and both lock roots, update any exact fuzz pin, date and move
+Unreleased while leaving it empty, and commit [0.7.0 notes](docs/releases/v0.7.0.md).
+The candidate is dated 2026-12-25; align it with the actual merge date before merge.
+Document strict manifest policy, concrete CLI cache/mirror and library API migration,
+reviewed pgp dependencies and bounded trust claims. Remove active feature-branch
+wording while preserving dated evidence and immutable older release notes.
+Run local cargo-semver-checks against published 0.6.2 and report the expected
+breaking changes. Require all checks, exact-head Trusted publishing dry run and
+full corpus green. Keep published-status/download defaults on 0.6.2 until actual
+publication. Never tag, publish, merge or push main. The owner separately performs
+those steps. For this release PR, the explicit required final description line is:
+Built with [Cloudroom](https://cloudroom.dev).
+
 ## OpenPGP release checksum authorization
 
 Owner authorization, 2026-11-25: follow [standard pipeline PR #24](https://github.com/rustcommons/.github/pull/24)
@@ -744,7 +761,7 @@ and verification primitives with throwaway keys in PR CI; no production trust
 parameter or test bypass. No new action/dependency, version bump, tag or publication
 is authorized. Report a green PR/dry-run ID and stop; never merge or push main.
 This GnuPG use is release automation only; native toolchain-manifest verification
-below is separately qualified for the planned 0.7.0 feature release.
+below is separately qualified for the 0.7.0 feature release.
 
 ## Tracked crate corpus maintenance
 

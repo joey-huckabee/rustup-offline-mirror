@@ -77,10 +77,10 @@ paused dependencies. [`selection::retention::apply`] requires explicit authority
 revalidates the preview and reports partial outcomes. Only whole completed local
 mirror roots are removed. See [retention](https://github.com/rustcommons/rust-mirror/blob/main/docs/RETENTION.md).
 
-On the pending 0.7.0 branch, original toolchain manifests are authenticated under
+Starting with 0.7.0, original toolchain manifests are authenticated under
 the compiled pinned Rust release key before trusting component hashes. Explicit
 unsigned historical opt-outs are recorded; bootstrap installers and crate index
 metadata remain outside this OpenPGP guarantee. Published 0.6.1 is unchanged. No hostile-filesystem, NFS, globally atomic
 activation or arbitrary-platform guarantee is implied. Read the
 [requirements and evidence](https://github.com/rustcommons/rust-mirror/blob/main/docs/REQUIREMENTS.md)
-and [release notes](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.6.2.md).
+and [release notes](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.7.0.md).
