@@ -396,6 +396,30 @@ published v0.6.1 while this PR is pending, so its PR checks never request unpubl
 assets. After publication, update that default to v0.6.2 in the publication record
 and verify all ten assets and both signature systems. Never mark 0.6.2 live early.
 
+## 0.7.0 manifest authentication release
+
+Owner authorization, 2026-12-24: prepare 0.7.0 from `bf0fef7` or later after
+reviewed feature/package follow-ups. This pre-1.0 minor release permits the public
+struct-field and enum additions listed in [the upgrade notes](releases/v0.7.0.md#upgrade).
+Update the manifest and both lock roots, date/move Unreleased (2026-12-25 for this
+candidate; align with the actual merge date before merge), retain an empty
+Unreleased section, and use the committed versioned notes verbatim for publication.
+Run local cargo-semver-checks against published 0.6.2 and report every breaking
+finding; do not suppress it or add a tool dependency to the project/CI.
+
+Require all checks, the exact-head five-target/crate/SBOM/single-SHA256SUMS dry run
+and a full exact-head corpus dispatch to pass. Preserve the ten-asset layout,
+compile-free environment-protected publish job, pinned signing identities and
+never-replace uploader. Do not tag, publish, merge or push main. After owner merge,
+the actual merge/release head needs green CI and qualifying corpus coverage before
+the owner tags. Branch qualification does not automatically cover a different SHA.
+
+Keep the public-download default on published v0.6.2 and release status honest
+until publication. Then a separate publication-record PR updates them to v0.7.0
+and records registry/docs.rs/fresh install, all assets and native public-download
+verification. Toolchain manifest signatures use the Rust key ending FA1BE5FE;
+SHA256SUMS.asc uses the separate Rust Commons release key ending A7647CC6.
+
 ## Before merge and publication
 
 The [tracked crate corpus](CORPUS.md) is a release gate: the latest weekly must
@@ -495,7 +519,7 @@ Nexus/proxy/TLS/auth policies change, or download/publication/selection code cha
 An unchanged excluded-doc correction needs only its narrow checks. A new untested
 host or server stays unqualified until native evidence is recorded.
 
-The pending 0.7.0 branch authenticates toolchain manifest signatures under the
+Starting with 0.7.0, rust-mirror authenticates toolchain manifest signatures under the
 pinned Rust release key; see [SIGNATURES.md](SIGNATURES.md). Bootstrap installers,
 crates and release discovery remain outside that guarantee. TLS/upstream checksums
 and trusted administrative transfers remain necessary. No evidence certifies arbitrary offline Cargo dependencies, OS SDKs, ancient
@@ -677,8 +701,8 @@ is authorized by this pipeline/measurement task.
 
 [The publication record](evals/2026-12-15-publication-0.6.2.md) preserves the failed
 GNU registry verify leg: the immutable 49-member crate contains one nested README.
-The 0.6.2 correction anchors root includes and has 48 intended members. The
-planned 0.7.0 feature keeps all OpenPGP test fixtures outside the package. Both the CI
+The postpublication correction anchored root includes (48 members before the
+OpenPGP source additions). The 0.7.0 package keeps all OpenPGP test fixtures outside the package. Both the CI
 audit and registry checker use `release_binaries.crate_payload_paths`; only the
 exact 0.6.2 source commit allows its historical README, still checked byte for
 byte. Do not broaden the exception or treat the original publication run as green.

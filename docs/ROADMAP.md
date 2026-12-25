@@ -15,16 +15,16 @@ rustls removes ring. Owner decision, 2026-12-13: retain explicit ring selection 
 one narrowly allowed helper for now; never inherit a process-wide provider or
 disable certificate verification. See [NETWORK.md](NETWORK.md#http-client-and-explicit-tls-provider).
 
-## OpenPGP manifest verification: feature review
+## OpenPGP manifest verification: 0.7.0 release
 
-The implementation is on [feat/openpgp-manifests](https://github.com/rustcommons/rust-mirror/tree/feat/openpgp-manifests).
-Published pgp 0.23.0 (2026-12-19) clears the dependency-release gate, using rsa
-0.10.0 and crypto-bigint 0.7.12 with Rust 1.89. The temporary git dependency is
-replaced by crates.io pgp with default features disabled; no exception is granted.
-Next: complete full audit/MSRV/fuzz/network/release qualification and repository
-review of the feature PR, then prepare the separate 0.7.0 release PR after merge.
-See [policy and migration](SIGNATURES.md) and the [updated dependency inventory](evals/2026-12-14-openpgp-dependencies.md),
-including bp256/bp384 additions compared with the accepted prototype footprint.
+The implementation and package/warning follow-up are merged (PRs #104/#109),
+after repository review. The owner authorized the separate 0.7.0 release on
+2026-12-24. See [release notes and migration](releases/v0.7.0.md),
+[signature policy](SIGNATURES.md) and the [reviewed dependency inventory](evals/2026-12-14-openpgp-dependencies.md).
+Published pgp 0.23.0 with defaults disabled cleared the dependency-release gate;
+there are no advisory or source exceptions. Release preparation does not imply
+publication. Real-time revocation discovery and protection against replaying an
+old legitimately signed manifest remain outside this guarantee.
 
 ## Maintained crate corpus
 

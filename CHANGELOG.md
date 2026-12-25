@@ -2,12 +2,14 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-25
+
 ### Added
 
 - Authenticate Rust toolchain manifests with the compiled-in pinned Rust release
   key before trusting component hashes. Retain original signatures, record
   verification evidence and explicit historical unsigned opt-outs, and revalidate
-  replay, assembly and publication boundaries. Intended for 0.7.0; public
+  replay, assembly and publication boundaries. The 0.7.0 public
   policy/evidence fields and the new signature error kind require API migration.
   Uses published pgp 0.23 with default features disabled. Compromise/unspecified/
   unknown revocations invalidate all signatures; only superseded/retired revocations
@@ -15,6 +17,7 @@
   reject creation times over 24 hours ahead, and allow SHA-2 hashes (SHA-1 only
   before 2019-01-01). Explicit unsigned acceptance emits JSON and stderr warnings.
   Keep historical manifests and private test keys out of the published crate.
+
 ### Fixed
 
 - Keep explicit unsigned-manifest JSON warnings when stderr is closed; failure to
@@ -39,8 +42,7 @@
   Record published 0.6.2: ten signed assets, registry/docs.rs/install and public
   GNU/musl/Windows evidence. Its original GNU registry check failed because Cargo
   included one extra docs file, tests/corpus/README.md (49 members); preserve that
-  immutable archive with a commit-scoped byte check. Future packages have 48
-  intended members. No yank or new release; public-download default is v0.6.2.
+  immutable archive with a commit-scoped byte check. Future packages use the anchored root/source/example allowlist. No yank or new release; public-download default is v0.6.2.
 
 - Refresh the maintained crate corpus after the 2026-12-14 weekly upstream
   changes. Advance the yanked serde/serde_derive 1.0.229 profiles to non-yanked

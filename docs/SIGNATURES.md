@@ -1,7 +1,7 @@
 # Rust manifest signatures
 
-This feature is under review on `feat/openpgp-manifests`, intended for a
-separately authorized 0.7.0 release. It is not part of published 0.6.2.
+rust-mirror 0.7.0 introduces strict toolchain manifest authentication. See the
+[0.7.0 release notes](releases/v0.7.0.md#upgrade) for CLI and library migration.
 
 Every Rust toolchain channel manifest is authenticated before its component hashes
 are trusted. Verification uses rPGP in process, without GnuPG, a keyserver, shell
@@ -73,7 +73,8 @@ plans and inventories. Each manifest actually accepted unsigned also emits an
 `unsigned_manifest` warning event and a plain stderr warning in either CLI mode.
 Repeated checks of identical manifest bytes within one invocation produce one
 warning, identified by SHA-256; see [EVENTS.md](EVENTS.md#unsigned-manifest-warnings).
-Fetch, assemble and publish use the saved policy rather than accepting this flag. Evidence records `verified` or `allowed_unsigned`, the
+Fetch, assemble and publish use the saved policy rather than accepting this flag.
+Evidence records `verified` or `allowed_unsigned`, the
 policy, primary and actual signer fingerprints, and authenticated creation time
 (Unix seconds). Unsigned evidence has no signer or creation time. No dummy `.asc`
 is produced. A present invalid signature is refused even with the opt-out.
@@ -96,6 +97,10 @@ signature hashes and lengths must still match. Present invalid sidecars are neve
 replaced. Missing moving/numeric alias signatures are recovered only from the
 matching authenticated dated manifest, never from today's moving channel.
 
+Online assembly accepts selected schema-2 and collection schema-3 mirrors. Legacy
+schema-1 snapshots must instead be recreated in a fresh output using
+`fetch-toolchain` or the selection workflow; assembly does not accept schema 1.
+
 Completed fetch/sync outputs are reverified without rewriting their original
 inventories. If an already-completed output lacks sidecars, use online assembly
 to produce a repaired generation instead of modifying its original proof.
@@ -107,9 +112,9 @@ without sidecars. The native Rust publisher re-verifies local manifest bytes bef
 writes. Legacy stdlib Python HTTP proof helpers do not implement OpenPGP; use the
 Rust publisher for authenticated publication. Evidence is diagnostic, not permission to skip cryptographic verification.
 
-## Upgrade and dependency gate
+## Upgrade and dependencies
 
-The pending 0.7.0 API adds policy/evidence fields to public `Options`, `Selection`,
+The 0.7.0 API adds policy/evidence fields to public `Options`, `Selection`,
 `Plan`, `Catalog`, `Snapshot`, `SelectionSnapshot`, collection `ToolchainRecord`
 and sync `SelectionStatus`. Downstream struct literals must initialize the new
 fields; exhaustive `ErrorKind` matches must handle `Signature`, and `EventKind`
@@ -123,9 +128,9 @@ The feature uses crates.io pgp 0.23 with default features disabled. Both locks
 pin pgp 0.23.0, rsa 0.10.0 and crypto-bigint 0.7.12. Advisory, bans, license and
 source checks require no new exceptions. See the [dependency inventory](evals/2026-12-14-openpgp-dependencies.md)
 for the exact versions and the two mandatory transitive additions compared with
-the accepted prototype. Full qualification and repository review precede merge;
-there is no version bump or release in this feature PR.
+the accepted prototype. Feature PR #104 and its package/warning follow-up #109
+passed repository review and were merged before release preparation.
 
 OpenPGP test vectors, private test keys and full historical manifests remain in
-the repository only. The published crate uses anchored root/src/example includes
+the repository only. The 0.7.0 package uses anchored root/src/example includes
 and excludes `tests/fixtures/openpgp`; the shared CI/registry allowlist agrees.

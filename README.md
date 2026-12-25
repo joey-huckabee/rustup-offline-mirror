@@ -10,6 +10,11 @@
 Prepare verified Rust toolchain and curated crate mirrors for offline development.
 Publish finished generations to a fresh Nexus Raw or static HTTPS prefix.
 
+[0.7.0 authenticates Rust toolchain manifests](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.7.0.md)
+with a pinned OpenPGP key by default. Review the CLI cache/mirror migration and
+library API changes before upgrading. See [release status](https://github.com/rustcommons/rust-mirror/blob/main/docs/RELEASE-STATUS.md)
+for the latest published version; release preparation does not publish binaries.
+
 ## Install
 
 **Download a prebuilt binary** from

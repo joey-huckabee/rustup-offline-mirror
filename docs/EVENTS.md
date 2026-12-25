@@ -68,7 +68,7 @@ for that watchdog. It must keep draining both output pipes to avoid pipe deadloc
 
 ## Unsigned manifest warnings
 
-The planned 0.7.0 backend emits nonterminal `warning` events for each distinct
+The 0.7.0 backend emits nonterminal `warning` events for each distinct
 manifest accepted without a signature under the explicit saved opt-out:
 
 ```json
