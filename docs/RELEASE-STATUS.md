@@ -1,8 +1,16 @@
 # Release status
 
-Release candidate: **0.7.0**, owner-authorized 2026-12-24; see
-[notes and migration](releases/v0.7.0.md). Not yet published. Keep public-download
-checks on v0.6.2 until the owner merges, tags and publication is verified.
+Latest published release: **rust-mirror 0.7.0**, published 2026-12-25 UTC from
+`dedfc60994cbcbd6ac4cfe713055f4990f3d794d`.
+
+- [Release and ten assets](https://github.com/rustcommons/rust-mirror/releases/tag/v0.7.0).
+- [Publication record](evals/2026-12-25-publication-0.7.0.md): registry/tag payload,
+  docs.rs, clean crates.io install and GNU/musl/Windows verification.
+- Trusted Publishing run 51697627149 succeeded on attempt 2. Attempt 1 lost the
+  macOS arm64 runner and did not publish; preserve that interruption.
+- Public-download verification now defaults to v0.7.0. Follow [verification instructions](INSTALL.md).
+
+## Earlier 0.6.2 publication
 
 Latest published release: **rust-mirror 0.6.2**, published 2026-12-15 UTC from
 `ced1805c4e9e376026352b0ee79c6c909c760c3f`.

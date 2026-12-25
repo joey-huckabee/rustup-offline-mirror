@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Repository
+
+- Record published 0.7.0: ten assets, registry/tag checksum and payload agreement,
+  docs.rs, clean registry install and GNU/musl/Windows publication verification.
+  Preserve the first attempt's lost macOS arm64 runner and successful rerun.
+  Advance public-download verification to v0.7.0.
+
 ## [0.7.0] - 2026-12-25
 
 ### Added
