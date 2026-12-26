@@ -1,7 +1,7 @@
 # Roadmap
 
-Updated 2026-11-23 (OpenPGP dependency gate); crate items reflect owner decisions dated 2026-11-12. This is future work, not a release promise or a description of
-implemented functionality. Current behavior is in the [user guide](USER-GUIDE.md),
+Updated 2026-12-26. Completed milestones are identified below; deferred items
+are future work, not release promises or implementation approval. Current behavior is in the [user guide](USER-GUIDE.md),
 [network contract](NETWORK.md), [retention contract](RETENTION.md) and
 [requirements index](REQUIREMENTS.md). The owner-approved lock-import iteration shipped in 0.5.0 on 2026-11-13;
 [publication evidence](evals/2026-11-13-publication-0.5.0.md) identifies its bounded scope.
@@ -15,16 +15,17 @@ rustls removes ring. Owner decision, 2026-12-13: retain explicit ring selection 
 one narrowly allowed helper for now; never inherit a process-wide provider or
 disable certificate verification. See [NETWORK.md](NETWORK.md#http-client-and-explicit-tls-provider).
 
-## OpenPGP manifest verification: 0.7.0 release
+## Completed: OpenPGP manifest verification
 
-The implementation and package/warning follow-up are merged (PRs #104/#109),
-after repository review. The owner authorized the separate 0.7.0 release on
-2026-12-24. See [release notes and migration](releases/v0.7.0.md),
-[signature policy](SIGNATURES.md) and the [reviewed dependency inventory](evals/2026-12-14-openpgp-dependencies.md).
-Published pgp 0.23.0 with defaults disabled cleared the dependency-release gate;
-there are no advisory or source exceptions. Release preparation does not imply
-publication. Real-time revocation discovery and protection against replaying an
-old legitimately signed manifest remain outside this guarantee.
+Shipped in **rust-mirror 0.7.0 on 2026-12-25**, after repository review of the
+implementation and package/warning follow-up (PRs #104/#109). Toolchain manifests
+are authenticated under the pinned Rust release key before trusting component
+hashes, with strict verification by default and an explicit recorded unsigned
+opt-out. See [release notes and migration](releases/v0.7.0.md),
+[signature policy](SIGNATURES.md), [publication record](evals/2026-12-25-publication-0.7.0.md)
+and the [reviewed dependency inventory](evals/2026-12-14-openpgp-dependencies.md).
+Published pgp 0.23.0 with defaults disabled cleared the dependency gate without
+advisory or source exceptions. Remaining trust limits are deferred below.
 
 ## Maintained crate corpus
 
@@ -148,8 +149,16 @@ These remain outside the crate-design task; they are not new implementation appr
 - Scheduling, shared writable caching and in-generation toolchain compaction:
   current [sync](SYNC.md), [resume](RESUMING.md) and
   [multi-version](MULTI-VERSION.md) boundaries continue to apply.
-- Independent signature verification and unqualified native platforms remain
-  evidence gaps, not inferred guarantees from metadata or checksum validation.
+- Independent verification of component archive `.asc` signatures: 0.7.0 verifies
+  manifests and uses their authenticated SHA-256 entries to bind component archives;
+  it does not separately verify each archive signature. Any extension needs separate
+  design, owner approval and qualification; see [signature boundaries](SIGNATURES.md).
+- Real-time revocation discovery and protection against replaying an old legitimately
+  signed manifest remain deferred. The compiled certificate bounds revocation
+  knowledge; manifest authentication alone is not freshness verification.
+- Rustup bootstrap installer and crates.io index OpenPGP authentication remain
+  outside the shipped guarantee. Unqualified native platforms remain evidence
+  gaps; do not infer them from metadata or checksum validation.
 
 Update affected requirements, protocol/API documentation and this roadmap together
 when an item receives implementation approval. Record completed behavior and dated
