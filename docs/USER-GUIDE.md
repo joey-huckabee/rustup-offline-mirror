@@ -717,11 +717,12 @@ This feature ships in 0.5.0 and is absent from 0.4.0. See the
 
 ## Toolchain manifest authentication
 
-rust-mirror 0.7.0 verifies toolchain manifest signatures
+Shipped in 0.7.0 on 2026-12-25, rust-mirror verifies toolchain manifest signatures
 before trusting their hashes, with primary fingerprint
 `108F66205EAEB0AAA8DD5E1C85AB96E6FA1BE5FE`. This does not authenticate Rustup
 bootstrap installers, crates.io metadata or release discovery. See
 [SIGNATURES.md](SIGNATURES.md) for the trust boundary, signed/unsigned evidence,
 `--allow-unsigned-manifest` and per-selection configuration, old-cache and online
-repair behavior and public API migration. See the [0.7.0 release notes](releases/v0.7.0.md).
+repair behavior and public API migration. See the [0.7.0 release notes](releases/v0.7.0.md)
+and [publication record](evals/2026-12-25-publication-0.7.0.md).
 Earlier published releases retain their original behavior.

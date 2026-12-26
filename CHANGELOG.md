@@ -4,6 +4,10 @@
 
 ### Repository
 
+- Mark OpenPGP manifest verification shipped in 0.7.0, link publication evidence,
+  remove stale pending/blocked README wording, and separate remaining signature,
+  revocation and freshness limits into roadmap deferrals.
+
 - Record published 0.7.0: ten assets, registry/tag checksum and payload agreement,
   docs.rs, clean registry install and GNU/musl/Windows publication verification.
   Preserve the first attempt's lost macOS arm64 runner and successful rerun.

@@ -13,7 +13,7 @@ Publish finished generations to a fresh Nexus Raw or static HTTPS prefix.
 [0.7.0 authenticates Rust toolchain manifests](https://github.com/rustcommons/rust-mirror/blob/main/docs/releases/v0.7.0.md)
 with a pinned OpenPGP key by default. Review the CLI cache/mirror migration and
 library API changes before upgrading. See [release status](https://github.com/rustcommons/rust-mirror/blob/main/docs/RELEASE-STATUS.md)
-for the latest published version; release preparation does not publish binaries.
+for publication evidence.
 
 ## Install
 
@@ -89,9 +89,12 @@ and explicitly add `--write` to save. See the [lock guide](https://github.com/ru
 The experimental crate MVP starts in 0.4.0. Client build evidence is bounded;
 historical/current cohort combinations that need unmirrored edges are refused.
 Scheduling, in-generation compaction and Nexus pruning remain deferred.
-Upstream signatures are preserved, not independently verified. Native SDKs and
+Toolchain manifests are independently verified with the pinned Rust key starting
+with 0.7.0; component archives are bound by their authenticated hashes. Native SDKs and
 production server policy remain administrator responsibilities. See the guides for
 trust/platform limits. Inspired by [Panamax](https://github.com/panamax-rs/panamax).
 Licensed under [Apache-2.0](https://github.com/rustcommons/rust-mirror/blob/main/LICENSE).
 
-The blocked 0.7.0 feature branch adds [pinned-key toolchain manifest authentication](docs/SIGNATURES.md); see its [assurance boundaries](docs/SECURITY-ASSURANCE.md). Published 0.6.1 is unchanged.
+Published 0.7.0 includes [pinned-key toolchain manifest authentication](docs/SIGNATURES.md);
+see its [assurance boundaries](docs/SECURITY-ASSURANCE.md) and
+[publication record](docs/evals/2026-12-25-publication-0.7.0.md).
